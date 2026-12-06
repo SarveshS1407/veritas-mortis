@@ -104,3 +104,23 @@ Unity Version: `2022.3.62f2` (`Veritas Mortis@b8d360685c2a3990`)
   - Pushed to `origin/main` (non-force) and verified remote `refs/heads/main` matches local `HEAD`.
 - **Test results**: EditMode tests (`7/7` passed) and StandaloneOSX dev build (`0` errors, `0` warnings) validated prior to commits; working tree clean after final push.
 - **Remaining issues**: None. Ready for Phase 2 upon user approval.
+
+---
+
+## Phase 2 — Game Design & Planning
+
+### Task 2.0: Project Inspection, Game Design Document, Visual Spec, Case 01 Spec & Implementation Plan
+- **Status**: VERIFIED
+- **Files modified / added**:
+  - `Documentation/GAME_DESIGN_DOCUMENT.md`
+  - `Documentation/VISUAL_DESIGN_SPECIFICATION.md`
+  - `Documentation/CASE_01_INTERNAL_SPEC.md`
+  - `Documentation/PHASE_2_IMPLEMENTATION_PLAN.md`
+  - `PHASE_AUDIT.md`
+  - `GITHUB_CHANGELOG.md`
+- **Validation performed**:
+  - Inspected existing docs, Unity MCP scene/assets (`29` assets, `MainMenu` clean with `Main Menu` + `Main Camera`), `PHASE_AUDIT.md`, `GITHUB_CHANGELOG.md`, and Git (`main` synced with `origin/main` at `7dca7fc`).
+  - Authored complete GDD (Sections A–F), Visual & Art Direction Spec, internal Case 01 truth/deduction specification (`case_01_locked_annex`), and 8-milestone Phase 2 Implementation Plan (`Milestone 2.1`–`2.8`).
+  - Stopped cleanly prior to Milestone 2.1 gameplay implementation per execution boundary.
+- **Test results**: Documentation-only milestone; Unity state verified clean (`isDirty: false`, `is_compiling: false`).
+- **Remaining issues**: Awaiting user approval to begin Milestone 2.1.
