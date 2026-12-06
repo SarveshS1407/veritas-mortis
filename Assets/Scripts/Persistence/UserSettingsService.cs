@@ -1,0 +1,87 @@
+using System;
+using System.IO;
+using UnityEngine;
+
+namespace VeritasMortis.Persistence
+{
+    /// <summary>Loads and saves versioned user settings as JSON under persistentDataPath.</summary>
+    public static class UserSettingsService
+    {
+        public const string DefaultFileName = "user_settings.json";
+
+        /// <summary>Returns the default on-disk path for persisted user settings.</summary>
+        public static string GetDefaultFilePath()
+        {
+            return Path.Combine(Application.persistentDataPath, DefaultFileName);
+        }
+
+        /// <summary>Loads persisted settings or returns sanitized defaults if missing or invalid.</summary>
+        public static UserSettingsData Load(string filePath = null)
+        {
+            var resolvedPath = string.IsNullOrEmpty(filePath) ? GetDefaultFilePath() : filePath;
+            if (!File.Exists(resolvedPath))
+            {
+                return UserSettingsData.CreateDefault();
+            }
+
+            try
+            {
+                var json = File.ReadAllText(resolvedPath);
+                if (string.IsNullOrWhiteSpace(json))
+                {
+                    return UserSettingsData.CreateDefault();
+                }
+
+                var data = JsonUtility.FromJson<UserSettingsData>(json);
+                if (data == null)
+                {
+                    return UserSettingsData.CreateDefault();
+                }
+
+                data.Sanitize();
+                return data;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[UserSettingsService] Failed to parse settings at '{resolvedPath}', using defaults. {ex.Message}");
+                return UserSettingsData.CreateDefault();
+            }
+        }
+
+        /// <summary>Sanitizes and writes user settings to disk as formatted JSON.</summary>
+        public static bool Save(UserSettingsData data, string filePath = null)
+        {
+            if (data == null)
+            {
+                return false;
+            }
+
+            var resolvedPath = string.IsNullOrEmpty(filePath) ? GetDefaultFilePath() : filePath;
+            var payload = new UserSettingsData
+            {
+                schemaVersion = UserSettingsData.CurrentSchemaVersion,
+                reducedMotion = data.reducedMotion,
+                contrastMode = data.contrastMode
+            };
+            payload.Sanitize();
+
+            try
+            {
+                var directory = Path.GetDirectoryName(resolvedPath);
+                if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
+                {
+                    Directory.CreateDirectory(directory);
+                }
+
+                var json = JsonUtility.ToJson(payload, true);
+                File.WriteAllText(resolvedPath, json);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[UserSettingsService] Failed to save settings to '{resolvedPath}'. {ex.Message}");
+                return false;
+            }
+        }
+    }
+}

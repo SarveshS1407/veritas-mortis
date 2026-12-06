@@ -1,16 +1,102 @@
 using UnityEngine;
+using VeritasMortis.Persistence;
 
 namespace VeritasMortis.UI
 {
     /// <summary>Lightweight, asset-free entry menu for the Unity foundation.</summary>
     public sealed class MainMenuController : MonoBehaviour
     {
-        private enum MenuPage { Menu, CaseFile, Settings, Credits }
+        public enum MenuPage { Menu, CaseFile, Settings, Credits }
+
         private MenuPage currentScreen;
         private bool reducedMotion;
         private int contrastMode;
-        private GUIStyle titleStyle, subtitleStyle, bodyStyle, buttonStyle, smallStyle;
+        private string settingsPathOverride;
+
+        private GUIStyle titleStyle, subtitleStyle, bodyStyle, toggleStyle, buttonStyle, smallStyle;
         private Texture2D buttonNormal, buttonHover;
+        private MainMenuVisualProfile activeProfile;
+        private int appliedContrastMode = -1;
+
+        public MenuPage CurrentScreen => currentScreen;
+        public bool ReducedMotion => reducedMotion;
+        public int ContrastMode => contrastMode;
+
+        private void Awake()
+        {
+            LoadSettings();
+        }
+
+        /// <summary>Overrides the persistence file path (used by automated tests) and reloads settings.</summary>
+        public void ConfigureSettingsPath(string path)
+        {
+            settingsPathOverride = path;
+            LoadSettings();
+        }
+
+        /// <summary>Reloads persisted settings from disk and applies them to the menu and main camera.</summary>
+        public void LoadSettings()
+        {
+            var data = UserSettingsService.Load(settingsPathOverride);
+            reducedMotion = data.reducedMotion;
+            contrastMode = data.contrastMode;
+            ApplyActiveProfile();
+        }
+
+        /// <summary>Updates and persists the reduced-motion accessibility preference.</summary>
+        public void SetReducedMotion(bool enabled)
+        {
+            if (reducedMotion == enabled)
+            {
+                return;
+            }
+
+            reducedMotion = enabled;
+            SaveSettings();
+        }
+
+        /// <summary>Updates, applies, and persists the contrast mode (0 = Standard, 1 = High).</summary>
+        public void SetContrastMode(int mode)
+        {
+            var clamped = Mathf.Clamp(mode, UserSettingsData.ContrastStandard, UserSettingsData.ContrastHigh);
+            if (contrastMode == clamped && appliedContrastMode == clamped)
+            {
+                return;
+            }
+
+            contrastMode = clamped;
+            ApplyActiveProfile();
+            SaveSettings();
+        }
+
+        /// <summary>Switches the active menu page.</summary>
+        public void NavigateTo(MenuPage page)
+        {
+            currentScreen = page;
+        }
+
+        private void SaveSettings()
+        {
+            UserSettingsService.Save(
+                new UserSettingsData
+                {
+                    schemaVersion = UserSettingsData.CurrentSchemaVersion,
+                    reducedMotion = reducedMotion,
+                    contrastMode = contrastMode
+                },
+                settingsPathOverride);
+        }
+
+        private void ApplyActiveProfile()
+        {
+            activeProfile = MainMenuVisualProfile.ForContrastMode(contrastMode);
+            appliedContrastMode = -1;
+            var mainCamera = Camera.main;
+            if (mainCamera != null)
+            {
+                mainCamera.backgroundColor = activeProfile.BackdropColor;
+            }
+        }
 
         private void OnGUI()
         {
@@ -19,7 +105,8 @@ namespace VeritasMortis.UI
             var width = Mathf.Min(760f, Screen.width - 40f);
             var height = Mathf.Min(650f, Screen.height - 40f);
             var panel = new Rect((Screen.width - width) * .5f, (Screen.height - height) * .5f, width, height);
-            DrawPanel(panel);
+            var borderAlpha = MainMenuVisualProfile.EvaluateBorderAlpha(reducedMotion, Time.unscaledTime);
+            DrawPanel(panel, activeProfile, borderAlpha);
             GUILayout.BeginArea(new Rect(panel.x + 42f, panel.y + 34f, panel.width - 84f, panel.height - 68f));
             GUILayout.Label("VERITAS MORTIS", titleStyle);
             GUILayout.Label("THE TRUTH IS BURIED. THE EVIDENCE IS BLEEDING.", subtitleStyle);
@@ -73,10 +160,18 @@ namespace VeritasMortis.UI
         {
             GUILayout.Label("FIELD PREFERENCES", subtitleStyle);
             GUILayout.Space(18f);
-            reducedMotion = GUILayout.Toggle(reducedMotion, "  Reduce atmospheric motion", bodyStyle);
+            var nextReducedMotion = GUILayout.Toggle(reducedMotion, "  Reduce atmospheric motion", toggleStyle);
+            if (nextReducedMotion != reducedMotion)
+            {
+                SetReducedMotion(nextReducedMotion);
+            }
+
             GUILayout.Space(12f);
             if (GUILayout.Button("FORENSIC CONTRAST: " + (contrastMode == 0 ? "STANDARD" : "HIGH"), buttonStyle, GUILayout.Height(48f)))
-                contrastMode = 1 - contrastMode;
+            {
+                SetContrastMode(1 - contrastMode);
+            }
+
             GUILayout.Space(24f);
             if (GUILayout.Button("RETURN TO TITLE", buttonStyle, GUILayout.Height(48f))) currentScreen = MenuPage.Menu;
         }
@@ -95,19 +190,25 @@ namespace VeritasMortis.UI
         private void DrawAtmosphere()
         {
             var old = GUI.color;
-            GUI.color = new Color(.025f, .022f, .023f, 1f);
+            GUI.color = activeProfile.BackdropColor;
             GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
-            GUI.color = new Color(.32f, .035f, .035f, .14f);
+
+            var glow = activeProfile.AtmosphereGlowColor;
+            glow.a = MainMenuVisualProfile.EvaluateGlowAlpha(reducedMotion, Time.unscaledTime, glow.a);
+            GUI.color = glow;
             GUI.DrawTexture(new Rect(0, Screen.height * .73f, Screen.width, Screen.height * .27f), Texture2D.whiteTexture);
             GUI.color = old;
         }
 
-        private static void DrawPanel(Rect panel)
+        private static void DrawPanel(Rect panel, MainMenuVisualProfile profile, float borderAlpha)
         {
             var old = GUI.color;
-            GUI.color = new Color(.075f, .068f, .063f, .97f);
+            GUI.color = profile.PanelColor;
             GUI.DrawTexture(panel, Texture2D.whiteTexture);
-            GUI.color = new Color(.49f, .16f, .12f, 1f);
+
+            var border = profile.BorderColor;
+            border.a *= borderAlpha;
+            GUI.color = border;
             GUI.DrawTexture(new Rect(panel.x, panel.y, panel.width, 2f), Texture2D.whiteTexture);
             GUI.DrawTexture(new Rect(panel.x, panel.yMax - 2f, panel.width, 2f), Texture2D.whiteTexture);
             GUI.color = old;
@@ -115,21 +216,45 @@ namespace VeritasMortis.UI
 
         private void EnsureStyles()
         {
-            if (titleStyle != null) return;
+            if (titleStyle != null && appliedContrastMode == contrastMode)
+            {
+                return;
+            }
+
+            if (appliedContrastMode == -1)
+            {
+                activeProfile = MainMenuVisualProfile.ForContrastMode(contrastMode);
+            }
+
+            DisposeButtonTextures();
+
             titleStyle = new GUIStyle(GUI.skin.label) { fontSize = 30, fontStyle = FontStyle.Bold, wordWrap = true };
-            titleStyle.normal.textColor = new Color(.82f, .77f, .69f);
+            titleStyle.normal.textColor = activeProfile.TitleColor;
+
             subtitleStyle = new GUIStyle(GUI.skin.label) { fontSize = 12, wordWrap = true };
-            subtitleStyle.normal.textColor = new Color(.61f, .25f, .21f);
+            subtitleStyle.normal.textColor = activeProfile.SubtitleColor;
+
             bodyStyle = new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true };
-            bodyStyle.normal.textColor = new Color(.74f, .70f, .63f);
+            bodyStyle.normal.textColor = activeProfile.BodyColor;
+
+            toggleStyle = new GUIStyle(GUI.skin.toggle) { fontSize = 16, wordWrap = true };
+            toggleStyle.normal.textColor = activeProfile.BodyColor;
+            toggleStyle.hover.textColor = activeProfile.TitleColor;
+            toggleStyle.onNormal.textColor = activeProfile.TitleColor;
+            toggleStyle.onHover.textColor = activeProfile.TitleColor;
+
             buttonStyle = new GUIStyle(GUI.skin.button) { fontSize = 14, alignment = TextAnchor.MiddleLeft, padding = new RectOffset(18, 18, 10, 10) };
-            buttonStyle.normal.textColor = new Color(.82f, .77f, .69f);
-            buttonNormal = MakeSolidTexture(new Color(.12f, .105f, .097f));
-            buttonHover = MakeSolidTexture(new Color(.24f, .075f, .065f));
+            buttonStyle.normal.textColor = activeProfile.ButtonTextColor;
+            buttonStyle.hover.textColor = activeProfile.TitleColor;
+            buttonNormal = MakeSolidTexture(activeProfile.ButtonNormalColor);
+            buttonHover = MakeSolidTexture(activeProfile.ButtonHoverColor);
             buttonStyle.normal.background = buttonNormal;
             buttonStyle.hover.background = buttonHover;
+
             smallStyle = new GUIStyle(GUI.skin.label) { fontSize = 11, wordWrap = true };
-            smallStyle.normal.textColor = new Color(.47f, .43f, .39f);
+            smallStyle.normal.textColor = activeProfile.SmallColor;
+
+            appliedContrastMode = contrastMode;
         }
 
         private static Texture2D MakeSolidTexture(Color color)
@@ -140,10 +265,36 @@ namespace VeritasMortis.UI
             return texture;
         }
 
+        private void DisposeButtonTextures()
+        {
+            if (buttonNormal != null)
+            {
+                DestroyImmediateSafe(buttonNormal);
+                buttonNormal = null;
+            }
+
+            if (buttonHover != null)
+            {
+                DestroyImmediateSafe(buttonHover);
+                buttonHover = null;
+            }
+        }
+
+        private static void DestroyImmediateSafe(Object obj)
+        {
+            if (Application.isPlaying)
+            {
+                Destroy(obj);
+            }
+            else
+            {
+                DestroyImmediate(obj);
+            }
+        }
+
         private void OnDestroy()
         {
-            if (buttonNormal != null) Destroy(buttonNormal);
-            if (buttonHover != null) Destroy(buttonHover);
+            DisposeButtonTextures();
         }
     }
 }
