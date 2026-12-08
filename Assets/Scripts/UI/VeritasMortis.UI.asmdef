@@ -2,6 +2,7 @@
   "name": "VeritasMortis.UI",
   "rootNamespace": "VeritasMortis.UI",
   "references": [
+    "VeritasMortis.Core",
     "VeritasMortis.Persistence"
   ],
   "includePlatforms": [],
