@@ -162,6 +162,52 @@ namespace VeritasMortis.Tests.EditMode
             }
         }
 
+        [Test]
+        public void MainMenuController_ContinueOnlyEnabledWhenValidSaveExists()
+        {
+            var savePath = Path.Combine(tempDir, "save_case01.json");
+            var host = new GameObject("TestMainMenuContinue");
+            try
+            {
+                var controller = host.AddComponent<MainMenuController>();
+                controller.ConfigureSettingsPath(tempSettingsPath);
+                controller.ConfigureSavePath(savePath);
+
+                Assert.IsFalse(controller.HasValidSave);
+                Assert.IsEmpty(controller.ContinueCaseId);
+
+                // Corrupt or locked case should not enable Continue.
+                File.WriteAllText(savePath, "{\"schemaVersion\":1,\"caseId\":\"case_02_sealed\"}");
+                controller.RefreshSaveAvailability();
+                Assert.IsFalse(controller.HasValidSave);
+
+                // Valid Case 01 save enables Continue.
+                File.WriteAllText(savePath, "{\"schemaVersion\":1,\"caseId\":\"case_01_locked_annex\"}");
+                controller.RefreshSaveAvailability();
+                Assert.IsTrue(controller.HasValidSave);
+                Assert.AreEqual("case_01_locked_annex", controller.ContinueCaseId);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
+
+        [Test]
+        public void VisualProfile_AmbientDriftAndPageFadeRespectReducedMotion()
+        {
+            float staticDrift0 = MainMenuVisualProfile.EvaluateAmbientDrift(true, 0f, 0.2f, 0.35f);
+            float staticDrift1 = MainMenuVisualProfile.EvaluateAmbientDrift(true, 12.5f, 0.2f, 0.35f);
+            Assert.AreEqual(0.35f, staticDrift0, 0.0001f);
+            Assert.AreEqual(staticDrift0, staticDrift1, 0.0001f);
+
+            float fadeReduced = MainMenuVisualProfile.EvaluatePageFadeAlpha(true, 0.01f, 0.18f);
+            Assert.AreEqual(1f, fadeReduced, 0.0001f);
+
+            float fadeAnimated = MainMenuVisualProfile.EvaluatePageFadeAlpha(false, 0.09f, 0.18f);
+            Assert.AreEqual(0.5f, fadeAnimated, 0.0001f);
+        }
+
         private static float Luminance(Color c)
         {
             return 0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b;
