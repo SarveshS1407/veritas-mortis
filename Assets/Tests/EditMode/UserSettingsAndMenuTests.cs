@@ -208,6 +208,55 @@ namespace VeritasMortis.Tests.EditMode
             Assert.AreEqual(0.5f, fadeAnimated, 0.0001f);
         }
 
+        [Test]
+        public void MainMenuScene_Has3DOfficePerspectiveCameraAndInspectableUgUI()
+        {
+            var previousScene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().path;
+            try
+            {
+                var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+                Assert.IsTrue(scene.IsValid());
+
+                var cam = Camera.main;
+                Assert.IsNotNull(cam);
+                Assert.IsFalse(cam.orthographic, "MainMenu camera must be perspective for 2.5D depth.");
+
+                var office = GameObject.Find("OfficeEnvironment");
+                Assert.IsNotNull(office);
+                var meshes = office.GetComponentsInChildren<MeshRenderer>(true);
+                Assert.GreaterOrEqual(meshes.Length, 25, "MainMenu should contain genuine 3D detective office geometry.");
+                Assert.IsNotNull(office.GetComponent<MainMenuAtmosphereController>());
+
+                var canvas = GameObject.Find("MainMenuCanvas")?.GetComponent<Canvas>();
+                Assert.IsNotNull(canvas);
+                Assert.IsNotNull(canvas.GetComponent<UnityEngine.UI.CanvasScaler>());
+                Assert.IsNotNull(UnityEngine.Object.FindObjectOfType<UnityEngine.EventSystems.EventSystem>());
+
+                var menu = UnityEngine.Object.FindObjectOfType<MainMenuController>();
+                Assert.IsNotNull(menu);
+                Assert.IsNotNull(GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/PagesContainer/Page_Menu/Btn_NewInvestigation")?.GetComponent<UnityEngine.UI.Button>());
+                var continueBtn = GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/PagesContainer/Page_Menu/Btn_Continue")?.GetComponent<UnityEngine.UI.Button>();
+                Assert.IsNotNull(continueBtn);
+
+                var tempSave = Path.Combine(tempDir, "save_case01.json");
+                menu.ConfigureSavePath(tempSave);
+                Assert.IsFalse(menu.HasValidSave);
+                Assert.IsFalse(continueBtn.interactable);
+
+                File.WriteAllText(tempSave, "{\"schemaVersion\":1,\"caseId\":\"case_01_locked_annex\"}");
+                menu.RefreshSaveAvailability();
+                Assert.IsTrue(menu.HasValidSave);
+                Assert.IsTrue(continueBtn.interactable);
+            }
+            finally
+            {
+                if (!string.IsNullOrEmpty(previousScene))
+                {
+                    UnityEditor.SceneManagement.EditorSceneManager.OpenScene(previousScene, UnityEditor.SceneManagement.OpenSceneMode.Single);
+                }
+            }
+        }
+
         private static float Luminance(Color c)
         {
             return 0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b;

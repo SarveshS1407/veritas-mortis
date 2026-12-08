@@ -12,6 +12,7 @@ namespace VeritasMortis.Core
         private const float FadeInDuration = 0.18f;
 
         private SceneTransitionService service;
+        private Coroutine activeTransitionCoroutine;
         private float fadeAlpha;
         private bool isInitialized;
 
@@ -78,6 +79,12 @@ namespace VeritasMortis.Core
 
         private void BeginSceneLoadRoutine(string sceneName)
         {
+            if (activeTransitionCoroutine != null)
+            {
+                StopCoroutine(activeTransitionCoroutine);
+                activeTransitionCoroutine = null;
+            }
+
             var settings = UserSettingsService.Load();
             if (settings.reducedMotion || !gameObject.activeInHierarchy)
             {
@@ -86,7 +93,7 @@ namespace VeritasMortis.Core
                 return;
             }
 
-            StartCoroutine(FadeAndLoadRoutine(sceneName));
+            activeTransitionCoroutine = StartCoroutine(FadeAndLoadRoutine(sceneName));
         }
 
         private IEnumerator FadeAndLoadRoutine(string sceneName)
@@ -122,6 +129,7 @@ namespace VeritasMortis.Core
             }
 
             fadeAlpha = 0f;
+            activeTransitionCoroutine = null;
         }
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)

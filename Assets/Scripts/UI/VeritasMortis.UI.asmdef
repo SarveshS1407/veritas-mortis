@@ -3,7 +3,8 @@
   "rootNamespace": "VeritasMortis.UI",
   "references": [
     "VeritasMortis.Core",
-    "VeritasMortis.Persistence"
+    "VeritasMortis.Persistence",
+    "UnityEngine.UI"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
