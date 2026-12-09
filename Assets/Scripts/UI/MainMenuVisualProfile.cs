@@ -81,20 +81,20 @@ namespace VeritasMortis.UI
 
             return new MainMenuVisualProfile(
                 backdropColor: new Color(0.035f, 0.027f, 0.027f, 1f),       // Obsidian black #090707
-                atmosphereGlowColor: new Color(0.443f, 0.059f, 0.110f, 0.16f), // Dried blood #710F1C
-                panelColor: new Color(0.082f, 0.067f, 0.071f, 0.94f),       // Near-black charcoal #151112
-                borderColor: new Color(0.443f, 0.059f, 0.110f, 1f),         // Dried blood crimson #710F1C
-                titleColor: new Color(0.847f, 0.784f, 0.678f, 1f),          // Aged bone #D8C8AD
-                subtitleColor: new Color(0.647f, 0.157f, 0.208f, 1f),       // Muted crimson highlight #A52835
-                bodyColor: new Color(0.725f, 0.651f, 0.604f, 1f),           // Ash grey #B9A69A
+                atmosphereGlowColor: new Color(0.443f, 0.059f, 0.110f, 0.18f), // Dried blood #710F1C
+                panelColor: new Color(0.082f, 0.067f, 0.071f, 0.94f),       // Charcoal #151112
+                borderColor: new Color(0.443f, 0.059f, 0.110f, 1f),         // Dried blood #710F1C
+                titleColor: new Color(0.847f, 0.784f, 0.678f, 1f),          // Aged parchment #D8C8AD
+                subtitleColor: new Color(0.647f, 0.157f, 0.208f, 1f),       // Fresh dark crimson #A52835
+                bodyColor: new Color(0.776f, 0.733f, 0.663f, 1f),           // Dirty ivory #C6BBA9
                 smallColor: new Color(0.502f, 0.388f, 0.247f, 1f),          // Tarnished brass #80633F
                 buttonNormalColor: new Color(0.129f, 0.035f, 0.051f, 1f),   // Deep oxblood #21090D
-                buttonHoverColor: new Color(0.443f, 0.059f, 0.110f, 1f),    // Dried blood crimson #710F1C
-                buttonTextColor: new Color(0.847f, 0.784f, 0.678f, 1f),     // Aged bone #D8C8AD
-                buttonActiveColor: new Color(0.647f, 0.157f, 0.208f, 1f),   // Muted crimson #A52835
-                lampPoolColor: new Color(0.502f, 0.388f, 0.247f, 0.055f),   // Tarnished brass glow
-                badgeBackgroundColor: new Color(0.048f, 0.035f, 0.038f, 0.95f),
-                mutedRuleColor: new Color(0.32f, 0.23f, 0.18f, 0.55f));
+                buttonHoverColor: new Color(0.443f, 0.059f, 0.110f, 1f),    // Dried blood #710F1C
+                buttonTextColor: new Color(0.847f, 0.784f, 0.678f, 1f),     // Aged parchment #D8C8AD
+                buttonActiveColor: new Color(0.647f, 0.157f, 0.208f, 1f),   // Fresh dark crimson #A52835
+                lampPoolColor: new Color(0.502f, 0.388f, 0.247f, 0.06f),    // Tarnished brass #80633F
+                badgeBackgroundColor: new Color(0.035f, 0.027f, 0.027f, 0.95f),
+                mutedRuleColor: new Color(0.384f, 0.361f, 0.349f, 0.55f));  // Muted concrete grey #625C59
         }
 
         /// <summary>Computes the lower atmosphere glow alpha, held constant when reduced motion is enabled.</summary>

@@ -21,6 +21,9 @@ namespace VeritasMortis.UI
 
         [Header("uGUI Panels")]
         [SerializeField] private Image mainPanelBackground;
+        [SerializeField] private Image subpageBacking;
+        [SerializeField] private GameObject centerScrimObject;
+        [SerializeField] private bool keepMainPanelTransparent = true;
         [SerializeField] private Image mainPanelTopRule;
         [SerializeField] private Image mainPanelBottomRule;
         [SerializeField] private Image mainPanelRightRule;
@@ -499,10 +502,13 @@ namespace VeritasMortis.UI
 
         private void RefreshPageVisibility()
         {
-            if (menuPageRoot != null) menuPageRoot.SetActive(currentScreen == MenuPage.Menu);
+            bool onMainMenu = currentScreen == MenuPage.Menu;
+            if (menuPageRoot != null) menuPageRoot.SetActive(onMainMenu);
             if (caseFilePageRoot != null) caseFilePageRoot.SetActive(currentScreen == MenuPage.CaseFile);
             if (settingsPageRoot != null) settingsPageRoot.SetActive(currentScreen == MenuPage.Settings);
             if (creditsPageRoot != null) creditsPageRoot.SetActive(currentScreen == MenuPage.Credits);
+            if (subpageBacking != null) subpageBacking.gameObject.SetActive(!onMainMenu);
+            if (centerScrimObject != null) centerScrimObject.SetActive(onMainMenu);
         }
 
         private void RefreshContinueControls()
@@ -588,8 +594,15 @@ namespace VeritasMortis.UI
             if (mainPanelBackground != null)
             {
                 var p = activeProfile.PanelColor;
-                p.a = panelAlpha;
+                p.a = keepMainPanelTransparent ? 0f : panelAlpha;
                 mainPanelBackground.color = p;
+            }
+
+            if (subpageBacking != null)
+            {
+                var sb = activeProfile.PanelColor;
+                sb.a = highContrast ? 0.96f : 0.92f;
+                subpageBacking.color = sb;
             }
 
             Color separatorColor = new Color(
