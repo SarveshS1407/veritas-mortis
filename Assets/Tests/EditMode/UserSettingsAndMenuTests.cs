@@ -257,6 +257,197 @@ namespace VeritasMortis.Tests.EditMode
             }
         }
 
+        [Test]
+        public void MainMenuScene_UsesApprovedEditorialFontsAndNoLegacyRuntimeFont()
+        {
+            var previousScene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().path;
+            try
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+                var canvas = GameObject.Find("MainMenuCanvas")?.GetComponent<Canvas>();
+                Assert.IsNotNull(canvas);
+
+                var titleText = GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/HeaderGroup/TitleText")?.GetComponent<UnityEngine.UI.Text>();
+                var eyebrowText = GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/HeaderGroup/ClassificationText")?.GetComponent<UnityEngine.UI.Text>();
+                var taglineText = GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/HeaderGroup/TaglineText")?.GetComponent<UnityEngine.UI.Text>();
+                var caseBodyText = GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/PagesContainer/Page_CaseFile/CaseFileBodyText")?.GetComponent<UnityEngine.UI.Text>();
+                var footerText = GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/FooterText")?.GetComponent<UnityEngine.UI.Text>();
+
+                Assert.IsNotNull(titleText);
+                Assert.IsNotNull(eyebrowText);
+                Assert.IsNotNull(taglineText);
+                Assert.IsNotNull(caseBodyText);
+                Assert.IsNotNull(footerText);
+
+                Assert.AreEqual("EBGaramond-SemiBold", titleText.font.name);
+                Assert.AreEqual("IBMPlexMono-Medium", eyebrowText.font.name);
+                Assert.AreEqual("EBGaramond-Italic", taglineText.font.name);
+                Assert.AreEqual("IBMPlexSans-Regular", caseBodyText.font.name);
+                Assert.AreEqual("IBMPlexMono-Regular", footerText.font.name);
+
+                foreach (var txt in canvas.GetComponentsInChildren<UnityEngine.UI.Text>(true))
+                {
+                    if (!txt.gameObject.activeSelf && txt.name == "MenuPromptText")
+                    {
+                        continue;
+                    }
+
+                    Assert.IsNotNull(txt.font, $"Missing font on {txt.name}");
+                    Assert.AreNotEqual("LegacyRuntime", txt.font.name, $"LegacyRuntime font still assigned on {txt.name}");
+                    Assert.AreNotEqual("Arial", txt.font.name, $"Arial font still assigned on {txt.name}");
+                }
+            }
+            finally
+            {
+                if (!string.IsNullOrEmpty(previousScene))
+                {
+                    UnityEditor.SceneManagement.EditorSceneManager.OpenScene(previousScene, UnityEditor.SceneManagement.OpenSceneMode.Single);
+                }
+            }
+        }
+
+        [Test]
+        public void MainMenuScene_ContinueDisplaysNoSaveTagAndSkipsKeyboardNavigationWithoutSave()
+        {
+            var previousScene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().path;
+            try
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+                var menu = UnityEngine.Object.FindObjectOfType<MainMenuController>();
+                Assert.IsNotNull(menu);
+
+                var newBtn = GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/PagesContainer/Page_Menu/Btn_NewInvestigation")?.GetComponent<UnityEngine.UI.Button>();
+                var continueBtn = GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/PagesContainer/Page_Menu/Btn_Continue")?.GetComponent<UnityEngine.UI.Button>();
+                var caseBtn = GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/PagesContainer/Page_Menu/Btn_CaseFiles")?.GetComponent<UnityEngine.UI.Button>();
+                var statusTag = GameObject.Find("MainMenuCanvas/MainMenuPanel/ContentColumn/PagesContainer/Page_Menu/Btn_Continue/StatusTag")?.GetComponent<UnityEngine.UI.Text>();
+
+                Assert.IsNotNull(newBtn);
+                Assert.IsNotNull(continueBtn);
+                Assert.IsNotNull(caseBtn);
+                Assert.IsNotNull(statusTag);
+
+                var tempSave = Path.Combine(tempDir, "save_nav_check.json");
+                menu.ConfigureSavePath(tempSave);
+                Assert.IsFalse(continueBtn.interactable);
+                Assert.IsTrue(statusTag.gameObject.activeSelf);
+                Assert.AreEqual("NO SAVE ON FILE", statusTag.text);
+                Assert.AreEqual(UnityEngine.UI.Navigation.Mode.None, continueBtn.navigation.mode);
+                Assert.AreEqual(caseBtn, newBtn.navigation.selectOnDown);
+
+                File.WriteAllText(tempSave, "{\"schemaVersion\":1,\"caseId\":\"case_01_locked_annex\"}");
+                menu.RefreshSaveAvailability();
+                Assert.IsTrue(continueBtn.interactable);
+                Assert.IsFalse(statusTag.gameObject.activeSelf);
+                Assert.AreEqual(UnityEngine.UI.Navigation.Mode.Explicit, continueBtn.navigation.mode);
+                Assert.AreEqual(continueBtn, newBtn.navigation.selectOnDown);
+            }
+            finally
+            {
+                if (!string.IsNullOrEmpty(previousScene))
+                {
+                    UnityEditor.SceneManagement.EditorSceneManager.OpenScene(previousScene, UnityEditor.SceneManagement.OpenSceneMode.Single);
+                }
+            }
+        }
+
+        [Test]
+        public void EditorialTextTracking_PreservesCenterAnchorAndFallsBackOnRichOrWrappedText()
+        {
+            var font = UnityEditor.AssetDatabase.LoadAssetAtPath<Font>("Assets/Art/Fonts/EBGaramond-Medium.ttf");
+            Assert.IsNotNull(font);
+
+            var root = new GameObject("TestTrackingCanvas");
+            try
+            {
+                root.AddComponent<Canvas>();
+                var child = new GameObject("Sample");
+                child.transform.SetParent(root.transform, false);
+                var rt = child.AddComponent<RectTransform>();
+                rt.sizeDelta = new Vector2(400f, 120f);
+
+                var text = child.AddComponent<UnityEngine.UI.Text>();
+                text.font = font;
+                text.fontSize = 20;
+                text.alignment = TextAnchor.MiddleCenter;
+                text.horizontalOverflow = HorizontalWrapMode.Overflow;
+                text.supportRichText = false;
+                text.text = "VERITAS MORTIS";
+
+                var tracking = child.AddComponent<EditorialTextTracking>();
+                tracking.TrackingPixels = 4f;
+
+                var gen = text.cachedTextGenerator;
+                gen.Populate(text.text, text.GetGenerationSettings(rt.rect.size));
+                Assert.GreaterOrEqual(gen.vertexCount, 8);
+
+                using (var vh = new UnityEngine.UI.VertexHelper())
+                {
+                    float baseMin = float.MaxValue;
+                    float baseMax = float.MinValue;
+                    for (int i = 0; i < gen.verts.Count; i++)
+                    {
+                        baseMin = Mathf.Min(baseMin, gen.verts[i].position.x);
+                        baseMax = Mathf.Max(baseMax, gen.verts[i].position.x);
+                        vh.AddVert(gen.verts[i]);
+                        if ((i % 4) == 3)
+                        {
+                            int b = i - 3;
+                            vh.AddTriangle(b, b + 1, b + 2);
+                            vh.AddTriangle(b + 2, b + 3, b);
+                        }
+                    }
+
+                    tracking.ModifyMesh(vh);
+                    var tracked = new System.Collections.Generic.List<UIVertex>();
+                    vh.GetUIVertexStream(tracked);
+                    float trkMin = float.MaxValue;
+                    float trkMax = float.MinValue;
+                    for (int i = 0; i < tracked.Count; i++)
+                    {
+                        trkMin = Mathf.Min(trkMin, tracked[i].position.x);
+                        trkMax = Mathf.Max(trkMax, tracked[i].position.x);
+                    }
+
+                    Assert.Greater(trkMax - trkMin, baseMax - baseMin + 10f);
+                    Assert.AreEqual((baseMin + baseMax) * 0.5f, (trkMin + trkMax) * 0.5f, 0.05f);
+                }
+
+                // Rich text must safely fall back with zero distortion
+                text.supportRichText = true;
+                gen.Populate("<b>CASE</b> 01", text.GetGenerationSettings(rt.rect.size));
+                using (var vhRich = new UnityEngine.UI.VertexHelper())
+                {
+                    float richBaseMax = float.MinValue;
+                    for (int i = 0; i < gen.verts.Count; i++)
+                    {
+                        richBaseMax = Mathf.Max(richBaseMax, gen.verts[i].position.x);
+                        vhRich.AddVert(gen.verts[i]);
+                        if ((i % 4) == 3)
+                        {
+                            int b = i - 3;
+                            vhRich.AddTriangle(b, b + 1, b + 2);
+                            vhRich.AddTriangle(b + 2, b + 3, b);
+                        }
+                    }
+
+                    tracking.ModifyMesh(vhRich);
+                    var richOut = new System.Collections.Generic.List<UIVertex>();
+                    vhRich.GetUIVertexStream(richOut);
+                    float richAfterMax = float.MinValue;
+                    for (int i = 0; i < richOut.Count; i++)
+                    {
+                        richAfterMax = Mathf.Max(richAfterMax, richOut[i].position.x);
+                    }
+
+                    Assert.AreEqual(richBaseMax, richAfterMax, 0.001f);
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
         private static float Luminance(Color c)
         {
             return 0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b;

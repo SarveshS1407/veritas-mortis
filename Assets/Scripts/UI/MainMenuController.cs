@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using VeritasMortis.Core;
 using VeritasMortis.Persistence;
@@ -20,10 +22,18 @@ namespace VeritasMortis.UI
         [SerializeField] private Image mainPanelBackground;
         [SerializeField] private Image mainPanelTopRule;
         [SerializeField] private Image mainPanelBottomRule;
+        [SerializeField] private Image mainPanelRightRule;
         [SerializeField] private Image headerCrimsonRule;
+        [SerializeField] private Image headerCrimsonPip;
+        [SerializeField] private Image menuSeparatorPrimary;
+        [SerializeField] private Image menuSeparatorSecondary;
+        [SerializeField] private Image caseFileRule;
+        [SerializeField] private Image settingsRule;
+        [SerializeField] private Image creditsRule;
         [SerializeField] private Image footerRule;
         [SerializeField] private Image dossierBadgeBackground;
         [SerializeField] private Image dossierBadgeAccent;
+        [SerializeField] private Image dossierBadgeTopRule;
         [SerializeField] private GameObject menuPageRoot;
         [SerializeField] private GameObject caseFilePageRoot;
         [SerializeField] private GameObject settingsPageRoot;
@@ -34,6 +44,7 @@ namespace VeritasMortis.UI
         [SerializeField] private Text titleText;
         [SerializeField] private Text taglineText;
         [SerializeField] private Text footerText;
+        [SerializeField] private Text dossierBadgeHeaderText;
         [SerializeField] private Text dossierBadgeText;
         [SerializeField] private Text menuPromptText;
         [SerializeField] private Text caseFileHeaderText;
@@ -75,6 +86,7 @@ namespace VeritasMortis.UI
         private string continueCaseId = string.Empty;
         private MainMenuVisualProfile activeProfile;
         private bool uiListenersBound;
+        private readonly List<Selectable> pageFocusBuffer = new List<Selectable>(8);
 
         public MenuPage CurrentScreen => currentScreen;
         public bool ReducedMotion => reducedMotion;
@@ -95,12 +107,20 @@ namespace VeritasMortis.UI
             if (Application.isPlaying)
             {
                 GameBootstrap.EnsureRuntime();
+                SelectInitialFocusForCurrentPage();
             }
         }
 
         private void Update()
         {
-            if (!Application.isPlaying || reducedMotion || headerCrimsonRule == null)
+            if (!Application.isPlaying)
+            {
+                return;
+            }
+
+            HandleKeyboardNavigationShortcuts();
+
+            if (reducedMotion || headerCrimsonRule == null)
             {
                 return;
             }
@@ -112,6 +132,10 @@ namespace VeritasMortis.UI
             if (mainPanelTopRule != null)
             {
                 mainPanelTopRule.color = ruleColor;
+            }
+            if (headerCrimsonPip != null)
+            {
+                headerCrimsonPip.color = ruleColor;
             }
         }
 
@@ -195,8 +219,13 @@ namespace VeritasMortis.UI
         /// <summary>Switches the active menu page.</summary>
         public void NavigateTo(MenuPage page)
         {
+            MenuPage previous = currentScreen;
             currentScreen = page;
             RefreshPageVisibility();
+            if (Application.isPlaying)
+            {
+                SelectInitialFocusForCurrentPage(previous);
+            }
         }
 
         /// <summary>Starts a new investigation flow by opening the Case Selection desk.</summary>
@@ -339,16 +368,27 @@ namespace VeritasMortis.UI
 
             if (continueButtonLabel != null)
             {
-                continueButtonLabel.text = hasValidSave ? "CONTINUE" : "CONTINUE  [NO SAVE]";
+                continueButtonLabel.text = "CONTINUE";
             }
+
+            if (continueButton != null)
+            {
+                var optionVisual = continueButton.GetComponent<MainMenuOptionVisual>();
+                if (optionVisual != null)
+                {
+                    optionVisual.SetDisabledTag(!hasValidSave, "NO SAVE ON FILE");
+                }
+            }
+
+            RefreshMenuKeyboardNavigation();
 
             if (dossierBadgeText != null)
             {
-                string saveState = hasValidSave ? "READY" : "NONE";
+                string saveState = hasValidSave ? "AVAILABLE" : "NONE";
                 string motionState = reducedMotion ? "REDUCED" : "CINEMATIC";
                 string contrastState = contrastMode == UserSettingsData.ContrastHigh ? "HIGH" : "STD";
                 dossierBadgeText.text =
-                    $"INVESTIGATOR: ARTHUR VANCE  •  ASHDOWN COUNTY, 1998\nACTIVE FILE: 01 (ANNEX B-04)  •  SAVE: {saveState}  •  {motionState}/{contrastState}";
+                    $"INVESTIGATOR  A. VANCE\nACTIVE FILE   CASE 01  •  ANNEX B-04\nRECORD SAVE   {saveState}\nDISPLAY       {contrastState}  •  {motionState}";
             }
         }
 
@@ -368,7 +408,9 @@ namespace VeritasMortis.UI
 
         private void ApplyProfileToUgUI()
         {
-            float panelAlpha = contrastMode == UserSettingsData.ContrastHigh ? 0.94f : 0.85f;
+            bool highContrast = contrastMode == UserSettingsData.ContrastHigh;
+            float panelAlpha = highContrast ? 0.95f : 0.90f;
+            float badgeAlpha = highContrast ? 0.96f : 0.92f;
             if (mainPanelBackground != null)
             {
                 var p = activeProfile.PanelColor;
@@ -376,58 +418,88 @@ namespace VeritasMortis.UI
                 mainPanelBackground.color = p;
             }
 
+            Color separatorColor = new Color(
+                activeProfile.SmallColor.r,
+                activeProfile.SmallColor.g,
+                activeProfile.SmallColor.b,
+                highContrast ? 0.34f : 0.18f);
+
             if (mainPanelTopRule != null) mainPanelTopRule.color = activeProfile.BorderColor;
             if (mainPanelBottomRule != null) mainPanelBottomRule.color = activeProfile.MutedRuleColor;
+            if (mainPanelRightRule != null) mainPanelRightRule.color = separatorColor;
             if (headerCrimsonRule != null) headerCrimsonRule.color = activeProfile.BorderColor;
+            if (headerCrimsonPip != null) headerCrimsonPip.color = activeProfile.BorderColor;
+            if (menuSeparatorPrimary != null) menuSeparatorPrimary.color = separatorColor;
+            if (menuSeparatorSecondary != null) menuSeparatorSecondary.color = separatorColor;
+            if (caseFileRule != null) caseFileRule.color = activeProfile.BorderColor;
+            if (settingsRule != null) settingsRule.color = activeProfile.BorderColor;
+            if (creditsRule != null) creditsRule.color = activeProfile.BorderColor;
             if (footerRule != null) footerRule.color = activeProfile.MutedRuleColor;
 
             if (dossierBadgeBackground != null)
             {
                 var b = activeProfile.BadgeBackgroundColor;
-                b.a = panelAlpha;
+                b.a = badgeAlpha;
                 dossierBadgeBackground.color = b;
             }
 
-            if (dossierBadgeAccent != null) dossierBadgeAccent.color = activeProfile.BorderColor;
+            if (dossierBadgeAccent != null) dossierBadgeAccent.color = separatorColor;
+            if (dossierBadgeTopRule != null) dossierBadgeTopRule.color = activeProfile.BorderColor;
+
+            Color taglineColor = activeProfile.BodyColor;
+            taglineColor.a = highContrast ? 1f : 0.88f;
 
             SetTextColor(classificationText, activeProfile.SubtitleColor);
             SetTextColor(titleText, activeProfile.TitleColor);
-            SetTextColor(taglineText, activeProfile.SmallColor);
-            SetTextColor(footerText, activeProfile.SmallColor);
-            SetTextColor(dossierBadgeText, activeProfile.SmallColor);
+            SetTextColor(taglineText, taglineColor);
+            SetTextColor(footerText, highContrast ? activeProfile.BodyColor : activeProfile.SmallColor);
+            SetTextColor(dossierBadgeHeaderText, activeProfile.SubtitleColor);
+            SetTextColor(dossierBadgeText, activeProfile.BodyColor);
             SetTextColor(menuPromptText, activeProfile.BodyColor);
-            SetTextColor(caseFileHeaderText, activeProfile.SubtitleColor);
+            SetTextColor(caseFileHeaderText, activeProfile.TitleColor);
             SetTextColor(caseFileTitleText, activeProfile.TitleColor);
             SetTextColor(caseFileBodyText, activeProfile.BodyColor);
             SetTextColor(caseFileSealedText, activeProfile.SmallColor);
-            SetTextColor(settingsHeaderText, activeProfile.SubtitleColor);
+            SetTextColor(settingsHeaderText, activeProfile.TitleColor);
             SetTextColor(reducedMotionLabelText, activeProfile.BodyColor);
             SetTextColor(reducedMotionHintText, activeProfile.SmallColor);
             SetTextColor(contrastHintText, activeProfile.SmallColor);
-            SetTextColor(creditsHeaderText, activeProfile.SubtitleColor);
+            SetTextColor(creditsHeaderText, activeProfile.TitleColor);
             SetTextColor(creditsBodyText, activeProfile.BodyColor);
-            SetTextColor(creditsDetailsText, activeProfile.SmallColor);
+            SetTextColor(creditsDetailsText, activeProfile.BodyColor);
 
             if (reducedMotionCheckBg != null) reducedMotionCheckBg.color = activeProfile.ButtonNormalColor;
             if (reducedMotionCheckmark != null) reducedMotionCheckmark.color = activeProfile.BorderColor;
 
-            StyleButton(newInvestigationButton, true);
-            StyleButton(continueButton, false, !hasValidSave);
-            StyleButton(caseFilesButton, false);
-            StyleButton(settingsButton, false);
-            StyleButton(creditsButton, false);
-            StyleButton(quitButton, false);
-            StyleButton(openCaseSelectionButton, true);
-            StyleButton(caseFileBackButton, false);
-            StyleButton(contrastModeButton, false);
-            StyleButton(settingsBackButton, false);
-            StyleButton(creditsBackButton, false);
+            StyleButton(newInvestigationButton, true, false, false);
+            StyleButton(continueButton, true, !hasValidSave, false);
+            StyleButton(caseFilesButton, false, false, false);
+            StyleButton(settingsButton, false, false, false);
+            StyleButton(creditsButton, false, false, false);
+            StyleButton(quitButton, false, false, true);
+            StyleButton(openCaseSelectionButton, true, false, false);
+            StyleButton(caseFileBackButton, false, false, false);
+            StyleButton(contrastModeButton, false, false, false);
+            StyleButton(settingsBackButton, false, false, false);
+            StyleButton(creditsBackButton, false, false, false);
         }
 
-        private void StyleButton(Button button, bool isPrimary, bool isUnavailable = false)
+        private void StyleButton(Button button, bool isPrimary, bool isUnavailable = false, bool isExit = false)
         {
             if (button == null)
             {
+                return;
+            }
+
+            var optionVisual = button.GetComponent<MainMenuOptionVisual>();
+            if (optionVisual != null)
+            {
+                optionVisual.ConfigureTheme(
+                    activeProfile,
+                    contrastMode == UserSettingsData.ContrastHigh,
+                    reducedMotion,
+                    isPrimary,
+                    isExit);
                 return;
             }
 
@@ -461,6 +533,178 @@ namespace VeritasMortis.UI
                         ? activeProfile.MutedRuleColor
                         : (isPrimary ? activeProfile.BorderColor : activeProfile.MutedRuleColor);
                 }
+            }
+        }
+
+        private void HandleKeyboardNavigationShortcuts()
+        {
+            if (Input.GetKeyDown(KeyCode.Escape) && currentScreen != MenuPage.Menu)
+            {
+                NavigateTo(MenuPage.Menu);
+                return;
+            }
+
+            if (Input.GetKeyDown(KeyCode.Tab))
+            {
+                bool reverse = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+                StepKeyboardFocus(reverse ? -1 : 1);
+            }
+        }
+
+        private void RefreshMenuKeyboardNavigation()
+        {
+            var menuChain = new List<Selectable>(6);
+            AddIfValid(menuChain, newInvestigationButton);
+            if (hasValidSave) AddIfValid(menuChain, continueButton);
+            AddIfValid(menuChain, caseFilesButton);
+            AddIfValid(menuChain, settingsButton);
+            AddIfValid(menuChain, creditsButton);
+            AddIfValid(menuChain, quitButton);
+            WireVerticalChain(menuChain);
+
+            if (continueButton != null && !hasValidSave)
+            {
+                continueButton.navigation = new Navigation { mode = Navigation.Mode.None };
+            }
+
+            var caseChain = new List<Selectable>(2);
+            AddIfValid(caseChain, openCaseSelectionButton);
+            AddIfValid(caseChain, caseFileBackButton);
+            WireVerticalChain(caseChain);
+
+            var settingsChain = new List<Selectable>(3);
+            AddIfValid(settingsChain, reducedMotionToggle);
+            AddIfValid(settingsChain, contrastModeButton);
+            AddIfValid(settingsChain, settingsBackButton);
+            WireVerticalChain(settingsChain);
+
+            var creditsChain = new List<Selectable>(1);
+            AddIfValid(creditsChain, creditsBackButton);
+            WireVerticalChain(creditsChain);
+        }
+
+        private static void AddIfValid(List<Selectable> list, Selectable selectable)
+        {
+            if (selectable != null && selectable.interactable)
+            {
+                list.Add(selectable);
+            }
+        }
+
+        private static void WireVerticalChain(List<Selectable> chain)
+        {
+            int count = chain.Count;
+            if (count == 0)
+            {
+                return;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                var nav = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = chain[(i - 1 + count) % count],
+                    selectOnDown = chain[(i + 1) % count]
+                };
+                chain[i].navigation = nav;
+            }
+        }
+
+        private void SelectInitialFocusForCurrentPage(MenuPage previousPage = MenuPage.Menu)
+        {
+            var eventSystem = EventSystem.current;
+            if (eventSystem == null)
+            {
+                return;
+            }
+
+            Selectable target = null;
+            switch (currentScreen)
+            {
+                case MenuPage.CaseFile:
+                    target = openCaseSelectionButton != null ? (Selectable)openCaseSelectionButton : caseFileBackButton;
+                    break;
+                case MenuPage.Settings:
+                    target = reducedMotionToggle != null ? (Selectable)reducedMotionToggle : contrastModeButton;
+                    break;
+                case MenuPage.Credits:
+                    target = creditsBackButton;
+                    break;
+                default:
+                    if (previousPage == MenuPage.CaseFile && caseFilesButton != null) target = caseFilesButton;
+                    else if (previousPage == MenuPage.Settings && settingsButton != null) target = settingsButton;
+                    else if (previousPage == MenuPage.Credits && creditsButton != null) target = creditsButton;
+                    else target = newInvestigationButton;
+                    break;
+            }
+
+            if (target != null && target.gameObject.activeInHierarchy && target.interactable)
+            {
+                eventSystem.SetSelectedGameObject(target.gameObject);
+            }
+        }
+
+        private void StepKeyboardFocus(int direction)
+        {
+            var eventSystem = EventSystem.current;
+            if (eventSystem == null)
+            {
+                return;
+            }
+
+            pageFocusBuffer.Clear();
+            switch (currentScreen)
+            {
+                case MenuPage.CaseFile:
+                    AddIfActiveAndInteractable(pageFocusBuffer, openCaseSelectionButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, caseFileBackButton);
+                    break;
+                case MenuPage.Settings:
+                    AddIfActiveAndInteractable(pageFocusBuffer, reducedMotionToggle);
+                    AddIfActiveAndInteractable(pageFocusBuffer, contrastModeButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, settingsBackButton);
+                    break;
+                case MenuPage.Credits:
+                    AddIfActiveAndInteractable(pageFocusBuffer, creditsBackButton);
+                    break;
+                default:
+                    AddIfActiveAndInteractable(pageFocusBuffer, newInvestigationButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, continueButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, caseFilesButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, settingsButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, creditsButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, quitButton);
+                    break;
+            }
+
+            if (pageFocusBuffer.Count == 0)
+            {
+                return;
+            }
+
+            var currentGo = eventSystem.currentSelectedGameObject;
+            int idx = -1;
+            for (int i = 0; i < pageFocusBuffer.Count; i++)
+            {
+                if (pageFocusBuffer[i].gameObject == currentGo)
+                {
+                    idx = i;
+                    break;
+                }
+            }
+
+            int nextIdx = idx < 0
+                ? (direction > 0 ? 0 : pageFocusBuffer.Count - 1)
+                : (idx + direction + pageFocusBuffer.Count) % pageFocusBuffer.Count;
+            eventSystem.SetSelectedGameObject(pageFocusBuffer[nextIdx].gameObject);
+        }
+
+        private static void AddIfActiveAndInteractable(List<Selectable> list, Selectable selectable)
+        {
+            if (selectable != null && selectable.gameObject.activeInHierarchy && selectable.interactable)
+            {
+                list.Add(selectable);
             }
         }
 
