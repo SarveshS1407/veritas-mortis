@@ -13,7 +13,6 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _ALPHABLEND_ON
-  - _EMISSION
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -69,7 +68,7 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 10
     - _GlossMapScale: 1
-    - _Glossiness: 0.36
+    - _Glossiness: 0.44
     - _GlossyReflections: 1
     - _Metallic: 0.02
     - _Mode: 2
@@ -81,6 +80,6 @@ Material:
     - _UVSec: 0
     - _ZWrite: 0
     m_Colors:
-    - _Color: {r: 0.58, g: 0.07, b: 0.11, a: 0.88}
-    - _EmissionColor: {r: 0.11, g: 0.01, b: 0.016, a: 1}
+    - _Color: {r: 0.8, g: 0.11, b: 0.15, a: 0.92}
+    - _EmissionColor: {r: 0.12, g: 0.011, b: 0.016, a: 1}
   m_BuildTextureStacks: []
