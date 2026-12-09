@@ -39,6 +39,12 @@ namespace VeritasMortis.UI
         private float currentHighlightFactor;
         private Vector2 baseContentAnchoredPos;
         private bool baseContentCached;
+        private MainMenuAudioController audioController;
+
+        public void SetAudioController(MainMenuAudioController audio)
+        {
+            audioController = audio;
+        }
 
         private void Awake()
         {
@@ -132,6 +138,7 @@ namespace VeritasMortis.UI
         {
             if (!IsRowInteractable()) return;
             isHovered = true;
+            if (audioController != null) audioController.PlayHover();
             if (reducedMotion) ApplyInstantState();
         }
 
@@ -146,6 +153,7 @@ namespace VeritasMortis.UI
         {
             if (!IsRowInteractable()) return;
             isPressed = true;
+            if (audioController != null) audioController.PlaySelect();
             if (reducedMotion) ApplyInstantState();
         }
 
@@ -158,6 +166,7 @@ namespace VeritasMortis.UI
         public void OnSelect(BaseEventData eventData)
         {
             if (!IsRowInteractable()) return;
+            if (!isSelected && audioController != null) audioController.PlayHover();
             isSelected = true;
             if (reducedMotion) ApplyInstantState();
         }
@@ -216,14 +225,16 @@ namespace VeritasMortis.UI
 
             if (highlightWash != null)
             {
-                Color wash = highContrast
-                    ? new Color(0.165f, 0.051f, 0.043f, 1f)
-                    : activeProfile.ButtonHoverColor;
-                float maxAlpha = highContrast ? 0.78f : 0.34f;
+                Color wash = highlightWash.sprite != null
+                    ? Color.white
+                    : (highContrast ? new Color(0.165f, 0.051f, 0.043f, 1f) : activeProfile.ButtonHoverColor);
+                float maxAlpha = highlightWash.sprite != null
+                    ? (highContrast ? 0.92f : 0.78f)
+                    : (highContrast ? 0.78f : 0.34f);
                 if (pressed)
                 {
-                    wash = activeProfile.ButtonActiveColor;
-                    maxAlpha = highContrast ? 0.88f : 0.56f;
+                    if (highlightWash.sprite == null) wash = activeProfile.ButtonActiveColor;
+                    maxAlpha = highContrast ? 0.98f : 0.92f;
                 }
                 wash.a = interactable ? (normalized * maxAlpha) : 0f;
                 highlightWash.color = wash;

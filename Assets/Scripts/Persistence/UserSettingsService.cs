@@ -61,7 +61,14 @@ namespace VeritasMortis.Persistence
             {
                 schemaVersion = UserSettingsData.CurrentSchemaVersion,
                 reducedMotion = data.reducedMotion,
-                contrastMode = data.contrastMode
+                contrastMode = data.contrastMode,
+                masterVolume = data.masterVolume,
+                musicVolume = data.musicVolume,
+                sfxVolume = data.sfxVolume,
+                filmGrainEnabled = data.filmGrainEnabled,
+                fullscreen = data.fullscreen,
+                qualityLevel = data.qualityLevel,
+                resolutionIndex = data.resolutionIndex
             };
             payload.Sanitize();
 

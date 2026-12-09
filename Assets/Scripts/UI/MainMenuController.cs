@@ -17,6 +17,7 @@ namespace VeritasMortis.UI
 
         [Header("Scene & Atmosphere")]
         [SerializeField] private MainMenuAtmosphereController atmosphereController;
+        [SerializeField] private MainMenuAudioController audioController;
 
         [Header("uGUI Panels")]
         [SerializeField] private Image mainPanelBackground;
@@ -77,9 +78,39 @@ namespace VeritasMortis.UI
         [SerializeField] private Button settingsBackButton;
         [SerializeField] private Button creditsBackButton;
 
+        [Header("Extended Settings Controls")]
+        [SerializeField] private Button masterVolumeButton;
+        [SerializeField] private Text masterVolumeButtonLabel;
+        [SerializeField] private Button musicVolumeButton;
+        [SerializeField] private Text musicVolumeButtonLabel;
+        [SerializeField] private Button sfxVolumeButton;
+        [SerializeField] private Text sfxVolumeButtonLabel;
+        [SerializeField] private Button resolutionButton;
+        [SerializeField] private Text resolutionButtonLabel;
+        [SerializeField] private Button displayModeButton;
+        [SerializeField] private Text displayModeButtonLabel;
+        [SerializeField] private Button graphicsQualityButton;
+        [SerializeField] private Text graphicsQualityButtonLabel;
+        [SerializeField] private Button filmGrainButton;
+        [SerializeField] private Text filmGrainButtonLabel;
+
         private MenuPage currentScreen;
         private bool reducedMotion;
         private int contrastMode;
+        private float masterVolume = 0.85f;
+        private float musicVolume = 0.75f;
+        private float sfxVolume = 0.85f;
+        private bool filmGrainEnabled = true;
+        private bool fullscreen = true;
+        private int qualityLevel = -1;
+        private int resolutionIndex = -1;
+        private static readonly Vector2Int[] ResolutionPresets =
+        {
+            new Vector2Int(1280, 720),
+            new Vector2Int(1600, 900),
+            new Vector2Int(1920, 1080),
+            new Vector2Int(1024, 768)
+        };
         private string settingsPathOverride;
         private string savePathOverride;
         private bool hasValidSave;
@@ -182,9 +213,90 @@ namespace VeritasMortis.UI
             var data = UserSettingsService.Load(settingsPathOverride);
             reducedMotion = data.reducedMotion;
             contrastMode = data.contrastMode;
+            masterVolume = data.masterVolume;
+            musicVolume = data.musicVolume;
+            sfxVolume = data.sfxVolume;
+            filmGrainEnabled = data.filmGrainEnabled;
+            fullscreen = data.fullscreen;
+            qualityLevel = data.qualityLevel >= 0 ? Mathf.Clamp(data.qualityLevel, 0, Mathf.Max(0, QualitySettings.names.Length - 1)) : QualitySettings.GetQualityLevel();
+            resolutionIndex = data.resolutionIndex >= 0 ? data.resolutionIndex % ResolutionPresets.Length : 0;
             ApplyActiveProfile();
             SyncAtmosphere();
+            SyncAudio();
             RefreshUiState();
+        }
+
+        public void CycleMasterVolume()
+        {
+            masterVolume = StepVolume(masterVolume);
+            SyncAudio();
+            SaveSettings();
+            RefreshSettingsControls();
+        }
+
+        public void CycleMusicVolume()
+        {
+            musicVolume = StepVolume(musicVolume);
+            SyncAudio();
+            SaveSettings();
+            RefreshSettingsControls();
+        }
+
+        public void CycleSfxVolume()
+        {
+            sfxVolume = StepVolume(sfxVolume);
+            SyncAudio();
+            SaveSettings();
+            RefreshSettingsControls();
+        }
+
+        public void CycleResolution()
+        {
+            resolutionIndex = (resolutionIndex + 1) % ResolutionPresets.Length;
+            var preset = ResolutionPresets[resolutionIndex];
+            if (Application.isPlaying)
+            {
+                Screen.SetResolution(preset.x, preset.y, fullscreen);
+            }
+            SaveSettings();
+            RefreshSettingsControls();
+        }
+
+        public void ToggleDisplayMode()
+        {
+            fullscreen = !fullscreen;
+            if (Application.isPlaying)
+            {
+                Screen.fullScreen = fullscreen;
+            }
+            SaveSettings();
+            RefreshSettingsControls();
+        }
+
+        public void CycleGraphicsQuality()
+        {
+            int count = Mathf.Max(1, QualitySettings.names.Length);
+            qualityLevel = (qualityLevel + 1) % count;
+            if (Application.isPlaying)
+            {
+                QualitySettings.SetQualityLevel(qualityLevel, true);
+            }
+            SaveSettings();
+            RefreshSettingsControls();
+        }
+
+        public void ToggleFilmGrain()
+        {
+            filmGrainEnabled = !filmGrainEnabled;
+            SyncAtmosphere();
+            SaveSettings();
+            RefreshSettingsControls();
+        }
+
+        private static float StepVolume(float current)
+        {
+            float next = Mathf.Round((current + 0.25f) * 4f) / 4f;
+            return next > 1.01f ? 0f : Mathf.Clamp01(next);
         }
 
         /// <summary>Updates and persists the reduced-motion accessibility preference.</summary>
@@ -224,6 +336,11 @@ namespace VeritasMortis.UI
             RefreshPageVisibility();
             if (Application.isPlaying)
             {
+                if (previous != page)
+                {
+                    if (atmosphereController != null) atmosphereController.TriggerPageDistortion();
+                    if (audioController != null) audioController.PlayTransition();
+                }
                 SelectInitialFocusForCurrentPage(previous);
             }
         }
@@ -300,6 +417,14 @@ namespace VeritasMortis.UI
                 contrastModeButton.onClick.AddListener(() => SetContrastMode(1 - contrastMode));
             }
 
+            if (masterVolumeButton != null) masterVolumeButton.onClick.AddListener(CycleMasterVolume);
+            if (musicVolumeButton != null) musicVolumeButton.onClick.AddListener(CycleMusicVolume);
+            if (sfxVolumeButton != null) sfxVolumeButton.onClick.AddListener(CycleSfxVolume);
+            if (resolutionButton != null) resolutionButton.onClick.AddListener(CycleResolution);
+            if (displayModeButton != null) displayModeButton.onClick.AddListener(ToggleDisplayMode);
+            if (graphicsQualityButton != null) graphicsQualityButton.onClick.AddListener(CycleGraphicsQuality);
+            if (filmGrainButton != null) filmGrainButton.onClick.AddListener(ToggleFilmGrain);
+
             uiListenersBound = true;
         }
 
@@ -315,7 +440,14 @@ namespace VeritasMortis.UI
                 {
                     schemaVersion = UserSettingsData.CurrentSchemaVersion,
                     reducedMotion = reducedMotion,
-                    contrastMode = contrastMode
+                    contrastMode = contrastMode,
+                    masterVolume = masterVolume,
+                    musicVolume = musicVolume,
+                    sfxVolume = sfxVolume,
+                    filmGrainEnabled = filmGrainEnabled,
+                    fullscreen = fullscreen,
+                    qualityLevel = qualityLevel,
+                    resolutionIndex = resolutionIndex
                 },
                 settingsPathOverride);
         }
@@ -340,6 +472,20 @@ namespace VeritasMortis.UI
             if (atmosphereController != null)
             {
                 atmosphereController.SetReducedMotion(reducedMotion);
+                atmosphereController.SetFilmGrainEnabled(filmGrainEnabled);
+            }
+        }
+
+        private void SyncAudio()
+        {
+            if (audioController == null && Application.isPlaying)
+            {
+                audioController = GetComponent<MainMenuAudioController>() ?? FindObjectOfType<MainMenuAudioController>();
+            }
+
+            if (audioController != null)
+            {
+                audioController.ApplyVolumes(masterVolume, musicVolume, sfxVolume);
             }
         }
 
@@ -368,7 +514,7 @@ namespace VeritasMortis.UI
 
             if (continueButtonLabel != null)
             {
-                continueButtonLabel.text = "CONTINUE";
+                continueButtonLabel.text = "CONTINUE INVESTIGATION";
             }
 
             if (continueButton != null)
@@ -403,6 +549,34 @@ namespace VeritasMortis.UI
             {
                 contrastModeButtonLabel.text = "FORENSIC CONTRAST: " +
                     (contrastMode == UserSettingsData.ContrastStandard ? "STANDARD" : "HIGH");
+            }
+
+            if (masterVolumeButtonLabel != null) masterVolumeButtonLabel.text = $"MASTER VOLUME: {Mathf.RoundToInt(masterVolume * 100f)}%";
+            if (musicVolumeButtonLabel != null) musicVolumeButtonLabel.text = $"AMBIENCE / MUSIC: {Mathf.RoundToInt(musicVolume * 100f)}%";
+            if (sfxVolumeButtonLabel != null) sfxVolumeButtonLabel.text = $"EFFECTS VOLUME: {Mathf.RoundToInt(sfxVolume * 100f)}%";
+
+            if (resolutionButtonLabel != null)
+            {
+                var r = ResolutionPresets[Mathf.Clamp(resolutionIndex, 0, ResolutionPresets.Length - 1)];
+                resolutionButtonLabel.text = $"RESOLUTION: {r.x} x {r.y}";
+            }
+
+            if (displayModeButtonLabel != null)
+            {
+                displayModeButtonLabel.text = "DISPLAY MODE: " + (fullscreen ? "FULLSCREEN" : "WINDOWED");
+            }
+
+            if (graphicsQualityButtonLabel != null)
+            {
+                string qName = (QualitySettings.names != null && QualitySettings.names.Length > 0)
+                    ? QualitySettings.names[Mathf.Clamp(qualityLevel, 0, QualitySettings.names.Length - 1)].ToUpperInvariant()
+                    : "DEFAULT";
+                graphicsQualityButtonLabel.text = $"GRAPHICS QUALITY: {qName}";
+            }
+
+            if (filmGrainButtonLabel != null)
+            {
+                filmGrainButtonLabel.text = "FILM GRAIN & SEEPAGE: " + (filmGrainEnabled ? "ON" : "OFF");
             }
         }
 
@@ -480,6 +654,13 @@ namespace VeritasMortis.UI
             StyleButton(openCaseSelectionButton, true, false, false);
             StyleButton(caseFileBackButton, false, false, false);
             StyleButton(contrastModeButton, false, false, false);
+            StyleButton(masterVolumeButton, false, false, false);
+            StyleButton(musicVolumeButton, false, false, false);
+            StyleButton(sfxVolumeButton, false, false, false);
+            StyleButton(resolutionButton, false, false, false);
+            StyleButton(displayModeButton, false, false, false);
+            StyleButton(graphicsQualityButton, false, false, false);
+            StyleButton(filmGrainButton, false, false, false);
             StyleButton(settingsBackButton, false, false, false);
             StyleButton(creditsBackButton, false, false, false);
         }
@@ -494,6 +675,7 @@ namespace VeritasMortis.UI
             var optionVisual = button.GetComponent<MainMenuOptionVisual>();
             if (optionVisual != null)
             {
+                optionVisual.SetAudioController(audioController);
                 optionVisual.ConfigureTheme(
                     activeProfile,
                     contrastMode == UserSettingsData.ContrastHigh,
@@ -572,7 +754,14 @@ namespace VeritasMortis.UI
             AddIfValid(caseChain, caseFileBackButton);
             WireVerticalChain(caseChain);
 
-            var settingsChain = new List<Selectable>(3);
+            var settingsChain = new List<Selectable>(10);
+            AddIfValid(settingsChain, masterVolumeButton);
+            AddIfValid(settingsChain, musicVolumeButton);
+            AddIfValid(settingsChain, sfxVolumeButton);
+            AddIfValid(settingsChain, resolutionButton);
+            AddIfValid(settingsChain, displayModeButton);
+            AddIfValid(settingsChain, graphicsQualityButton);
+            AddIfValid(settingsChain, filmGrainButton);
             AddIfValid(settingsChain, reducedMotionToggle);
             AddIfValid(settingsChain, contrastModeButton);
             AddIfValid(settingsChain, settingsBackButton);
@@ -626,7 +815,7 @@ namespace VeritasMortis.UI
                     target = openCaseSelectionButton != null ? (Selectable)openCaseSelectionButton : caseFileBackButton;
                     break;
                 case MenuPage.Settings:
-                    target = reducedMotionToggle != null ? (Selectable)reducedMotionToggle : contrastModeButton;
+                    target = masterVolumeButton != null ? (Selectable)masterVolumeButton : (reducedMotionToggle != null ? (Selectable)reducedMotionToggle : contrastModeButton);
                     break;
                 case MenuPage.Credits:
                     target = creditsBackButton;
@@ -661,6 +850,13 @@ namespace VeritasMortis.UI
                     AddIfActiveAndInteractable(pageFocusBuffer, caseFileBackButton);
                     break;
                 case MenuPage.Settings:
+                    AddIfActiveAndInteractable(pageFocusBuffer, masterVolumeButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, musicVolumeButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, sfxVolumeButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, resolutionButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, displayModeButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, graphicsQualityButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, filmGrainButton);
                     AddIfActiveAndInteractable(pageFocusBuffer, reducedMotionToggle);
                     AddIfActiveAndInteractable(pageFocusBuffer, contrastModeButton);
                     AddIfActiveAndInteractable(pageFocusBuffer, settingsBackButton);

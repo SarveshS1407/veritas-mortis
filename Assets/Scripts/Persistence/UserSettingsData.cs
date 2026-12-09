@@ -14,6 +14,13 @@ namespace VeritasMortis.Persistence
         public int schemaVersion = CurrentSchemaVersion;
         public bool reducedMotion;
         public int contrastMode;
+        public float masterVolume = 0.85f;
+        public float musicVolume = 0.75f;
+        public float sfxVolume = 0.85f;
+        public bool filmGrainEnabled = true;
+        public bool fullscreen = true;
+        public int qualityLevel = -1;
+        public int resolutionIndex = -1;
 
         /// <summary>Creates a new settings instance with default values.</summary>
         public static UserSettingsData CreateDefault()
@@ -22,7 +29,14 @@ namespace VeritasMortis.Persistence
             {
                 schemaVersion = CurrentSchemaVersion,
                 reducedMotion = false,
-                contrastMode = ContrastStandard
+                contrastMode = ContrastStandard,
+                masterVolume = 0.85f,
+                musicVolume = 0.75f,
+                sfxVolume = 0.85f,
+                filmGrainEnabled = true,
+                fullscreen = true,
+                qualityLevel = -1,
+                resolutionIndex = -1
             };
         }
 
@@ -35,6 +49,9 @@ namespace VeritasMortis.Persistence
             }
 
             contrastMode = Mathf.Clamp(contrastMode, ContrastStandard, ContrastHigh);
+            masterVolume = Mathf.Clamp01(masterVolume);
+            musicVolume = Mathf.Clamp01(musicVolume);
+            sfxVolume = Mathf.Clamp01(sfxVolume);
         }
     }
 }
