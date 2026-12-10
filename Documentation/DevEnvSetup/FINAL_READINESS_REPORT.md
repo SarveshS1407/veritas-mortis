@@ -105,3 +105,42 @@ All 7 added packages resolved in `Packages/packages-lock.json`, compiled with **
 1. Open Antigravity on `/Users/kingpin/Developer/Veritas Mortis` and click **Refresh** on `sculta` & `hullyeah` (and **Sign In** on `scenario` if you want AI 3D/PBR generation).
 2. Generate hard-surface 1998 props via **Sculta** (`sculta` MCP or CLI), condition/audit with **Hullyeah**, optimize via `Tools/AssetPipeline/veritas_asset_pipeline.py`, and generate Built-in PBR maps via `Tools/AssetPipeline/pbr_map_generator.py`.
 3. Drop `.glb` outputs into `Assets/Art/Models/` — Unity `com.atteneder.gltfast@5.0.4` automatically imports them as multi-mesh PBR prefabs ready to place, light, and verify live via `unityMCP`.
+
+---
+
+## 8. Main Menu Final Visual Acceptance & Gold-Master Sign-Off (2026-12-10)
+
+A full end-to-end visual acceptance review and final polish pass was executed on `Assets/Scenes/MainMenu.unity` prior to closing Phase 1 / Phase 1B.
+
+### A. Final Polish Improvements Applied
+1. **Eliminated Artificial Window Specular Glare Blobs:** Disabled `_SpecularHighlights` and `_GlossyReflections` on `Mat_WindowGlass` and `Mat_RainStreak`, and disabled the opaque `ExteriorSilhouette` cube that was occluding the painted 1998 rainy exterior backdrop (`Mat_Env_RainyExterior1998`), restoring clean rainy-night depth through the window.
+2. **Extended 3D Noir Venetian Blinds:** Rebuilt `VenetianBlinds3D` with 17 angled slats and dual vertical lift cords spanning the upper half of the window cleanly behind `VERITAS MORTIS`.
+3. **Precision Investigation Board Framing:** Sized and centered `Sculta_EvidenceBoard` (`x = 2.60`, `scale = 0.86`) cleanly between `WindowFrameRight` (`x = 1.98`) and `RightWall` (`x = 3.25`), completely clearing the final `S` of `VERITAS MORTIS` for 100% letterform contrast while displaying the framed board, mounted brass picture-lamp, newspaper clipping, Polaroid, Annex B-04 blueprint, and red yarn strings without wall clipping.
+4. **Right Corner Depth & Reflections:** Repositioned `ArchiveBookshelf` (`x = 3.02, z = 1.88`) and re-baked `OfficeReflectionProbe` (`256px` HDR Box Projection) alongside re-aimed `EvidenceBoardPictureLight`.
+
+### B. Full Verification & Test Matrix
+- **Scene Integrity Audit:** `0` missing scripts, `0` missing materials, `233` active renderers, `24,124` triangles total, `2` real-time shadow-casting lights (`DeskLampSpotLight` + `WindowMoonlightSpot`).
+- **Live Play Mode Interactive Verification (`1920×1080`):**
+  - Opening 8-beat reveal completes cleanly and supports instant skip (`CompleteRevealImmediately`, zero input lock).
+  - `Continue Investigation` is properly disabled (`interactable = false`) when no save exists, displays `NO SAVE ON FILE`, and keyboard navigation skips directly `Btn_NewInvestigation → Btn_CaseFiles`.
+  - `Case Files`, `Settings` (including Contrast Mode & Reduced Motion toggle persistence round-trip), `Credits`, and `Return to Title` all transition cleanly with dynamic `[ESC] RETURN` footer guidance.
+  - `Quit` button verified wired and interactable.
+- **Automated EditMode Test Suite:** **22 / 22 PASSED** (`0` failed, `0` skipped, `2.02s`).
+- **Unity Console Errors:** **0 errors** across Edit Mode, Play Mode, and test runs.
+
+### C. Performance Observations (Apple Silicon MacBook Air M1, 8 GB)
+- **Live Play Mode Frame Rate at Full HD `1920×1080`:** **`68.2 FPS`** with ACES Filmic tonemapping, Scalable AO, Depth of Field, Bloom, Chromatic Aberration (`0.06`), Box-Projected HDR `ReflectionProbe`, volumetric light shafts, and 2 soft shadow lights (`shadowDistance = 14m`).
+- **Render Pipeline:** Unity `2022.3.62f2 LTS` Built-in Render Pipeline preserved untouched.
+- **Zero Per-Frame GC Allocations:** Confirmed across `MainMenuController`, `MainMenuAtmosphereController`, `MainMenuOptionVisual`, and `MainMenuAudioController`.
+
+### D. Final Full-HD (`1920×1080`) Acceptance Screenshots (`Documentation/Final_Acceptance_QA/`)
+- `Documentation/Final_Acceptance_QA/01_final_main_menu_1080p.png` — Final Gold-Master Main Menu (`1920×1080`)
+- `Documentation/Final_Acceptance_QA/02_final_hover_casefiles_1080p.png` — Hover on `03 CASE FILES` (contextual whisper + Investigation Board lighting shift)
+- `Documentation/Final_Acceptance_QA/03_final_case_files_1080p.png` — `CASE FILES` archival subpage (`1920×1080`)
+- `Documentation/Final_Acceptance_QA/04_final_settings_1080p.png` — `SETTINGS` archival subpage with brass-bordered Reduced Motion toggle (`1920×1080`)
+- `Documentation/Final_Acceptance_QA/05_final_environment_1080p.png` — Unobstructed 3D 1998 detective office render (`1920×1080`)
+
+### E. Remaining Limitations & Decisions Awaiting Owner Approval
+- **Audio:** Currently 100% legal procedural DSP synthesis (seamless 12s rainy ambience, 60Hz lamp hum, mechanical clock tick/tock, paper page-turns, thunder). Approval is requested if you later wish to source or record external licensed foley/music stems.
+- **Scenario Cloud MCP:** Remains unauthenticated per owner guardrail (zero credits spent).
+- **Next Milestone Authorization:** Ready to begin **Milestone 2 (`CaseSelection.unity` Cinematic Case Archive Desk)** upon your explicit approval.
