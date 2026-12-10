@@ -15,11 +15,12 @@
 - **Particle & Texture Budgets:** Cap active particles conservatively; reuse PBR materials; prefer 512x512–1024x1024 textures for hero assets and 256x256–512x512 for secondary props.
 
 ## 3. Approved 3D Asset & Production Toolchain
-1. **Primary Procedural 3D Modeling:** **Sculta** (`sculta` CLI / `sculta-mcp` MCP server) — Z-up meters, strict watertight manifold modeling, bevels, CSG booleans, subsurf, LSCM UVs, `.glb` export, studio preview PNGs. **Do not install or require Blender without explicit owner approval.**
-2. **Mesh Conditioning, UV Atlas, LOD & Collision Hulls:** **Hullyeah** (`hullyeah` CLI / `hullyeah-mcp` MCP server) — conditions GenAI/procedural meshes, generates convex collision hulls, LODs, and clay/zebra visual audits.
-3. **Mesh Optimization:** **gltfpack** (`zeux/meshoptimizer`) via `Tools/AssetPipeline/veritas_asset_pipeline.py` with profile selection (`hero`, `character`, `prop`, `modular`, `small`). Never aggressively decimate hero assets.
-4. **AI Asset & PBR Generation:** **Scenario** (`scenario` MCP & skills) when authenticated and credit-approved — always check free vs billed `dry_run` costs before executing paid jobs.
-5. **Unity Import & Scene Integration:** Unity `com.unity.cloud.gltfast` (`.glb` import) + **CoplayDev Unity MCP** (`unityMCP` on `http://127.0.0.1:8080/mcp`).
+1. **Primary Procedural 3D Modeling:** **Sculta** (`sculta` CLI / `sculta-mcp` MCP server) — Z-up meters, watertight manifold modeling, modular architecture, walls/floors/doors/windows, furniture, hard-surface & forensic props, bevels, CSG booleans, subsurf, LSCM UVs, `.glb` export, studio preview PNGs.
+2. **Specialist 3D DCC (Hybrid Companion):** **Blender `4.5.17 LTS`** (macOS Apple Silicon `arm64`, `/Applications/Blender.app`) via the local-only CoplayDev Unity MCP `blender_bridge` (`127.0.0.1:9876`, `ahujasid/blender-mcp` `addon.py`) — used for organic modeling/sculpting, human characters, clothing, advanced UV/texture preparation, rigging/skinning/weight painting, animation prep, and complex assets exceeding Sculta's capabilities. Keep Blender closed during Unity Play Mode testing and heavy lightmap baking on 8 GB M1 RAM, and never expose port `9876` externally.
+3. **Mesh Conditioning, UV Atlas, LOD & Collision Hulls:** **Hullyeah** (`hullyeah` CLI / `hullyeah-mcp` MCP server) — non-destructive conditioning (preserving UV seams, hard edges, materials, multi-part hierarchies, pivots/orientation), intelligent LODs and convex collision hulls where appropriate, and clay/zebra visual audits. Never run static mesh conditioning on skinned character assets.
+4. **Mesh Optimization & Validation:** **gltfpack** (`zeux/meshoptimizer`) + isolated Python pipeline (`Tools/AssetPipeline/.venv/` with `Pillow`, `numpy`, `trimesh`, `pygltflib`) via `Tools/AssetPipeline/veritas_asset_pipeline.py` with profile selection (`hero`, `character`, `prop`, `modular`, `small`). Never aggressively decimate hero assets.
+5. **AI Asset & PBR Generation:** **Scenario** (`scenario` MCP & skills) when authenticated and credit-approved — always check free vs billed `dry_run` costs before executing paid jobs.
+6. **Unity Import & Scene Integration:** Unity `com.atteneder.gltfast@5.0.4` (OpenUPM `.glb` import) + native Unity `.fbx` Humanoid import + **CoplayDev Unity MCP** (`unityMCP` on `http://127.0.0.1:8080/mcp`).
 
 ## 4. Folder Structure & Naming Conventions
 - `Assets/Scenes/` — Authoritative scenes (`MainMenu.unity`, `CaseSelection.unity`, `Investigation_01_LockedAnnex.unity`). Never create duplicate production scenes.
