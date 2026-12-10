@@ -64,6 +64,11 @@ namespace VeritasMortis.UI
         [SerializeField] private CanvasGroup versionStampRevealGroup;
         [SerializeField] private CanvasGroup[] staggeredNavRows;
 
+        [Header("Phase 1C Bloodbound UI Animations")]
+        [SerializeField] private BloodboundTitleMotion titleMotionEffect;
+        [SerializeField] private BloodboundDripGraphic[] bloodDripLayers;
+        [SerializeField] private UnityEngine.Playables.PlayableDirector introTimelineDirector;
+
         private Vector3 baseCameraPosition;
         private Quaternion baseCameraRotation;
         private bool hasBaseCameraPose;
@@ -238,6 +243,13 @@ namespace VeritasMortis.UI
             if (skipHintCanvasGroup != null) skipHintCanvasGroup.alpha = 0f;
             if (headerRuleRect != null) headerRuleRect.localScale = new Vector3(0f, 1f, 1f);
             if (titleBloodDripOverlay != null) titleBloodDripOverlay.fillAmount = 0f;
+            if (titleMotionEffect != null) titleMotionEffect.RevealProgress = 0f;
+            SetAllBloodDripsActive(false);
+            if (introTimelineDirector != null && Application.isPlaying)
+            {
+                introTimelineDirector.time = 0;
+                introTimelineDirector.Play();
+            }
             if (staggeredNavRows != null)
             {
                 for (int i = 0; i < staggeredNavRows.Length; i++)
@@ -306,6 +318,29 @@ namespace VeritasMortis.UI
             {
                 audioController = FindObjectOfType<MainMenuAudioController>();
             }
+
+            if (bloodDripLayers != null && audioController != null)
+            {
+                for (int i = 0; i < bloodDripLayers.Length; i++)
+                {
+                    if (bloodDripLayers[i] != null)
+                    {
+                        bloodDripLayers[i].SetDropletAudioCallback(audioController.PlayBloodDrip);
+                    }
+                }
+            }
+        }
+
+        private void SetAllBloodDripsActive(bool active)
+        {
+            if (bloodDripLayers == null) return;
+            for (int i = 0; i < bloodDripLayers.Length; i++)
+            {
+                if (bloodDripLayers[i] != null)
+                {
+                    bloodDripLayers[i].SetDripsActive(active);
+                }
+            }
         }
 
         private void ApplyFilmGrainVisibility()
@@ -340,6 +375,14 @@ namespace VeritasMortis.UI
             if (versionStampRevealGroup != null) versionStampRevealGroup.alpha = 1f;
             if (skipHintCanvasGroup != null) skipHintCanvasGroup.alpha = 0f;
             if (titleBloodDripOverlay != null) titleBloodDripOverlay.fillAmount = 1f;
+            if (titleMotionEffect != null) titleMotionEffect.RevealProgress = 1f;
+            SetAllBloodDripsActive(true);
+            if (introTimelineDirector != null && introTimelineDirector.playableAsset != null)
+            {
+                introTimelineDirector.time = introTimelineDirector.duration;
+                introTimelineDirector.Evaluate();
+                introTimelineDirector.Stop();
+            }
 
             if (staggeredNavRows != null)
             {
@@ -368,6 +411,22 @@ namespace VeritasMortis.UI
             {
                 if (reducedMotion) coffeeSteamParticles.Pause(true);
                 else if (!coffeeSteamParticles.isPlaying && Application.isPlaying) coffeeSteamParticles.Play(true);
+            }
+
+            if (titleMotionEffect != null)
+            {
+                titleMotionEffect.SetReducedMotion(reducedMotion);
+            }
+
+            if (bloodDripLayers != null)
+            {
+                for (int i = 0; i < bloodDripLayers.Length; i++)
+                {
+                    if (bloodDripLayers[i] != null)
+                    {
+                        bloodDripLayers[i].SetReducedMotion(reducedMotion);
+                    }
+                }
             }
 
             if (transitionFlashOverlay != null && reducedMotion)
@@ -478,20 +537,22 @@ namespace VeritasMortis.UI
                     // Beat 3 (0.20 - 1.15s): Banker's lamp tungsten filament warms up cleanly
                     lampWarmupFactor = Smooth01((revealElapsed - 0.18f) / 0.95f);
 
-                    // Beat 4 (0.88 - 1.78s): Title reveal with subtle scale settle
+                    // Beat 4 (0.88 - 1.78s): Per-character title reveal + subtle scale settle
                     float titleA = Smooth01((revealElapsed - 0.88f) / 0.85f);
-                    if (titleCanvasGroup != null) titleCanvasGroup.alpha = titleA;
+                    if (titleCanvasGroup != null) titleCanvasGroup.alpha = Mathf.Clamp01((revealElapsed - 0.75f) / 0.35f);
+                    if (titleMotionEffect != null) titleMotionEffect.RevealProgress = titleA;
                     if (titleRectTransform != null)
                     {
                         float sc = Mathf.Lerp(1.032f, 1f, titleA);
                         titleRectTransform.localScale = new Vector3(sc, sc, 1f);
                     }
 
-                    // Beat 5 (1.50 - 2.15s): Crimson hairline draws + Tagline & Case reference appear
+                    // Beat 5 (1.50 - 2.15s): Crimson hairline draws + Tagline + Blood drips begin forming
                     float ruleProgress = Smooth01((revealElapsed - 1.48f) / 0.52f);
                     if (headerRuleRect != null) headerRuleRect.localScale = new Vector3(ruleProgress, 1f, 1f);
                     if (taglineCanvasGroup != null) taglineCanvasGroup.alpha = Smooth01((revealElapsed - 1.62f) / 0.58f);
                     if (titleBloodDripOverlay != null) titleBloodDripOverlay.fillAmount = Smooth01((revealElapsed - 1.55f) / 0.85f);
+                    if (revealElapsed >= 1.65f) SetAllBloodDripsActive(true);
 
                     // Beat 6-7 (2.05 - 3.15s): Menu rows cascade in smoothly + Footer emerges
                     float navMaster = Smooth01((revealElapsed - 2.02f) / 0.45f);

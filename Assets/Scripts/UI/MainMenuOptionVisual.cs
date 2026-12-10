@@ -6,8 +6,9 @@ using UnityEngine.UI;
 namespace VeritasMortis.UI
 {
     /// <summary>
-    /// Frameless editorial menu row visual controller handling smooth hover, keyboard focus, pressed, and disabled
-    /// states, contextual focus notifications, and strict Reduced Motion accessibility compliance.
+    /// Sinister frameless editorial menu row visual controller handling smooth crimson illumination,
+    /// letter-spacing hover expansion, blood-red underline sweep, archival focus indicator, rare restrained
+    /// electrical micro-flicker, reactive blood-bead spawning, and strict Reduced Motion compliance.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class MainMenuOptionVisual : MonoBehaviour,
@@ -23,10 +24,13 @@ namespace VeritasMortis.UI
         [SerializeField] private Text indexText;
         [SerializeField] private Text labelText;
         [SerializeField] private Text statusTagText;
+        [SerializeField] private Text indicatorGlyph;
+        [SerializeField] private BloodboundDripGraphic reactiveDripGraphic;
 
         [Header("Behavior")]
-        [SerializeField] private float hoverIndentPixels = 6f;
-        [SerializeField] private float transitionSpeed = 11f;
+        [SerializeField] private float hoverIndentPixels = 8f;
+        [SerializeField] private float transitionSpeed = 9.5f;
+        [SerializeField] private float hoverTrackingBonus = 2.8f;
 
         private bool isHovered;
         private bool isSelected;
@@ -40,15 +44,28 @@ namespace VeritasMortis.UI
         private float currentHighlightFactor;
         private Vector2 baseContentAnchoredPos;
         private bool baseContentCached;
+        private EditorialTextTracking labelTracking;
+        private float baseTrackingPixels;
+        private bool baseTrackingCached;
         private MainMenuAudioController audioController;
         private Action<string, string> focusEnteredCallback;
         private Action focusClearedCallback;
         private string focusContextKey = "default";
         private string focusDescription = string.Empty;
 
+        // Rare, restrained electrical micro-flicker state
+        private float glitchTimer;
+        private float nextHoverGlitchTime;
+        private float lastReactiveDripTime = -10f;
+
         public void SetAudioController(MainMenuAudioController audio)
         {
             audioController = audio;
+        }
+
+        public void SetReactiveDripGraphic(BloodboundDripGraphic dripGraphic)
+        {
+            reactiveDripGraphic = dripGraphic;
         }
 
         /// <summary>Binds contextual focus callbacks so hover/keyboard selection updates whisper text and room lighting.</summary>
@@ -63,6 +80,7 @@ namespace VeritasMortis.UI
         private void Awake()
         {
             CacheBaseContentPosition();
+            CacheLabelTracking();
             if (targetButton == null)
             {
                 targetButton = GetComponent<Button>();
@@ -82,6 +100,7 @@ namespace VeritasMortis.UI
             isHovered = false;
             isSelected = false;
             isPressed = false;
+            glitchTimer = 0f;
             currentHighlightFactor = 0f;
             ApplyInstantState();
         }
@@ -93,9 +112,12 @@ namespace VeritasMortis.UI
                 return;
             }
 
+            float dt = Time.unscaledDeltaTime;
             float targetFactor = ResolveTargetFactor();
+
             if (reducedMotion)
             {
+                glitchTimer = 0f;
                 if (!Mathf.Approximately(currentHighlightFactor, targetFactor))
                 {
                     currentHighlightFactor = targetFactor;
@@ -104,9 +126,33 @@ namespace VeritasMortis.UI
                 return;
             }
 
+            bool dirty = false;
             if (!Mathf.Approximately(currentHighlightFactor, targetFactor))
             {
-                currentHighlightFactor = Mathf.MoveTowards(currentHighlightFactor, targetFactor, Time.unscaledDeltaTime * transitionSpeed);
+                currentHighlightFactor = Mathf.MoveTowards(currentHighlightFactor, targetFactor, dt * transitionSpeed);
+                dirty = true;
+            }
+
+            // Rare, subtle electrical interference micro-flicker while sustained hover/focus is active
+            if ((isHovered || isSelected) && IsRowInteractable())
+            {
+                if (glitchTimer <= 0f && Time.unscaledTime >= nextHoverGlitchTime)
+                {
+                    glitchTimer = 0.085f;
+                    nextHoverGlitchTime = Time.unscaledTime + 11.5f + Mathf.Abs(Mathf.Sin(Time.unscaledTime * 2.1f)) * 5.5f;
+                    if (audioController != null) audioController.PlayStaticGlitch();
+                    dirty = true;
+                }
+            }
+
+            if (glitchTimer > 0f)
+            {
+                glitchTimer = Mathf.Max(0f, glitchTimer - dt);
+                dirty = true;
+            }
+
+            if (dirty)
+            {
                 ApplyCurrentFactor();
             }
         }
@@ -115,6 +161,7 @@ namespace VeritasMortis.UI
         public void ConfigureTheme(MainMenuVisualProfile profile, bool isHighContrast, bool isReducedMotion, bool primaryRow, bool exitRow)
         {
             CacheBaseContentPosition();
+            CacheLabelTracking();
             activeProfile = profile;
             hasTheme = true;
             highContrast = isHighContrast;
@@ -152,12 +199,13 @@ namespace VeritasMortis.UI
         {
             if (!IsRowInteractable())
             {
-                // Still show contextual explanation for disabled Continue without activating hover animation
                 focusEnteredCallback?.Invoke(focusContextKey, focusDescription);
                 return;
             }
             isHovered = true;
+            nextHoverGlitchTime = Time.unscaledTime + 6.5f;
             if (audioController != null) audioController.PlayHover();
+            TriggerReactiveBloodBead(0.03f, 22f);
             focusEnteredCallback?.Invoke(focusContextKey, focusDescription);
             if (reducedMotion) ApplyInstantState();
         }
@@ -166,6 +214,7 @@ namespace VeritasMortis.UI
         {
             isHovered = false;
             isPressed = false;
+            glitchTimer = 0f;
             if (!isSelected)
             {
                 focusClearedCallback?.Invoke();
@@ -177,7 +226,9 @@ namespace VeritasMortis.UI
         {
             if (!IsRowInteractable()) return;
             isPressed = true;
+            if (!reducedMotion) glitchTimer = 0.075f;
             if (audioController != null) audioController.PlaySelect();
+            TriggerReactiveBloodBead(0.06f, 32f);
             if (reducedMotion) ApplyInstantState();
         }
 
@@ -192,6 +243,8 @@ namespace VeritasMortis.UI
             if (!IsRowInteractable()) return;
             if (!isSelected && audioController != null) audioController.PlayHover();
             isSelected = true;
+            nextHoverGlitchTime = Time.unscaledTime + 8.5f;
+            TriggerReactiveBloodBead(0.03f, 22f);
             focusEnteredCallback?.Invoke(focusContextKey, focusDescription);
             if (reducedMotion) ApplyInstantState();
         }
@@ -200,11 +253,26 @@ namespace VeritasMortis.UI
         {
             isSelected = false;
             isPressed = false;
+            glitchTimer = 0f;
             if (!isHovered)
             {
                 focusClearedCallback?.Invoke();
             }
             if (reducedMotion) ApplyInstantState();
+        }
+
+        private void TriggerReactiveBloodBead(float normX, float maxLen)
+        {
+            if (reducedMotion || reactiveDripGraphic == null)
+            {
+                return;
+            }
+            if ((Time.unscaledTime - lastReactiveDripTime) < 1.8f)
+            {
+                return;
+            }
+            lastReactiveDripTime = Time.unscaledTime;
+            reactiveDripGraphic.TriggerTransientDrip(normX, -2f, maxLen, 2.8f);
         }
 
         private bool IsRowInteractable()
@@ -214,16 +282,8 @@ namespace VeritasMortis.UI
 
         private float ResolveTargetFactor()
         {
-            if (!IsRowInteractable())
-            {
-                return 0f;
-            }
-
-            if (isPressed)
-            {
-                return 1.35f;
-            }
-
+            if (!IsRowInteractable()) return 0f;
+            if (isPressed) return 1.35f;
             return (isHovered || isSelected) ? 1f : 0f;
         }
 
@@ -236,12 +296,22 @@ namespace VeritasMortis.UI
             }
         }
 
+        private void CacheLabelTracking()
+        {
+            if (labelText != null && !baseTrackingCached)
+            {
+                labelTracking = labelText.GetComponent<EditorialTextTracking>();
+                if (labelTracking != null)
+                {
+                    baseTrackingPixels = labelTracking.TrackingPixels;
+                    baseTrackingCached = true;
+                }
+            }
+        }
+
         private void ApplyInstantState()
         {
-            if (!hasTheme)
-            {
-                return;
-            }
+            if (!hasTheme) return;
             currentHighlightFactor = ResolveTargetFactor();
             ApplyCurrentFactor();
         }
@@ -250,46 +320,59 @@ namespace VeritasMortis.UI
         {
             bool interactable = IsRowInteractable();
             float rawNorm = Mathf.Clamp01(currentHighlightFactor);
-            float eased = rawNorm * rawNorm * (3f - 2f * rawNorm); // SmoothStep curve
+            float eased = rawNorm * rawNorm * (3f - 2f * rawNorm);
             bool pressed = currentHighlightFactor > 1.05f;
+            float glitchEnv = (!reducedMotion && glitchTimer > 0f) ? Mathf.Sin((glitchTimer / 0.085f) * Mathf.PI) : 0f;
+            float glitchJitterX = glitchEnv * Mathf.Sin(Time.unscaledTime * 190f) * 1.6f;
 
             if (highlightWash != null)
             {
                 Color wash = highlightWash.sprite != null
-                    ? Color.white
-                    : (highContrast ? new Color(0.165f, 0.051f, 0.043f, 1f) : activeProfile.ButtonHoverColor);
+                    ? new Color(0.85f, 0.14f, 0.18f, 1f)
+                    : (highContrast ? new Color(0.24f, 0.04f, 0.05f, 1f) : new Color(0.36f, 0.03f, 0.06f, 1f));
                 float maxAlpha = highlightWash.sprite != null
-                    ? (highContrast ? 0.90f : 0.72f)
-                    : (highContrast ? 0.76f : 0.30f);
-                if (pressed)
-                {
-                    if (highlightWash.sprite == null) wash = activeProfile.ButtonActiveColor;
-                    maxAlpha = highContrast ? 0.96f : 0.88f;
-                }
-                wash.a = interactable ? (eased * maxAlpha) : 0f;
+                    ? (highContrast ? 0.88f : 0.70f)
+                    : (highContrast ? 0.72f : 0.34f);
+                if (pressed) maxAlpha = Mathf.Min(0.95f, maxAlpha + 0.18f);
+                wash.a = interactable ? (eased * maxAlpha * (1f - 0.25f * glitchEnv)) : 0f;
                 highlightWash.color = wash;
             }
 
             if (focusRail != null)
             {
-                Color rail = activeProfile.BorderColor;
+                Color rail = pressed
+                    ? new Color(0.82f, 0.12f, 0.17f, 1f)
+                    : new Color(0.58f, 0.06f, 0.10f, 1f);
                 rail.a = interactable ? eased : 0f;
                 focusRail.color = rail;
+                var rt = focusRail.rectTransform;
+                rt.localScale = new Vector3(1f, Mathf.Lerp(0.35f, 1f, eased), 1f);
             }
 
             if (hoverHairline != null)
             {
-                Color line = highContrast ? activeProfile.BorderColor : activeProfile.SmallColor;
-                line.a = interactable ? (eased * (highContrast ? 0.95f : 0.34f)) : 0f;
+                Color line = highContrast
+                    ? new Color(0.86f, 0.20f, 0.26f, 1f)
+                    : new Color(0.56f, 0.07f, 0.11f, 1f);
+                line.a = interactable ? (eased * (highContrast ? 0.95f : 0.72f)) : 0f;
                 hoverHairline.color = line;
+                var hrt = hoverHairline.rectTransform;
+                hrt.pivot = new Vector2(0f, 0.5f);
+                hrt.localScale = new Vector3(reducedMotion ? (eased > 0.5f ? 1f : 0f) : eased, 1f, 1f);
+            }
+
+            if (indicatorGlyph != null)
+            {
+                Color gc = new Color(0.76f, 0.14f, 0.19f, interactable ? eased : 0f);
+                indicatorGlyph.color = gc;
             }
 
             if (indexText != null)
             {
                 if (!interactable)
                 {
-                    Color disabledIndex = highContrast ? activeProfile.BodyColor : activeProfile.SmallColor;
-                    disabledIndex.a = 0.62f;
+                    Color disabledIndex = activeProfile.SmallColor;
+                    disabledIndex.a = 0.56f;
                     indexText.color = disabledIndex;
                 }
                 else
@@ -297,7 +380,8 @@ namespace VeritasMortis.UI
                     Color defaultIndex = highContrast
                         ? new Color(activeProfile.BodyColor.r, activeProfile.BodyColor.g, activeProfile.BodyColor.b, 0.78f)
                         : activeProfile.SmallColor;
-                    indexText.color = Color.Lerp(defaultIndex, activeProfile.SubtitleColor, eased);
+                    Color hoverIndex = new Color(0.84f, 0.18f, 0.23f, 1f);
+                    indexText.color = Color.Lerp(defaultIndex, hoverIndex, eased);
                 }
             }
 
@@ -306,7 +390,7 @@ namespace VeritasMortis.UI
                 if (!interactable)
                 {
                     Color disabledLabel = activeProfile.SmallColor;
-                    disabledLabel.a = 0.72f;
+                    disabledLabel.a = 0.68f;
                     labelText.color = disabledLabel;
                 }
                 else
@@ -314,25 +398,36 @@ namespace VeritasMortis.UI
                     Color baseLabel = isPrimaryRow
                         ? Color.Lerp(activeProfile.BodyColor, activeProfile.TitleColor, 0.55f)
                         : activeProfile.BodyColor;
-                    if (isExitRow)
-                    {
-                        baseLabel.a = highContrast ? 0.86f : 0.76f;
-                    }
-                    Color activeLabel = pressed ? Color.white : activeProfile.TitleColor;
-                    labelText.color = Color.Lerp(baseLabel, activeLabel, eased);
+                    if (isExitRow) baseLabel.a = highContrast ? 0.86f : 0.76f;
+
+                    Color sinisterGlow = pressed
+                        ? new Color(0.98f, 0.82f, 0.78f, 1f)
+                        : Color.Lerp(activeProfile.TitleColor, new Color(0.95f, 0.72f, 0.68f, 1f), 0.35f);
+                    Color finalCol = Color.Lerp(baseLabel, sinisterGlow, eased);
+                    finalCol.a *= (1f - 0.22f * glitchEnv);
+                    labelText.color = finalCol;
                 }
+            }
+
+            // Smooth letter-spacing expansion on hover
+            if (labelTracking != null && baseTrackingCached)
+            {
+                float targetTrack = (reducedMotion || !interactable)
+                    ? baseTrackingPixels
+                    : baseTrackingPixels + eased * hoverTrackingBonus;
+                labelTracking.TrackingPixels = targetTrack;
             }
 
             if (statusTagText != null && statusTagText.gameObject.activeSelf)
             {
                 Color tagColor = highContrast ? activeProfile.BodyColor : activeProfile.SmallColor;
-                tagColor.a = highContrast ? 0.85f : 0.76f;
+                tagColor.a = highContrast ? 0.85f : 0.72f;
                 statusTagText.color = tagColor;
             }
 
             if (contentShiftTarget != null && baseContentCached)
             {
-                float shiftX = (reducedMotion || !interactable) ? 0f : (eased * hoverIndentPixels);
+                float shiftX = (reducedMotion || !interactable) ? 0f : (eased * hoverIndentPixels + glitchJitterX);
                 contentShiftTarget.anchoredPosition = baseContentAnchoredPos + new Vector2(shiftX, 0f);
             }
         }

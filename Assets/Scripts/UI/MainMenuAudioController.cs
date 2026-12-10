@@ -25,6 +25,8 @@ namespace VeritasMortis.UI
         private AudioClip thunderClip;
         private AudioClip revealStingClip;
         private AudioClip lampBuzzClip;
+        private AudioClip bloodDripClip;
+        private AudioClip staticGlitchClip;
 
         private float masterVolume = 0.85f;
         private float musicVolume = 0.75f;
@@ -81,6 +83,8 @@ namespace VeritasMortis.UI
             DestroyClip(ref thunderClip);
             DestroyClip(ref revealStingClip);
             DestroyClip(ref lampBuzzClip);
+            DestroyClip(ref bloodDripClip);
+            DestroyClip(ref staticGlitchClip);
         }
 
         public void ApplyVolumes(float master, float music, float sfx)
@@ -164,6 +168,28 @@ namespace VeritasMortis.UI
             }
         }
 
+        public void PlayBloodDrip()
+        {
+            if (!Application.isPlaying || fadingOut) return;
+            EnsureInitialized();
+            if (sfxSource != null && bloodDripClip != null && sfxVolume > 0.001f)
+            {
+                sfxSource.pitch = Random.Range(0.86f, 1.14f);
+                sfxSource.PlayOneShot(bloodDripClip, sfxVolume * 0.19f);
+            }
+        }
+
+        public void PlayStaticGlitch()
+        {
+            if (!Application.isPlaying || fadingOut) return;
+            EnsureInitialized();
+            if (sfxSource != null && staticGlitchClip != null && sfxVolume > 0.001f)
+            {
+                sfxSource.pitch = Random.Range(0.92f, 1.10f);
+                sfxSource.PlayOneShot(staticGlitchClip, sfxVolume * 0.14f);
+            }
+        }
+
         private void ApplyLoopVolumes()
         {
             if (ambienceSource != null)
@@ -217,6 +243,8 @@ namespace VeritasMortis.UI
             thunderClip = CreateThunderClip(2.45f);
             revealStingClip = CreateRevealStingClip(2.15f);
             lampBuzzClip = CreateLampBuzzClip(0.18f);
+            bloodDripClip = CreateBloodDripClip(0.13f);
+            staticGlitchClip = CreateStaticGlitchClip(0.085f);
 
             ambienceSource.clip = ambienceClip;
             lampClockSource.clip = lampClockClip;
@@ -433,6 +461,50 @@ namespace VeritasMortis.UI
                 samples[i] = Mathf.Clamp((buzz + crackle) * env * 0.5f, -0.8f, 0.8f);
             }
             var clip = AudioClip.Create("ProceduralLampBallastBuzz", count, 1, SampleRate, false);
+            clip.SetData(samples, 0);
+            return clip;
+        }
+
+        private static AudioClip CreateBloodDripClip(float durationSeconds)
+        {
+            int count = Mathf.Max(1, Mathf.RoundToInt(SampleRate * durationSeconds));
+            var samples = new float[count];
+            var rng = new System.Random(199809);
+            float lp = 0f;
+            float twoPi = Mathf.PI * 2f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)SampleRate;
+                float u = i / (float)count;
+                // Viscous liquid droplet pitch-up resonance ("bloop" + muffled wet impact)
+                float freq = 320f + 680f * Mathf.Pow(u, 1.4f);
+                float env = Mathf.Clamp01(u * 38f) * Mathf.Exp(-u * 6.5f);
+                float plop = Mathf.Sin(twoPi * freq * t) * 0.62f;
+                lp = lp * 0.82f + (float)(rng.NextDouble() * 2.0 - 1.0) * 0.18f;
+                samples[i] = Mathf.Clamp((plop + lp * 0.25f) * env * 0.65f, -0.8f, 0.8f);
+            }
+            var clip = AudioClip.Create("ProceduralWetBloodDrip", count, 1, SampleRate, false);
+            clip.SetData(samples, 0);
+            return clip;
+        }
+
+        private static AudioClip CreateStaticGlitchClip(float durationSeconds)
+        {
+            int count = Mathf.Max(1, Mathf.RoundToInt(SampleRate * durationSeconds));
+            var samples = new float[count];
+            var rng = new System.Random(199877);
+            float hpPrev = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float u = i / (float)count;
+                float env = Mathf.Sin(Mathf.PI * u);
+                float w = (float)(rng.NextDouble() * 2.0 - 1.0);
+                float hp = w - hpPrev * 0.88f;
+                hpPrev = w;
+                float pulse = (rng.NextDouble() > 0.72) ? 1f : 0.25f;
+                samples[i] = Mathf.Clamp(hp * pulse * env * 0.55f, -0.75f, 0.75f);
+            }
+            var clip = AudioClip.Create("ProceduralStaticGlitch", count, 1, SampleRate, false);
             clip.SetData(samples, 0);
             return clip;
         }
