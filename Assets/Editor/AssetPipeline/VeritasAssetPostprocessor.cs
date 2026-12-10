@@ -63,7 +63,7 @@ namespace VeritasMortis.Editor.AssetPipeline
             return true;
         }
 
-        /// <summary>Returns true if the path is a managed Built-in Standard PBR texture in the shared library.</summary>
+        /// <summary>Returns true if the path is a managed Built-in Standard PBR texture in the shared library or character tree.</summary>
         public static bool IsManagedLibraryTexture(string path)
         {
             if (string.IsNullOrWhiteSpace(path))
@@ -72,7 +72,8 @@ namespace VeritasMortis.Editor.AssetPipeline
             }
 
             string normalized = path.Replace('\\', '/');
-            return normalized.StartsWith(MaterialLibraryPrefix, StringComparison.OrdinalIgnoreCase);
+            return normalized.StartsWith(MaterialLibraryPrefix, StringComparison.OrdinalIgnoreCase)
+                   || normalized.StartsWith(CharacterRootPrefix, StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>Returns true if the path is a character FBX under Assets/Art/Characters/.</summary>
@@ -105,13 +106,17 @@ namespace VeritasMortis.Editor.AssetPipeline
             importer.mipmapEnabled = true;
             importer.anisoLevel = 4;
             importer.textureCompression = TextureImporterCompression.Compressed;
+            if (assetPath.Replace('\\', '/').StartsWith(CharacterRootPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                importer.maxTextureSize = 2048;
+            }
 
             if (stem.EndsWith("_nrm") || stem.EndsWith("_normal"))
             {
                 importer.textureType = TextureImporterType.NormalMap;
                 importer.sRGBTexture = false;
             }
-            else if (stem.EndsWith("_ms") || stem.EndsWith("_ao") || stem.EndsWith("_rough") || stem.EndsWith("_metal"))
+            else if (stem.EndsWith("_ms") || stem.EndsWith("_ao") || stem.EndsWith("_rough") || stem.EndsWith("_metal") || stem.EndsWith("_cavity") || stem.EndsWith("_mask"))
             {
                 importer.textureType = TextureImporterType.Default;
                 importer.sRGBTexture = false;
@@ -142,6 +147,8 @@ namespace VeritasMortis.Editor.AssetPipeline
             importer.importCameras = false;
             importer.importLights = false;
             importer.isReadable = false;
+            importer.importNormals = ModelImporterNormals.Import;
+            importer.importTangents = ModelImporterTangents.CalculateMikk;
         }
 
         /// <summary>

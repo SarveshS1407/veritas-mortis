@@ -1,0 +1,22 @@
+{
+    "completed": true,
+    "unityVersion": "2022.3.62f2",
+    "colorSpace": "Gamma",
+    "renderPipeline": "Built-in",
+    "deviceModel": "MacBookAir10,1",
+    "graphicsDeviceName": "Apple M1",
+    "measuredFrames": 62,
+    "avgFrameTimeMs": 9.20139217376709,
+    "avgFps": 108.67920684814453,
+    "p95FrameTimeMs": 8.376874923706055,
+    "minFps": 7.165855884552002,
+    "maxFps": 241.04859924316407,
+    "allocatedMemoryMb": 375.0678405761719,
+    "reservedMemoryMb": 772.9234008789063,
+    "gfxDriverMemoryMb": 314.5871887207031,
+    "verifiedIdleDeformation": true,
+    "verifiedWalkDeformation": true,
+    "verifiedTurnDeformation": true,
+    "verifiedInspectDeformation": true,
+    "capturedUtc": "2026-12-10T12:32:02Z"
+}

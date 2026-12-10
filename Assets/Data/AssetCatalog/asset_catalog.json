@@ -1,6 +1,6 @@
 {
     "schemaVersion": "1.0",
-    "updatedUtc": "2026-12-10T11:24:38.9904060Z",
+    "updatedUtc": "2026-12-10T12:31:56.5703000Z",
     "entries": [
         {
             "assetId": "SM_VM_Arch_Balustrade_1_5m",
@@ -1361,6 +1361,90 @@
             "licenseSource": "ProjectOriginal",
             "budgetExceptionReason": "",
             "verifiedUtc": "2026-12-10T11:24:38.9723240Z"
+        },
+        {
+            "assetId": "SK_Char_ArthurVance_Overcoat",
+            "displayName": "Detective Arthur Vance (Field Overcoat)",
+            "category": "character",
+            "sourceTool": "mpfb2_blender",
+            "environmentFamilies": [
+                "VictorianMansion",
+                "Ashdown1998"
+            ],
+            "roomTags": [
+                "DetectiveStudy",
+                "Investigation",
+                "PlayableProtagonist"
+            ],
+            "modelAssetPath": "Assets/Art/Characters/ArthurVance/SK_Char_ArthurVance_Overcoat.fbx",
+            "prefabAssetPath": "Assets/Prefabs/Characters/ArthurVance/PF_Char_ArthurVance_Overcoat.prefab",
+            "prefabGuid": "afc1d19e005374da181b7ec3510b1c74",
+            "boundsSizeMeters": {
+                "x": 1.8192718029022217,
+                "y": 1.822567105293274,
+                "z": 0.3678927421569824
+            },
+            "triCountLod0": 41146,
+            "lodCount": 1,
+            "colliderMode": "capsule",
+            "materialIds": [
+                "Mat_Char_Arthur_Brows",
+                "Mat_Char_Arthur_Cornea",
+                "Mat_Char_Arthur_Eyes",
+                "Mat_Char_Arthur_Hair",
+                "Mat_Char_Arthur_Lashes",
+                "Mat_Char_Arthur_Leather",
+                "Mat_Char_Arthur_Overcoat",
+                "Mat_Char_Arthur_Skin",
+                "Mat_Char_Arthur_Teeth"
+            ],
+            "hasLightmapUv2": false,
+            "licenseSource": "CC0-1.0 + ProjectOriginal",
+            "budgetExceptionReason": "",
+            "verifiedUtc": "2026-12-10T12:31:56Z"
+        },
+        {
+            "assetId": "SK_Char_ArthurVance_Indoor",
+            "displayName": "Detective Arthur Vance (Indoor Investigation)",
+            "category": "character",
+            "sourceTool": "mpfb2_blender",
+            "environmentFamilies": [
+                "VictorianMansion",
+                "Ashdown1998"
+            ],
+            "roomTags": [
+                "DetectiveStudy",
+                "Investigation",
+                "PlayableProtagonist"
+            ],
+            "modelAssetPath": "Assets/Art/Characters/ArthurVance/SK_Char_ArthurVance_Indoor.fbx",
+            "prefabAssetPath": "Assets/Prefabs/Characters/ArthurVance/PF_Char_ArthurVance_Indoor.prefab",
+            "prefabGuid": "82449e63177b14c0eac419309766369b",
+            "boundsSizeMeters": {
+                "x": 1.8192718029022217,
+                "y": 1.822567105293274,
+                "z": 0.3829805254936218
+            },
+            "triCountLod0": 44636,
+            "lodCount": 1,
+            "colliderMode": "capsule",
+            "materialIds": [
+                "Mat_Char_Arthur_Brows",
+                "Mat_Char_Arthur_Cornea",
+                "Mat_Char_Arthur_Eyes",
+                "Mat_Char_Arthur_Hair",
+                "Mat_Char_Arthur_Lashes",
+                "Mat_Char_Arthur_Leather",
+                "Mat_Char_Arthur_Shirt",
+                "Mat_Char_Arthur_Skin",
+                "Mat_Char_Arthur_Teeth",
+                "Mat_Char_Arthur_Tie",
+                "Mat_Char_Arthur_Waistcoat"
+            ],
+            "hasLightmapUv2": false,
+            "licenseSource": "CC0-1.0 + ProjectOriginal",
+            "budgetExceptionReason": "",
+            "verifiedUtc": "2026-12-10T12:31:56Z"
         }
     ]
 }

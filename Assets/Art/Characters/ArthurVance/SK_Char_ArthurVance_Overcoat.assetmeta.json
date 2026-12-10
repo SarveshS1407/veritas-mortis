@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "assetId": "SK_Char_ArthurVance_Overcoat",
+  "displayName": "Detective Arthur Vance (Field Overcoat)",
+  "category": "character",
+  "sourceTool": "blender",
+  "environmentFamilies": [
+    "VictorianMansion",
+    "Ashdown1998"
+  ],
+  "roomTags": [
+    "DetectiveStudy",
+    "Investigation",
+    "PlayableProtagonist"
+  ],
+  "modelFile": "SK_Char_ArthurVance_Overcoat.fbx",
+  "lodFiles": [],
+  "colliderMode": "capsule",
+  "colliderFile": "",
+  "boundsSizeMeters": [
+    0,
+    0,
+    0
+  ],
+  "boundsMinMeters": [
+    0,
+    0,
+    0
+  ],
+  "triCountLod0": 0,
+  "materials": [],
+  "isStatic": false,
+  "generateLightmapUv2": false,
+  "licenseSource": "CC0-1.0 + ProjectOriginal",
+  "budgetExceptionReason": "",
+  "verifiedUtc": "2026-12-10T12:31:16.021039+00:00"
+}

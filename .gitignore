@@ -53,3 +53,8 @@ __pycache__/
 # Local-only visual QA renders (preserved on disk, excluded from Git)
 Documentation/MaterialLibrary/QA/
 Documentation/VictorianMansion/QA/
+Documentation/CharacterBenchmark/QA/
+
+# Local-only character source files & non-redistributable Mixamo clips
+Assets/Art/Characters/Animations/MixamoLocal/
+Tools/AssetPipeline/CharacterSources/

@@ -1,0 +1,175 @@
+{
+  "materials": {
+    "tex_char_arthur_skin": {
+      "prefix": "tex_char_arthur_skin",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_char_arthur_skin_albedo.png",
+        "normal": "tex_char_arthur_skin_nrm.png",
+        "metallic_smoothness": "tex_char_arthur_skin_ms.png",
+        "ao": "tex_char_arthur_skin_ao.png"
+      },
+      "source_provider": "MakeHuman Community (MPFB2 System Assets) + Project Sculpt/Bake",
+      "source_asset_id": "middleage_caucasian_male + arthur_vance_sculpt",
+      "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T12:31:04.176478+00:00"
+    },
+    "tex_char_arthur_eyes": {
+      "prefix": "tex_char_arthur_eyes",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": null,
+      "outputs": {
+        "albedo": "tex_char_arthur_eyes_albedo.png",
+        "metallic_smoothness": "tex_char_arthur_eyes_ms.png"
+      },
+      "source_provider": "MakeHuman Community (MPFB2 System Assets)",
+      "source_asset_id": "eyes/grey_eye",
+      "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T12:31:04.361414+00:00"
+    },
+    "tex_char_arthur_teeth": {
+      "prefix": "tex_char_arthur_teeth",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": null,
+      "outputs": {
+        "albedo": "tex_char_arthur_teeth_albedo.png",
+        "metallic_smoothness": "tex_char_arthur_teeth_ms.png"
+      },
+      "source_provider": "MakeHuman Community (MPFB2 System Assets)",
+      "source_asset_id": "teeth/teeth_base",
+      "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T12:31:06.138813+00:00"
+    },
+    "tex_char_arthur_overcoat": {
+      "prefix": "tex_char_arthur_overcoat",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_char_arthur_overcoat_albedo.png",
+        "normal": "tex_char_arthur_overcoat_nrm.png",
+        "metallic_smoothness": "tex_char_arthur_overcoat_ms.png"
+      },
+      "source_provider": "MakeHuman Community (male_elegantsuit01 CC0) + Sub-Stage 1B CC0 Upholstery Normal",
+      "source_asset_id": "arthur_overcoat_suit_atlas",
+      "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T12:31:10.459976+00:00"
+    },
+    "tex_char_arthur_waistcoat": {
+      "prefix": "tex_char_arthur_waistcoat",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_char_arthur_waistcoat_albedo.png",
+        "normal": "tex_char_arthur_waistcoat_nrm.png",
+        "metallic_smoothness": "tex_char_arthur_waistcoat_ms.png"
+      },
+      "source_provider": "Project Procedural Tweed + Sub-Stage 1B CC0 Upholstery Normal",
+      "source_asset_id": "arthur_waistcoat_tweed",
+      "source_url": "local://Assets/Art/Materials/Library/Other/tex_other_victorian_upholstery_nrm.png",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T12:31:11.809725+00:00"
+    },
+    "tex_char_arthur_shirt": {
+      "prefix": "tex_char_arthur_shirt",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_char_arthur_shirt_albedo.png",
+        "normal": "tex_char_arthur_shirt_nrm.png",
+        "metallic_smoothness": "tex_char_arthur_shirt_ms.png",
+        "ao": "tex_char_arthur_shirt_ao.png"
+      },
+      "source_provider": "MakeHuman Community (male_casualsuit01 CC0) + Project Noir Grade",
+      "source_asset_id": "arthur_indoor_shirt_trousers",
+      "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T12:31:14.761050+00:00"
+    },
+    "tex_char_arthur_tie": {
+      "prefix": "tex_char_arthur_tie",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_char_arthur_tie_albedo.png",
+        "normal": "tex_char_arthur_tie_nrm.png",
+        "metallic_smoothness": "tex_char_arthur_tie_ms.png"
+      },
+      "source_provider": "Project Original Procedural",
+      "source_asset_id": "arthur_silk_necktie",
+      "source_url": "ProjectOriginal",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T12:31:14.793944+00:00"
+    },
+    "tex_char_arthur_trousers": {
+      "prefix": "tex_char_arthur_trousers",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_char_arthur_trousers_albedo.png",
+        "normal": "tex_char_arthur_trousers_nrm.png",
+        "metallic_smoothness": "tex_char_arthur_trousers_ms.png"
+      },
+      "source_provider": "Project Procedural + Sub-Stage 1B CC0 Upholstery Normal",
+      "source_asset_id": "arthur_worsted_trousers",
+      "source_url": "local://Assets/Art/Materials/Library/Other/tex_other_victorian_upholstery_nrm.png",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T12:17:12.737676+00:00"
+    },
+    "tex_char_arthur_leather": {
+      "prefix": "tex_char_arthur_leather",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_char_arthur_leather_albedo.png",
+        "normal": "tex_char_arthur_leather_nrm.png",
+        "metallic_smoothness": "tex_char_arthur_leather_ms.png"
+      },
+      "source_provider": "MakeHuman Community (shoes01 CC0) + Sub-Stage 1B CC0 Aged Leather Normal",
+      "source_asset_id": "arthur_weathered_leather_brogues",
+      "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T12:31:15.776665+00:00"
+    }
+  }
+}
