@@ -93,9 +93,16 @@ namespace VeritasMortis.Editor.AssetPipeline
             string modelDir = Path.GetDirectoryName(normalizedModelPath)?.Replace('\\', '/') ?? "Assets";
             string modelExt = Path.GetExtension(normalizedModelPath);
 
-            // Detect sibling LOD1/LOD2 assets
-            GameObject lod1Asset = AssetDatabase.LoadAssetAtPath<GameObject>($"{modelDir}/{stem}_LOD1{modelExt}");
-            GameObject lod2Asset = AssetDatabase.LoadAssetAtPath<GameObject>($"{modelDir}/{stem}_LOD2{modelExt}");
+            // Detect sibling LOD1/LOD2 assets and ensure their UV2 lightmaps match LOD0
+            string lod1Path = $"{modelDir}/{stem}_LOD1{modelExt}";
+            string lod2Path = $"{modelDir}/{stem}_LOD2{modelExt}";
+            if (shouldEnsureUv2)
+            {
+                if (File.Exists(Path.GetFullPath(lod1Path))) VeritasAssetPostprocessor.EnsureGltfSecondaryUv2(lod1Path);
+                if (File.Exists(Path.GetFullPath(lod2Path))) VeritasAssetPostprocessor.EnsureGltfSecondaryUv2(lod2Path);
+            }
+            GameObject lod1Asset = AssetDatabase.LoadAssetAtPath<GameObject>(lod1Path);
+            GameObject lod2Asset = AssetDatabase.LoadAssetAtPath<GameObject>(lod2Path);
             bool hasLods = lod1Asset != null;
 
             GameObject root = new GameObject(prefabName);

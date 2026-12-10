@@ -13,4 +13,1013 @@ MonoBehaviour:
   m_Name: SO_AssetCatalog
   m_EditorClassIdentifier: 
   schemaVersion: 1.0
-  entries: []
+  entries:
+  - assetId: SM_VM_Arch_Balustrade_1_5m
+    displayName: Victorian Turned Balustrade Section 1.5m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - EntranceHall
+    - Corridor
+    - Library
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Balustrade_1_5m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Balustrade_1_5m.prefab
+    prefabGuid: 6b27ccc76405d4c18b73fe34a691d4ff
+    boundsSizeMeters: {x: 1.5, y: 1.178, z: 0.14}
+    triCountLod0: 1076
+    lodCount: 3
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_Mahogany
+    - Mat_Metal_AntiqueBrass
+    - Mat_Wood_DarkVictorianHardwood
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.3171690Z
+  - assetId: SM_VM_Arch_Baseboard_3m
+    displayName: Victorian Profiled Baseboard 3m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Baseboard_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Baseboard_3m.prefab
+    prefabGuid: 7706383942f594387a0743c78f13ff16
+    boundsSizeMeters: {x: 3, y: 0.20300001, z: 0.044}
+    triCountLod0: 56
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_Mahogany
+    - Mat_Wood_DarkVictorianHardwood
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.3795310Z
+  - assetId: SM_VM_Arch_Ceiling_Coffered_3m
+    displayName: Victorian Coffered Plaster Ceiling 3x3m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Ceiling_Coffered_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Ceiling_Coffered_3m.prefab
+    prefabGuid: ab1387bc8280647bea04400c1939c0f9
+    boundsSizeMeters: {x: 3, y: 0.22, z: 3}
+    triCountLod0: 244
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Metal_AntiqueBrass
+    - Mat_Arch_InteriorCeilingPlaster
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.4304300Z
+  - assetId: SM_VM_Arch_ChairRail_3m
+    displayName: Victorian Profiled Chair Rail 3m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_ChairRail_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_ChairRail_3m.prefab
+    prefabGuid: 742f4198e5d33418cb0d489dbce96feb
+    boundsSizeMeters: {x: 3, y: 0.095, z: 0.06}
+    triCountLod0: 56
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Metal_AntiqueBrass
+    - Mat_Wood_DarkVictorianHardwood
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.4786780Z
+  - assetId: SM_VM_Arch_Corner_Interior
+    displayName: Victorian Interior Corner Post 3.6m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Corner_Interior.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Corner_Interior.prefab
+    prefabGuid: 9c6c6a23b522c4410ae49a6ac41e3266
+    boundsSizeMeters: {x: 0.34, y: 3.6, z: 0.34}
+    triCountLod0: 96
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_Mahogany
+    - Mat_Arch_InteriorCeilingPlaster
+    - Mat_Wood_DarkVictorianHardwood
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.5272300Z
+  - assetId: SM_VM_Arch_Cornice_3m
+    displayName: Victorian Crown Cornice Moulding 3m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Cornice_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Cornice_3m.prefab
+    prefabGuid: c4b22003739ac4ceea95efb74b34845e
+    boundsSizeMeters: {x: 3, y: 0.18, z: 0.13}
+    triCountLod0: 52
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Arch_InteriorCeilingPlaster
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.5747060Z
+  - assetId: SM_VM_Arch_Cornice_Corner
+    displayName: Victorian Crown Cornice Interior Corner
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Cornice_Corner.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Cornice_Corner.prefab
+    prefabGuid: 67663d8cf4a5c4d819f0a0c8a99de2e5
+    boundsSizeMeters: {x: 0.36, y: 0.18, z: 0.36}
+    triCountLod0: 40
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Arch_InteriorCeilingPlaster
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.6230190Z
+  - assetId: SM_VM_Arch_Floor_Hardwood_3m
+    displayName: Victorian Dark Hardwood Floor 3x3m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Corridor
+    - Bedroom
+    - Kitchen
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Floor_Hardwood_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Floor_Hardwood_3m.prefab
+    prefabGuid: 9267a5ae04b3544cba8fd799861c90dd
+    boundsSizeMeters: {x: 3, y: 0.14, z: 3}
+    triCountLod0: 12
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_AgedOak
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.6702640Z
+  - assetId: SM_VM_Arch_Floor_Parquet_3m
+    displayName: Victorian Herringbone Parquet Floor 3x3m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Floor_Parquet_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Floor_Parquet_3m.prefab
+    prefabGuid: 1874bc236cfed45bcb7ec48037e3f744
+    boundsSizeMeters: {x: 3, y: 0.14, z: 3}
+    triCountLod0: 12
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_HerringboneParquet
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.7184040Z
+  - assetId: SM_VM_Arch_Floor_Transition_Threshold
+    displayName: Victorian Brass-Inlaid Doorway Threshold
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Floor_Transition_Threshold.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Floor_Transition_Threshold.prefab
+    prefabGuid: 5535c558136d343f2b70555033075222
+    boundsSizeMeters: {x: 1.16, y: 0.028, z: 0.26}
+    triCountLod0: 32
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Metal_AntiqueBrass
+    - Mat_Wood_DarkVictorianHardwood
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.7684010Z
+  - assetId: SM_VM_Arch_Pillar_Fluted
+    displayName: Victorian Fluted Column 3.6m (Base + Capital)
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - EntranceHall
+    - Library
+    - Study
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Pillar_Fluted.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Pillar_Fluted.prefab
+    prefabGuid: 2c0beec9f17074ec58aa2cd9a0e88e4f
+    boundsSizeMeters: {x: 0.44, y: 3.6, z: 0.44}
+    triCountLod0: 484
+    lodCount: 3
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Wood_Mahogany
+    - Mat_Metal_AntiqueBrass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.9094080Z
+  - assetId: SM_VM_Arch_Stair_Run_4Step
+    displayName: Victorian Oak Staircase Module (4 Steps)
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - EntranceHall
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Stair_Run_4Step.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Stair_Run_4Step.prefab
+    prefabGuid: 71f729cadd9c845f6915600e9bc2df4f
+    boundsSizeMeters: {x: 1.4, y: 0.72, z: 1.3526462}
+    triCountLod0: 194
+    lodCount: 1
+    colliderMode: convex
+    materialIds:
+    - Mat_Metal_AntiqueBrass
+    - Mat_Other_VictorianUpholstery
+    - Mat_Wood_AgedOak
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:35.9680350Z
+  - assetId: SM_VM_Arch_Wainscoting_Panel_1_5m
+    displayName: Victorian Wainscoting Section 1.5m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Wainscoting_Panel_1_5m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Wainscoting_Panel_1_5m.prefab
+    prefabGuid: f8a915ddc8a2249709f364e1bbc6186f
+    boundsSizeMeters: {x: 1.5, y: 1.125, z: 0.060000002}
+    triCountLod0: 164
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Wood_Mahogany
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.0208070Z
+  - assetId: SM_VM_Arch_WallTrim_Pilaster
+    displayName: Victorian Decorative Wall Pilaster Trim
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_WallTrim_Pilaster.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_WallTrim_Pilaster.prefab
+    prefabGuid: 3d7e34222f3a444109e283efbb1e1d73
+    boundsSizeMeters: {x: 0.24, y: 3.6, z: 0.09}
+    triCountLod0: 68
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Arch_InteriorCeilingPlaster
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Wood_Mahogany
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.0700660Z
+  - assetId: SM_VM_Arch_Wall_Decorative_3m
+    displayName: Victorian Panelled Decorative Wall 3m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Wall_Decorative_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Wall_Decorative_3m.prefab
+    prefabGuid: 4320174574708437a96b2b2b7571dd5b
+    boundsSizeMeters: {x: 3, y: 3.6, z: 0.2895}
+    triCountLod0: 264
+    lodCount: 3
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Metal_AntiqueBrass
+    - Mat_Arch_InteriorCeilingPlaster
+    - Mat_Wood_Mahogany
+    - Mat_Arch_AgedWallpaper
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.2138900Z
+  - assetId: SM_VM_Arch_Wall_Doorway_3m
+    displayName: Victorian Doorway Wall 3m (1.10x2.30m Opening)
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Wall_Doorway_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Wall_Doorway_3m.prefab
+    prefabGuid: 23c23e0f19ecb4e08b87559882c6a943
+    boundsSizeMeters: {x: 3, y: 3.6, z: 0.2895}
+    triCountLod0: 208
+    lodCount: 1
+    colliderMode: convex
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Arch_InteriorCeilingPlaster
+    - Mat_Arch_AgedWallpaper
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.2678800Z
+  - assetId: SM_VM_Arch_Wall_EndCap
+    displayName: Victorian Wall End Cap Pilaster
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Wall_EndCap.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Wall_EndCap.prefab
+    prefabGuid: ff3a303ca6a6245e5b3f021ff4562081
+    boundsSizeMeters: {x: 0.2, y: 3.6, z: 0.32}
+    triCountLod0: 68
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Arch_InteriorCeilingPlaster
+    - Mat_Wood_Mahogany
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.3166190Z
+  - assetId: SM_VM_Arch_Wall_Plaster_3m
+    displayName: Victorian Plaster Wall 3m
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Corridor
+    - Kitchen
+    - Cellar
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Wall_Plaster_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Wall_Plaster_3m.prefab
+    prefabGuid: 5192d444f21e6433e8dd48caae072e9c
+    boundsSizeMeters: {x: 3, y: 3.6, z: 0.285}
+    triCountLod0: 108
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Arch_InteriorCeilingPlaster
+    - Mat_Wood_AgedOak
+    - Mat_Arch_VictorianPlaster
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.3663760Z
+  - assetId: SM_VM_Arch_Wall_Standard_3m
+    displayName: Victorian Standard Wall 3m (Wallpaper)
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Wall_Standard_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Wall_Standard_3m.prefab
+    prefabGuid: c9f1df0833f7b402da005eb7bb0b57a1
+    boundsSizeMeters: {x: 3, y: 3.6, z: 0.2895}
+    triCountLod0: 284
+    lodCount: 3
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Arch_InteriorCeilingPlaster
+    - Mat_Wood_Mahogany
+    - Mat_Arch_AgedWallpaper
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.5017010Z
+  - assetId: SM_VM_Arch_Wall_Window_3m
+    displayName: Victorian Window Wall 3m (1.30x2.10m Opening)
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Kitchen
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Architecture/SM_VM_Arch_Wall_Window_3m.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Architecture/PF_VM_Arch_Wall_Window_3m.prefab
+    prefabGuid: 5de4e67ffdd694a65a2c62b335050942
+    boundsSizeMeters: {x: 3, y: 3.6, z: 0.2895}
+    triCountLod0: 244
+    lodCount: 1
+    colliderMode: convex
+    materialIds:
+    - Mat_Wood_Mahogany
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Arch_InteriorCeilingPlaster
+    - Mat_Arch_AgedWallpaper
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.5550380Z
+  - assetId: SM_VM_Door_Double_Assembly
+    displayName: Victorian Grand Double Door Assembly
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - EntranceHall
+    - Library
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/DoorsWindows/SM_VM_Door_Double_Assembly.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/DoorsWindows/PF_VM_Door_Double_Assembly.prefab
+    prefabGuid: 1e165e5e615b04359b84f495fc6b79b7
+    boundsSizeMeters: {x: 2.26, y: 2.7000003, z: 0.34}
+    triCountLod0: 248
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Wood_Mahogany
+    - Mat_Metal_AntiqueBrass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.6057400Z
+  - assetId: SM_VM_Door_Frame_Single
+    displayName: Victorian Single Door Frame & Pediment (1.10x2.30m)
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/DoorsWindows/SM_VM_Door_Frame_Single.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/DoorsWindows/PF_VM_Door_Frame_Single.prefab
+    prefabGuid: 7bc34585c189b4773adea0ddfe809b2d
+    boundsSizeMeters: {x: 1.48, y: 2.56, z: 0.32}
+    triCountLod0: 272
+    lodCount: 3
+    colliderMode: convex
+    materialIds:
+    - Mat_Wood_Mahogany
+    - Mat_Wood_DarkVictorianHardwood
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.7503010Z
+  - assetId: SM_VM_Door_Panel_Single
+    displayName: Victorian 6-Panel Mahogany Door (Hinge-Pivoted)
+    category: prop
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/DoorsWindows/SM_VM_Door_Panel_Single.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/DoorsWindows/PF_VM_Door_Panel_Single.prefab
+    prefabGuid: 3ada78c0499cc40acba4cba781427a3a
+    boundsSizeMeters: {x: 1.052, y: 2.2400002, z: 0.224}
+    triCountLod0: 2188
+    lodCount: 3
+    colliderMode: box
+    materialIds:
+    - Mat_Metal_TarnishedBronze
+    - Mat_Metal_AntiqueBrass
+    - Mat_Wood_Mahogany
+    - Mat_Wood_DarkVictorianHardwood
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:36.9651240Z
+  - assetId: SM_VM_Hardware_BrassLockset
+    displayName: Victorian Brass Mortise Lockset & Doorknob
+    category: small
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/DoorsWindows/SM_VM_Hardware_BrassLockset.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/DoorsWindows/PF_VM_Hardware_BrassLockset.prefab
+    prefabGuid: 9dc243b746cf0475284821e693d0d725
+    boundsSizeMeters: {x: 0.068, y: 0.24, z: 0.101040006}
+    triCountLod0: 768
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Metal_TarnishedBronze
+    - Mat_Metal_AntiqueBrass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:37.0120170Z
+  - assetId: SM_VM_Window_Frame_Victorian
+    displayName: Victorian 6-over-6 Sash Window & Sill (1.30x2.10m)
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    - Kitchen
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/DoorsWindows/SM_VM_Window_Frame_Victorian.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/DoorsWindows/PF_VM_Window_Frame_Victorian.prefab
+    prefabGuid: 000433e34d061448588304b3dd3c9d7a
+    boundsSizeMeters: {x: 1.48, y: 2.1100001, z: 0.32}
+    triCountLod0: 164
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Other_AntiqueGlass
+    - Mat_Wood_Mahogany
+    - Mat_Metal_AntiqueBrass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:37.0632730Z
+  - assetId: SM_VM_Window_Trim_Pediment
+    displayName: Victorian Window Casing & Crown Pediment
+    category: modular
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/DoorsWindows/SM_VM_Window_Trim_Pediment.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/DoorsWindows/PF_VM_Window_Trim_Pediment.prefab
+    prefabGuid: 49dcad7151ff04a84bb9ed5beab3d36e
+    boundsSizeMeters: {x: 1.66, y: 2.3, z: 0.11}
+    triCountLod0: 120
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Wood_Mahogany
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:37.1118740Z
+  - assetId: SM_VM_Furn_Armchair_Wingback
+    displayName: Victorian Tufted Leather Wingback Armchair
+    category: hero
+    sourceTool: blender
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - Bedroom
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Armchair_Wingback.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Armchair_Wingback.prefab
+    prefabGuid: c625c6a86286e49658057b9f690edc0e
+    boundsSizeMeters: {x: 0.88, y: 1.1099999, z: 0.72395444}
+    triCountLod0: 1604
+    lodCount: 3
+    colliderMode: convex
+    materialIds:
+    - Mat_Other_AgedLeather
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Metal_AntiqueBrass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:37.1796930Z
+  - assetId: SM_VM_Furn_Bookshelf_Grand
+    displayName: Victorian Grand Library Bookshelf (2.65m)
+    category: hero
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Bookshelf_Grand.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Bookshelf_Grand.prefab
+    prefabGuid: 54d2c5a60dc1f46c784d440b1fd08029
+    boundsSizeMeters: {x: 1.48, y: 2.65, z: 0.5}
+    triCountLod0: 2248
+    lodCount: 3
+    colliderMode: box
+    materialIds:
+    - Mat_Other_AgedLeather
+    - Mat_Other_VictorianUpholstery
+    - Mat_Wood_AgedOak
+    - Mat_Wood_Mahogany
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Metal_AntiqueBrass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:37.4007560Z
+  - assetId: SM_VM_Furn_Cabinet_Curio
+    displayName: Victorian Glass-Fronted Curio Cabinet
+    category: hero
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Cabinet_Curio.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Cabinet_Curio.prefab
+    prefabGuid: ef40c920a77ef4a3e8007455009d6132
+    boundsSizeMeters: {x: 1.12, y: 1.9199998, z: 0.52}
+    triCountLod0: 2256
+    lodCount: 3
+    colliderMode: box
+    materialIds:
+    - Mat_Other_VictorianUpholstery
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Other_AntiqueGlass
+    - Mat_Metal_AntiqueBrass
+    - Mat_Wood_Mahogany
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:37.6133810Z
+  - assetId: SM_VM_Furn_Fireplace_Victorian
+    displayName: Victorian Dark Marble & Mahogany Fireplace
+    category: hero
+    sourceTool: blender
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Fireplace_Victorian.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Fireplace_Victorian.prefab
+    prefabGuid: 009f3739c5b814cb883103ac7942157f
+    boundsSizeMeters: {x: 1.92, y: 1.5150001, z: 0.70000005}
+    triCountLod0: 1524
+    lodCount: 3
+    colliderMode: convex
+    materialIds:
+    - Mat_Arch_DarkMarble
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Arch_CellarStoneMasonry
+    - Mat_Metal_WroughtIron
+    - Mat_Metal_AntiqueBrass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:37.8260800Z
+  - assetId: SM_VM_Furn_SideTable_Occasional
+    displayName: Victorian Turned-Leg Side Table
+    category: prop
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - Bedroom
+    - EntranceHall
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_SideTable_Occasional.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_SideTable_Occasional.prefab
+    prefabGuid: 25194f3bdb68446ed880307bcfb5e340
+    boundsSizeMeters: {x: 0.64, y: 0.66200006, z: 0.64}
+    triCountLod0: 452
+    lodCount: 3
+    colliderMode: convex
+    materialIds:
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Metal_AntiqueBrass
+    - Mat_Wood_Mahogany
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:37.9869870Z
+  - assetId: SM_VM_Furn_WallClock_Regulator
+    displayName: Victorian Pendulum Regulator Wall Clock
+    category: hero
+    sourceTool: blender
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - EntranceHall
+    - Corridor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_WallClock_Regulator.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_WallClock_Regulator.prefab
+    prefabGuid: 60e77e1dda88540a391dd05c43e4f06b
+    boundsSizeMeters: {x: 0.38, y: 0.95, z: 0.1695}
+    triCountLod0: 936
+    lodCount: 3
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_Mahogany
+    - Mat_Metal_AntiqueBrass
+    - Mat_Other_AgedPorcelain
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Other_AntiqueGlass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:38.0547110Z
+  - assetId: SM_VM_Furn_WritingDesk_Victorian
+    displayName: Victorian Pedestal Detective Writing Desk
+    category: hero
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_WritingDesk_Victorian.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_WritingDesk_Victorian.prefab
+    prefabGuid: 90fa0f5e52f2f45b88b0a3ce686ca786
+    boundsSizeMeters: {x: 1.64, y: 0.8299999, z: 0.86}
+    triCountLod0: 756
+    lodCount: 3
+    colliderMode: convex
+    materialIds:
+    - Mat_Wood_Mahogany
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Metal_AntiqueBrass
+    - Mat_Other_AgedLeather
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:38.2594810Z
+  - assetId: SM_VM_Prop_BooksAndPapers
+    displayName: Victorian Leather Books & Detective Notes Stack
+    category: small
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - Bedroom
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Props/SM_VM_Prop_BooksAndPapers.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Props/PF_VM_Prop_BooksAndPapers.prefab
+    prefabGuid: 97cb80dad9e6c4999a627c83ac197118
+    boundsSizeMeters: {x: 0.5075754, y: 0.11, z: 0.3963565}
+    triCountLod0: 156
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Other_AgedLeather
+    - Mat_Other_VictorianUpholstery
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Arch_VictorianPlaster
+    - Mat_Arch_InteriorCeilingPlaster
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:38.3088260Z
+  - assetId: SM_VM_Prop_CandleHolder_Candelabra
+    displayName: Victorian 3-Arm Brass Candelabra
+    category: prop
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Bedroom
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Props/SM_VM_Prop_CandleHolder_Candelabra.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Props/PF_VM_Prop_CandleHolder_Candelabra.prefab
+    prefabGuid: 8a172110a25b24d38b761ccb8d857fed
+    boundsSizeMeters: {x: 0.29799998, y: 0.425, z: 0.15}
+    triCountLod0: 516
+    lodCount: 3
+    colliderMode: convex
+    materialIds:
+    - Mat_Metal_TarnishedBronze
+    - Mat_Metal_AntiqueBrass
+    - Mat_Other_AgedPorcelain
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:38.4707640Z
+  - assetId: SM_VM_Prop_TableLamp_Victorian
+    displayName: Victorian Brass & Glass Study Table Lamp
+    category: hero
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - Bedroom
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Props/SM_VM_Prop_TableLamp_Victorian.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Props/PF_VM_Prop_TableLamp_Victorian.prefab
+    prefabGuid: daf815154ce424a62bac7c270c863132
+    boundsSizeMeters: {x: 0.36, y: 0.561, z: 0.36}
+    triCountLod0: 2504
+    lodCount: 3
+    colliderMode: convex
+    materialIds:
+    - Mat_Metal_AntiqueBrass
+    - Mat_Metal_TarnishedBronze
+    - Mat_Other_VictorianUpholstery
+    - Mat_Other_AgedPorcelain
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:38.6663660Z
+  - assetId: SM_VM_Prop_Decorative_UrnGlobe
+    displayName: Victorian Sculpted Porcelain & Brass Urn
+    category: prop
+    sourceTool: blender
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Decorative/SM_VM_Prop_Decorative_UrnGlobe.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Decorative/PF_VM_Prop_Decorative_UrnGlobe.prefab
+    prefabGuid: 46439569a4d874845a73f91e8ef3fda0
+    boundsSizeMeters: {x: 0.234, y: 0.44999993, z: 0.19600002}
+    triCountLod0: 974
+    lodCount: 3
+    colliderMode: convex
+    materialIds:
+    - Mat_Other_AgedPorcelain
+    - Mat_Metal_AntiqueBrass
+    - Mat_Metal_TarnishedBronze
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:38.8754530Z
+  - assetId: SM_VM_Prop_Mirror_Antique
+    displayName: Victorian Ornate Framed Antique Mirror
+    category: prop
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - EntranceHall
+    - Bedroom
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Decorative/SM_VM_Prop_Mirror_Antique.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Decorative/PF_VM_Prop_Mirror_Antique.prefab
+    prefabGuid: c3f0d2457e6a14275ac07b26f5bbcfd2
+    boundsSizeMeters: {x: 0.96, y: 1.3899999, z: 0.112}
+    triCountLod0: 150
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Metal_AntiqueBrass
+    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Other_AntiqueGlass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:38.9245810Z
+  - assetId: SM_VM_Prop_PictureFrame_Ornate
+    displayName: Victorian Ornate Moulded Picture Frame
+    category: small
+    sourceTool: sculta
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Library
+    - EntranceHall
+    - Corridor
+    - Bedroom
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Decorative/SM_VM_Prop_PictureFrame_Ornate.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Decorative/PF_VM_Prop_PictureFrame_Ornate.prefab
+    prefabGuid: beb5b5f75c33a427985e3315290c8685
+    boundsSizeMeters: {x: 0.64, y: 0.8, z: 0.053999998}
+    triCountLod0: 100
+    lodCount: 1
+    colliderMode: box
+    materialIds:
+    - Mat_Other_AgedLeather
+    - Mat_Metal_AntiqueBrass
+    - Mat_Wood_DarkVictorianHardwood
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T11:24:38.9723240Z

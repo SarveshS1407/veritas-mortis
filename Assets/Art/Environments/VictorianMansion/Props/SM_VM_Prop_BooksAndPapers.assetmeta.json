@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "assetId": "SM_VM_Prop_BooksAndPapers",
+  "displayName": "Victorian Leather Books & Detective Notes Stack",
+  "category": "small",
+  "sourceTool": "sculta",
+  "environmentFamilies": [
+    "VictorianMansion"
+  ],
+  "roomTags": [
+    "Study",
+    "Library",
+    "Bedroom"
+  ],
+  "modelFile": "SM_VM_Prop_BooksAndPapers.glb",
+  "lodFiles": [],
+  "colliderMode": "box",
+  "colliderFile": "",
+  "boundsSizeMeters": [
+    0.50758,
+    0.11,
+    0.39636
+  ],
+  "boundsMinMeters": [
+    -0.12288,
+    0.0,
+    -0.21845
+  ],
+  "triCountLod0": 156,
+  "materials": [
+    "Mat_Other_AgedLeather",
+    "Mat_Other_VictorianUpholstery",
+    "Mat_Wood_DarkVictorianHardwood",
+    "Mat_Arch_VictorianPlaster",
+    "Mat_Arch_InteriorCeilingPlaster"
+  ],
+  "isStatic": true,
+  "generateLightmapUv2": true,
+  "licenseSource": "ProjectOriginal",
+  "budgetExceptionReason": "",
+  "verifiedUtc": "2026-12-10T11:21:29.588440+00:00"
+}

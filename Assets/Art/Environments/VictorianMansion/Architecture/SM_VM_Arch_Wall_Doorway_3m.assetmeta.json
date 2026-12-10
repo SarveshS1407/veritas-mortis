@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "assetId": "SM_VM_Arch_Wall_Doorway_3m",
+  "displayName": "Victorian Doorway Wall 3m (1.10x2.30m Opening)",
+  "category": "modular",
+  "sourceTool": "sculta",
+  "environmentFamilies": [
+    "VictorianMansion"
+  ],
+  "roomTags": [
+    "Study",
+    "Library",
+    "EntranceHall",
+    "Bedroom",
+    "Corridor"
+  ],
+  "modelFile": "SM_VM_Arch_Wall_Doorway_3m.glb",
+  "lodFiles": [],
+  "colliderMode": "convex",
+  "colliderFile": "SM_VM_Arch_Wall_Doorway_3m_COL.glb",
+  "boundsSizeMeters": [
+    3.0,
+    3.6,
+    0.2895
+  ],
+  "boundsMinMeters": [
+    -1.5,
+    0.0,
+    -0.1
+  ],
+  "triCountLod0": 164,
+  "materials": [
+    "Mat_Wood_DarkVictorianHardwood",
+    "Mat_Arch_InteriorCeilingPlaster",
+    "Mat_Arch_AgedWallpaper"
+  ],
+  "isStatic": true,
+  "generateLightmapUv2": true,
+  "licenseSource": "ProjectOriginal",
+  "budgetExceptionReason": "",
+  "verifiedUtc": "2026-12-10T11:21:23.356819+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "assetId": "SM_VM_Prop_CandleHolder_Candelabra",
+  "displayName": "Victorian 3-Arm Brass Candelabra",
+  "category": "prop",
+  "sourceTool": "sculta",
+  "environmentFamilies": [
+    "VictorianMansion"
+  ],
+  "roomTags": [
+    "Study",
+    "Library",
+    "EntranceHall",
+    "Bedroom"
+  ],
+  "modelFile": "SM_VM_Prop_CandleHolder_Candelabra.glb",
+  "lodFiles": [
+    "SM_VM_Prop_CandleHolder_Candelabra_LOD1.glb",
+    "SM_VM_Prop_CandleHolder_Candelabra_LOD2.glb"
+  ],
+  "colliderMode": "convex",
+  "colliderFile": "SM_VM_Prop_CandleHolder_Candelabra_COL.glb",
+  "boundsSizeMeters": [
+    0.298,
+    0.425,
+    0.15
+  ],
+  "boundsMinMeters": [
+    -0.149,
+    0.0,
+    -0.075
+  ],
+  "triCountLod0": 516,
+  "materials": [
+    "Mat_Metal_TarnishedBronze",
+    "Mat_Metal_AntiqueBrass",
+    "Mat_Other_AgedPorcelain"
+  ],
+  "isStatic": true,
+  "generateLightmapUv2": true,
+  "licenseSource": "ProjectOriginal",
+  "budgetExceptionReason": "",
+  "verifiedUtc": "2026-12-10T11:21:29.963111+00:00"
+}

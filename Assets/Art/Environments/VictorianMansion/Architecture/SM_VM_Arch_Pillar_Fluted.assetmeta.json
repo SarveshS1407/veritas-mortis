@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "assetId": "SM_VM_Arch_Pillar_Fluted",
+  "displayName": "Victorian Fluted Column 3.6m (Base + Capital)",
+  "category": "modular",
+  "sourceTool": "sculta",
+  "environmentFamilies": [
+    "VictorianMansion"
+  ],
+  "roomTags": [
+    "EntranceHall",
+    "Library",
+    "Study"
+  ],
+  "modelFile": "SM_VM_Arch_Pillar_Fluted.glb",
+  "lodFiles": [
+    "SM_VM_Arch_Pillar_Fluted_LOD1.glb",
+    "SM_VM_Arch_Pillar_Fluted_LOD2.glb"
+  ],
+  "colliderMode": "box",
+  "colliderFile": "",
+  "boundsSizeMeters": [
+    0.44,
+    3.6,
+    0.44
+  ],
+  "boundsMinMeters": [
+    -0.22,
+    0.0,
+    -0.22
+  ],
+  "triCountLod0": 484,
+  "materials": [
+    "Mat_Wood_DarkVictorianHardwood",
+    "Mat_Wood_Mahogany",
+    "Mat_Metal_AntiqueBrass"
+  ],
+  "isStatic": true,
+  "generateLightmapUv2": true,
+  "licenseSource": "ProjectOriginal",
+  "budgetExceptionReason": "",
+  "verifiedUtc": "2026-12-10T11:21:25.319373+00:00"
+}

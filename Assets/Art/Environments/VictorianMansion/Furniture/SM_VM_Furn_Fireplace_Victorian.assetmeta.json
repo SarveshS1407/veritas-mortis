@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "assetId": "SM_VM_Furn_Fireplace_Victorian",
+  "displayName": "Victorian Dark Marble & Mahogany Fireplace",
+  "category": "hero",
+  "sourceTool": "blender",
+  "environmentFamilies": [
+    "VictorianMansion"
+  ],
+  "roomTags": [
+    "Study",
+    "Library",
+    "EntranceHall"
+  ],
+  "modelFile": "SM_VM_Furn_Fireplace_Victorian.glb",
+  "lodFiles": [
+    "SM_VM_Furn_Fireplace_Victorian_LOD1.glb",
+    "SM_VM_Furn_Fireplace_Victorian_LOD2.glb"
+  ],
+  "colliderMode": "convex",
+  "colliderFile": "SM_VM_Furn_Fireplace_Victorian_COL.glb",
+  "boundsSizeMeters": [
+    1.92,
+    1.515,
+    0.7
+  ],
+  "boundsMinMeters": [
+    -0.96,
+    0.0,
+    -0.22
+  ],
+  "triCountLod0": 1524,
+  "materials": [
+    "Mat_Arch_DarkMarble",
+    "Mat_Wood_DarkVictorianHardwood",
+    "Mat_Arch_CellarStoneMasonry",
+    "Mat_Metal_WroughtIron",
+    "Mat_Metal_AntiqueBrass"
+  ],
+  "isStatic": true,
+  "generateLightmapUv2": true,
+  "licenseSource": "ProjectOriginal",
+  "budgetExceptionReason": "",
+  "verifiedUtc": "2026-12-10T11:21:30.679599+00:00"
+}

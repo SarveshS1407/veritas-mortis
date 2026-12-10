@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "assetId": "SM_VM_Arch_Floor_Transition_Threshold",
+  "displayName": "Victorian Brass-Inlaid Doorway Threshold",
+  "category": "modular",
+  "sourceTool": "sculta",
+  "environmentFamilies": [
+    "VictorianMansion"
+  ],
+  "roomTags": [
+    "Study",
+    "Library",
+    "EntranceHall",
+    "Corridor"
+  ],
+  "modelFile": "SM_VM_Arch_Floor_Transition_Threshold.glb",
+  "lodFiles": [],
+  "colliderMode": "box",
+  "colliderFile": "",
+  "boundsSizeMeters": [
+    1.16,
+    0.028,
+    0.26
+  ],
+  "boundsMinMeters": [
+    -0.58,
+    0.0,
+    -0.13
+  ],
+  "triCountLod0": 32,
+  "materials": [
+    "Mat_Metal_AntiqueBrass",
+    "Mat_Wood_DarkVictorianHardwood"
+  ],
+  "isStatic": true,
+  "generateLightmapUv2": true,
+  "licenseSource": "ProjectOriginal",
+  "budgetExceptionReason": "",
+  "verifiedUtc": "2026-12-10T11:21:24.377761+00:00"
+}

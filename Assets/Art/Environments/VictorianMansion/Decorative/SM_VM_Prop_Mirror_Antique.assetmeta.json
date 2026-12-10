@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "assetId": "SM_VM_Prop_Mirror_Antique",
+  "displayName": "Victorian Ornate Framed Antique Mirror",
+  "category": "prop",
+  "sourceTool": "sculta",
+  "environmentFamilies": [
+    "VictorianMansion"
+  ],
+  "roomTags": [
+    "Study",
+    "EntranceHall",
+    "Bedroom"
+  ],
+  "modelFile": "SM_VM_Prop_Mirror_Antique.glb",
+  "lodFiles": [],
+  "colliderMode": "box",
+  "colliderFile": "",
+  "boundsSizeMeters": [
+    0.96,
+    1.39,
+    0.112
+  ],
+  "boundsMinMeters": [
+    -0.48,
+    0.0,
+    -0.056
+  ],
+  "triCountLod0": 150,
+  "materials": [
+    "Mat_Metal_AntiqueBrass",
+    "Mat_Wood_DarkVictorianHardwood",
+    "Mat_Other_AntiqueGlass"
+  ],
+  "isStatic": true,
+  "generateLightmapUv2": true,
+  "licenseSource": "ProjectOriginal",
+  "budgetExceptionReason": "",
+  "verifiedUtc": "2026-12-10T11:21:29.317383+00:00"
+}

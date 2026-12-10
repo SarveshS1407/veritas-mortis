@@ -1,0 +1,988 @@
+{
+  "generated_utc": "2026-12-10T11:21:31.285846+00:00",
+  "total_assets": 39,
+  "passed": 39,
+  "failed": 0,
+  "assets": [
+    {
+      "asset_id": "SM_VM_Arch_Wall_Standard_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 284,
+      "size_xyz": [
+        3.0,
+        3.6,
+        0.2895
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Arch_InteriorCeilingPlaster",
+        "Mat_Wood_Mahogany",
+        "Mat_Arch_AgedWallpaper"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 27128,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Wall_Plaster_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 108,
+      "size_xyz": [
+        3.0,
+        3.6,
+        0.285
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Arch_InteriorCeilingPlaster",
+        "Mat_Wood_AgedOak",
+        "Mat_Arch_VictorianPlaster"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 11608,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Wall_Decorative_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 264,
+      "size_xyz": [
+        3.0,
+        3.6,
+        0.2895
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Arch_InteriorCeilingPlaster",
+        "Mat_Wood_Mahogany",
+        "Mat_Arch_AgedWallpaper"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 24908,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Wall_Doorway_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 164,
+      "size_xyz": [
+        3.0,
+        3.6,
+        0.2895
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Arch_InteriorCeilingPlaster",
+        "Mat_Arch_AgedWallpaper"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "convex",
+      "collider_hulls": 10,
+      "optimized_bytes": 16908,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Wall_Window_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 176,
+      "size_xyz": [
+        3.0,
+        3.6,
+        0.2895
+      ],
+      "materials": [
+        "Mat_Wood_Mahogany",
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Arch_InteriorCeilingPlaster",
+        "Mat_Arch_AgedWallpaper"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "convex",
+      "collider_hulls": 11,
+      "optimized_bytes": 18456,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Corner_Interior",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 96,
+      "size_xyz": [
+        0.34,
+        3.6,
+        0.34
+      ],
+      "materials": [
+        "Mat_Wood_Mahogany",
+        "Mat_Arch_InteriorCeilingPlaster",
+        "Mat_Wood_DarkVictorianHardwood"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 10136,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Wall_EndCap",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 68,
+      "size_xyz": [
+        0.2,
+        3.6,
+        0.32
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Arch_InteriorCeilingPlaster",
+        "Mat_Wood_Mahogany"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 7124,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Wainscoting_Panel_1_5m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 164,
+      "size_xyz": [
+        1.5,
+        1.125,
+        0.06
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Wood_Mahogany"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 15744,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Floor_Parquet_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 12,
+      "size_xyz": [
+        3.0,
+        0.14,
+        3.0
+      ],
+      "materials": [
+        "Mat_Wood_HerringboneParquet"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 2024,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Floor_Hardwood_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 12,
+      "size_xyz": [
+        3.0,
+        0.14,
+        3.0
+      ],
+      "materials": [
+        "Mat_Wood_AgedOak"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 2012,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Floor_Transition_Threshold",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 32,
+      "size_xyz": [
+        1.16,
+        0.028,
+        0.26
+      ],
+      "materials": [
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Wood_DarkVictorianHardwood"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 4172,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Ceiling_Coffered_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 224,
+      "size_xyz": [
+        3.0,
+        0.22,
+        3.0
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Arch_InteriorCeilingPlaster"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 18032,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Baseboard_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 56,
+      "size_xyz": [
+        3.0,
+        0.203,
+        0.044
+      ],
+      "materials": [
+        "Mat_Wood_Mahogany",
+        "Mat_Wood_DarkVictorianHardwood"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 6068,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Cornice_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 52,
+      "size_xyz": [
+        3.0,
+        0.18,
+        0.13
+      ],
+      "materials": [
+        "Mat_Arch_InteriorCeilingPlaster"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 5896,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Cornice_Corner",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 40,
+      "size_xyz": [
+        0.36,
+        0.18,
+        0.36
+      ],
+      "materials": [
+        "Mat_Arch_InteriorCeilingPlaster"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 4560,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_ChairRail_3m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 56,
+      "size_xyz": [
+        3.0,
+        0.095,
+        0.06
+      ],
+      "materials": [
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Wood_DarkVictorianHardwood"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 6072,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Pillar_Fluted",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 484,
+      "size_xyz": [
+        0.44,
+        3.6,
+        0.44
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Wood_Mahogany",
+        "Mat_Metal_AntiqueBrass"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 28176,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Stair_Run_4Step",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 194,
+      "size_xyz": [
+        1.4,
+        0.72,
+        1.35265
+      ],
+      "materials": [
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Other_VictorianUpholstery",
+        "Mat_Wood_AgedOak"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "convex",
+      "collider_hulls": 8,
+      "optimized_bytes": 16648,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_Balustrade_1_5m",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 1076,
+      "size_xyz": [
+        1.5,
+        1.178,
+        0.14
+      ],
+      "materials": [
+        "Mat_Wood_Mahogany",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Wood_DarkVictorianHardwood"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 48500,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Arch_WallTrim_Pilaster",
+      "subdir": "Architecture",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 68,
+      "size_xyz": [
+        0.24,
+        3.6,
+        0.09
+      ],
+      "materials": [
+        "Mat_Arch_InteriorCeilingPlaster",
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Wood_Mahogany"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 7136,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Door_Frame_Single",
+      "subdir": "DoorsWindows",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 272,
+      "size_xyz": [
+        1.48,
+        2.56,
+        0.32
+      ],
+      "materials": [
+        "Mat_Wood_Mahogany",
+        "Mat_Wood_DarkVictorianHardwood"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "convex",
+      "collider_hulls": 8,
+      "optimized_bytes": 24724,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Door_Panel_Single",
+      "subdir": "DoorsWindows",
+      "source_tool": "sculta",
+      "profile": "prop",
+      "status": "PASSED",
+      "tris_lod0": 2144,
+      "size_xyz": [
+        1.052,
+        2.24,
+        0.224
+      ],
+      "materials": [
+        "Mat_Metal_TarnishedBronze",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Wood_Mahogany",
+        "Mat_Wood_DarkVictorianHardwood"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 95620,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Door_Double_Assembly",
+      "subdir": "DoorsWindows",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 236,
+      "size_xyz": [
+        2.26,
+        2.7,
+        0.34
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Wood_Mahogany",
+        "Mat_Metal_AntiqueBrass"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 20228,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Window_Frame_Victorian",
+      "subdir": "DoorsWindows",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 128,
+      "size_xyz": [
+        1.48,
+        2.11,
+        0.32
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Other_AntiqueGlass",
+        "Mat_Wood_Mahogany",
+        "Mat_Metal_AntiqueBrass"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 14912,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Window_Trim_Pediment",
+      "subdir": "DoorsWindows",
+      "source_tool": "sculta",
+      "profile": "modular",
+      "status": "PASSED",
+      "tris_lod0": 120,
+      "size_xyz": [
+        1.66,
+        2.3,
+        0.11
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Wood_Mahogany"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 11124,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Hardware_BrassLockset",
+      "subdir": "DoorsWindows",
+      "source_tool": "sculta",
+      "profile": "small",
+      "status": "PASSED",
+      "tris_lod0": 768,
+      "size_xyz": [
+        0.068,
+        0.24,
+        0.10104
+      ],
+      "materials": [
+        "Mat_Metal_TarnishedBronze",
+        "Mat_Metal_AntiqueBrass"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 30676,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Furn_WritingDesk_Victorian",
+      "subdir": "Furniture",
+      "source_tool": "sculta",
+      "profile": "hero",
+      "status": "PASSED",
+      "tris_lod0": 620,
+      "size_xyz": [
+        1.64,
+        0.83,
+        0.86
+      ],
+      "materials": [
+        "Mat_Wood_Mahogany",
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Other_AgedLeather"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "convex",
+      "collider_hulls": 23,
+      "optimized_bytes": 55436,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Furn_SideTable_Occasional",
+      "subdir": "Furniture",
+      "source_tool": "sculta",
+      "profile": "prop",
+      "status": "PASSED",
+      "tris_lod0": 452,
+      "size_xyz": [
+        0.64,
+        0.662,
+        0.64
+      ],
+      "materials": [
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Wood_Mahogany"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "convex",
+      "collider_hulls": 11,
+      "optimized_bytes": 29612,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Furn_Bookshelf_Grand",
+      "subdir": "Furniture",
+      "source_tool": "sculta",
+      "profile": "hero",
+      "status": "PASSED",
+      "tris_lod0": 2184,
+      "size_xyz": [
+        1.48,
+        2.65,
+        0.5
+      ],
+      "materials": [
+        "Mat_Other_AgedLeather",
+        "Mat_Other_VictorianUpholstery",
+        "Mat_Wood_AgedOak",
+        "Mat_Wood_Mahogany",
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Metal_AntiqueBrass"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 87124,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Furn_Cabinet_Curio",
+      "subdir": "Furniture",
+      "source_tool": "sculta",
+      "profile": "hero",
+      "status": "PASSED",
+      "tris_lod0": 2220,
+      "size_xyz": [
+        1.12,
+        1.92,
+        0.52
+      ],
+      "materials": [
+        "Mat_Other_VictorianUpholstery",
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Other_AntiqueGlass",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Wood_Mahogany"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 84400,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Prop_TableLamp_Victorian",
+      "subdir": "Props",
+      "source_tool": "sculta",
+      "profile": "hero",
+      "status": "PASSED",
+      "tris_lod0": 2504,
+      "size_xyz": [
+        0.36,
+        0.561,
+        0.36
+      ],
+      "materials": [
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Metal_TarnishedBronze",
+        "Mat_Other_VictorianUpholstery",
+        "Mat_Other_AgedPorcelain"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "convex",
+      "collider_hulls": 7,
+      "optimized_bytes": 87712,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Prop_Mirror_Antique",
+      "subdir": "Decorative",
+      "source_tool": "sculta",
+      "profile": "prop",
+      "status": "PASSED",
+      "tris_lod0": 150,
+      "size_xyz": [
+        0.96,
+        1.39,
+        0.112
+      ],
+      "materials": [
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Other_AntiqueGlass"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 12988,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Prop_PictureFrame_Ornate",
+      "subdir": "Decorative",
+      "source_tool": "sculta",
+      "profile": "small",
+      "status": "PASSED",
+      "tris_lod0": 100,
+      "size_xyz": [
+        0.64,
+        0.8,
+        0.054
+      ],
+      "materials": [
+        "Mat_Other_AgedLeather",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Wood_DarkVictorianHardwood"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 10032,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Prop_BooksAndPapers",
+      "subdir": "Props",
+      "source_tool": "sculta",
+      "profile": "small",
+      "status": "PASSED",
+      "tris_lod0": 156,
+      "size_xyz": [
+        0.50758,
+        0.11,
+        0.39636
+      ],
+      "materials": [
+        "Mat_Other_AgedLeather",
+        "Mat_Other_VictorianUpholstery",
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Arch_VictorianPlaster",
+        "Mat_Arch_InteriorCeilingPlaster"
+      ],
+      "lods_generated": false,
+      "lod_count": 1,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 15552,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Prop_CandleHolder_Candelabra",
+      "subdir": "Props",
+      "source_tool": "sculta",
+      "profile": "prop",
+      "status": "PASSED",
+      "tris_lod0": 516,
+      "size_xyz": [
+        0.298,
+        0.425,
+        0.15
+      ],
+      "materials": [
+        "Mat_Metal_TarnishedBronze",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Other_AgedPorcelain"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "convex",
+      "collider_hulls": 9,
+      "optimized_bytes": 30080,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Furn_Armchair_Wingback",
+      "subdir": "Furniture",
+      "source_tool": "blender",
+      "profile": "hero",
+      "status": "PASSED",
+      "tris_lod0": 1604,
+      "size_xyz": [
+        0.88,
+        1.11,
+        0.72395
+      ],
+      "materials": [
+        "Mat_Other_AgedLeather",
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Metal_AntiqueBrass"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "convex",
+      "collider_hulls": 6,
+      "optimized_bytes": 80508,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Furn_Fireplace_Victorian",
+      "subdir": "Furniture",
+      "source_tool": "blender",
+      "profile": "hero",
+      "status": "PASSED",
+      "tris_lod0": 1524,
+      "size_xyz": [
+        1.92,
+        1.515,
+        0.7
+      ],
+      "materials": [
+        "Mat_Arch_DarkMarble",
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Arch_CellarStoneMasonry",
+        "Mat_Metal_WroughtIron",
+        "Mat_Metal_AntiqueBrass"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "convex",
+      "collider_hulls": 6,
+      "optimized_bytes": 92152,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Furn_WallClock_Regulator",
+      "subdir": "Furniture",
+      "source_tool": "blender",
+      "profile": "hero",
+      "status": "PASSED",
+      "tris_lod0": 936,
+      "size_xyz": [
+        0.38,
+        0.95,
+        0.1695
+      ],
+      "materials": [
+        "Mat_Wood_Mahogany",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Other_AgedPorcelain",
+        "Mat_Wood_DarkVictorianHardwood",
+        "Mat_Other_AntiqueGlass"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "box",
+      "collider_hulls": 0,
+      "optimized_bytes": 54712,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset_id": "SM_VM_Prop_Decorative_UrnGlobe",
+      "subdir": "Decorative",
+      "source_tool": "blender",
+      "profile": "prop",
+      "status": "PASSED",
+      "tris_lod0": 974,
+      "size_xyz": [
+        0.234,
+        0.45,
+        0.196
+      ],
+      "materials": [
+        "Mat_Other_AgedPorcelain",
+        "Mat_Metal_AntiqueBrass",
+        "Mat_Metal_TarnishedBronze"
+      ],
+      "lods_generated": true,
+      "lod_count": 3,
+      "collider_mode": "convex",
+      "collider_hulls": 4,
+      "optimized_bytes": 51376,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

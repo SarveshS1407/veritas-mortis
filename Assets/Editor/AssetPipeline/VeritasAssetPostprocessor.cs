@@ -21,6 +21,7 @@ namespace VeritasMortis.Editor.AssetPipeline
         private const string MaterialLibraryPrefix = "Assets/Art/Materials/Library/";
         private const string CharacterRootPrefix = "Assets/Art/Characters/";
         private const string ModelsRootPrefix = "Assets/Art/Models/";
+        private const string EnvironmentsRootPrefix = "Assets/Art/Environments/";
         private const string LegacyMainMenuModelsPrefix = "Assets/Art/Models/Office1998/";
 
         /// <summary>Returns true if the asset path should receive automatic glTFast secondary UV2 generation.</summary>
@@ -32,7 +33,9 @@ namespace VeritasMortis.Editor.AssetPipeline
             }
 
             string normalized = path.Replace('\\', '/');
-            if (!normalized.StartsWith(ModelsRootPrefix, StringComparison.OrdinalIgnoreCase))
+            bool inManagedModels = normalized.StartsWith(ModelsRootPrefix, StringComparison.OrdinalIgnoreCase)
+                                   || normalized.StartsWith(EnvironmentsRootPrefix, StringComparison.OrdinalIgnoreCase);
+            if (!inManagedModels)
             {
                 return false;
             }

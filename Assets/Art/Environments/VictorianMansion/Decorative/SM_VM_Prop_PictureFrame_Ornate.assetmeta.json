@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "assetId": "SM_VM_Prop_PictureFrame_Ornate",
+  "displayName": "Victorian Ornate Moulded Picture Frame",
+  "category": "small",
+  "sourceTool": "sculta",
+  "environmentFamilies": [
+    "VictorianMansion"
+  ],
+  "roomTags": [
+    "Study",
+    "Library",
+    "EntranceHall",
+    "Corridor",
+    "Bedroom"
+  ],
+  "modelFile": "SM_VM_Prop_PictureFrame_Ornate.glb",
+  "lodFiles": [],
+  "colliderMode": "box",
+  "colliderFile": "",
+  "boundsSizeMeters": [
+    0.64,
+    0.8,
+    0.054
+  ],
+  "boundsMinMeters": [
+    -0.32,
+    0.0,
+    -0.025
+  ],
+  "triCountLod0": 100,
+  "materials": [
+    "Mat_Other_AgedLeather",
+    "Mat_Metal_AntiqueBrass",
+    "Mat_Wood_DarkVictorianHardwood"
+  ],
+  "isStatic": true,
+  "generateLightmapUv2": true,
+  "licenseSource": "ProjectOriginal",
+  "budgetExceptionReason": "",
+  "verifiedUtc": "2026-12-10T11:21:29.451506+00:00"
+}
