@@ -6,6 +6,7 @@
     "UnityEditor.TestRunner",
     "UnityEngine.UI",
     "VeritasMortis.Core",
+    "VeritasMortis.Editor.AssetPipeline",
     "VeritasMortis.Investigation",
     "VeritasMortis.Persistence",
     "VeritasMortis.UI"
