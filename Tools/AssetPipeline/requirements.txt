@@ -1,0 +1,8 @@
+# Veritas Mortis — Isolated Python Asset Pipeline Dependencies
+# Provision with:
+#   uv venv Tools/AssetPipeline/.venv --python 3.13
+#   uv pip install --python Tools/AssetPipeline/.venv/bin/python -r Tools/AssetPipeline/requirements.txt
+Pillow==12.3.0
+numpy==2.5.1
+trimesh==4.11.5
+pygltflib==1.16.5
