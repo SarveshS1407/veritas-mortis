@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-10T06:03:55.646577+00:00",
+  "source": "/private/tmp/veritas-photoreal-v2/SM_Office_DetectiveChair_raw.glb",
+  "output": "/Users/kingpin/Developer/Veritas Mortis/Assets/Art/Models/Office1998/SM_Office_DetectiveChair.glb",
+  "profile": "prop",
+  "profile_description": "Standard detective office & crime-scene props (gentle quality-gated optimization)",
+  "original_bytes": 39984,
+  "optimized_bytes": 34164,
+  "size_reduction_percent": 14.56,
+  "gltfpack_stdout": "input: 12 nodes, 9 meshes (9 primitives), 4 materials, 0 skins, 0 animations, 0 images\ninput: 9 mesh primitives (1100 triangles, 1082 vertices); 12 draw calls (12 instances, 1304 triangles)\noutput: 9 mesh primitives (958 triangles, 955 vertices); 12 draw calls (12 instances, 1144 triangles)\noutput: 12 nodes, 9 meshes (9 primitives), 4 materials\noutput: JSON 5431 bytes, buffers 28668 bytes\noutput: buffers: vertex 22920 bytes, index 5748 bytes, skin 0 bytes, time 0 bytes, keyframe 0 bytes, instance 0 bytes, image 0 bytes",
+  "pre_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_DetectiveChair_raw V=1262 F=1304 (+0) WT=open B=1124 NM=0 WC=0 C=84\ntopo: val_irr=0.826 sl_1k=7.67 small_loops=10 zf=0.00%\nbounds: vol=0.0555m3 area=2.540m2 size=[0.61,0.61,0.95] grounded=true\nparts: count=12 [arm_l, arm_r, back_cushion, back_frame, casters, leg_0, leg_1, leg_2, leg_3, pedestal, seat_cushion, seat_frame]\nmaterials: count=4 [chair_walnut, chair_oxblood_leather, chair_brass, chair_iron]"
+  },
+  "post_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_DetectiveChair V=1117 F=1144 (+0) WT=open B=994 NM=0 WC=0 C=84\ntopo: val_irr=0.789 sl_1k=9.62 small_loops=11 zf=0.00%\nbounds: vol=0.0554m3 area=2.538m2 size=[0.61,0.61,0.95] grounded=true\nparts: count=12 [arm_l, arm_r, back_cushion, back_frame, casters, leg_0, leg_1, leg_2, leg_3, pedestal, seat_cushion, seat_frame]\nmaterials: count=4 [chair_walnut, chair_oxblood_leather, chair_brass, chair_iron]"
+  },
+  "preview_generated": true,
+  "status": "PASSED"
+}

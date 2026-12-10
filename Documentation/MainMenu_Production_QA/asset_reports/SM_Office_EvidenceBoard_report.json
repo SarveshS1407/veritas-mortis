@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-10T06:03:56.062709+00:00",
+  "source": "/private/tmp/veritas-photoreal-v2/SM_Office_EvidenceBoard_raw.glb",
+  "output": "/Users/kingpin/Developer/Veritas Mortis/Assets/Art/Models/Office1998/SM_Office_EvidenceBoard.glb",
+  "profile": "hero",
+  "profile_description": "Hero props & focal narrative objects (zero decimation, max fidelity)",
+  "original_bytes": 20876,
+  "optimized_bytes": 19140,
+  "size_reduction_percent": 8.32,
+  "gltfpack_stdout": "input: 8 nodes, 7 meshes (7 primitives), 4 materials, 0 skins, 0 animations, 0 images\ninput: 7 mesh primitives (344 triangles, 524 vertices); 8 draw calls (8 instances, 412 triangles)\noutput: 7 mesh primitives (344 triangles, 524 vertices); 8 draw calls (8 instances, 412 triangles)\noutput: 8 nodes, 7 meshes (7 primitives), 4 materials\noutput: JSON 4436 bytes, buffers 14640 bytes\noutput: buffers: vertex 12576 bytes, index 2064 bytes, skin 0 bytes, time 0 bytes, keyframe 0 bytes, instance 0 bytes, image 0 bytes",
+  "pre_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_EvidenceBoard_raw V=602 F=412 (+0) WT=open B=638 NM=0 WC=0 C=116\ntopo: val_irr=0.934 sl_1k=184.47 small_loops=76 zf=0.00%\nbounds: vol=0.0364m3 area=3.579m2 size=[1.42,0.23,0.97] grounded=true\nparts: count=8 [cork_panel, frame, lamp_arm_l, lamp_arm_r, lamp_hood, lamp_mount, lamp_tube, ledge]\nmaterials: count=4 [board_cork, board_walnut, picture_lamp_brass, picture_lamp_bulb]"
+  },
+  "post_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_EvidenceBoard V=602 F=412 (+0) WT=open B=638 NM=0 WC=0 C=116\ntopo: val_irr=0.934 sl_1k=184.47 small_loops=76 zf=0.00%\nbounds: vol=0.0364m3 area=3.579m2 size=[1.42,0.23,0.97] grounded=true\nparts: count=8 [cork_panel, frame, lamp_arm_l, lamp_arm_r, lamp_hood, lamp_mount, lamp_tube, ledge]\nmaterials: count=4 [board_cork, board_walnut, picture_lamp_brass, picture_lamp_bulb]"
+  },
+  "preview_generated": true,
+  "status": "PASSED"
+}

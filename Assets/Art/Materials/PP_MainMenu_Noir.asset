@@ -18,13 +18,13 @@ MonoBehaviour:
     value: 1
   focusDistance:
     overrideState: 1
-    value: 1.52
+    value: 1.75
   aperture:
     overrideState: 1
     value: 6.4
   focalLength:
     overrideState: 1
-    value: 40
+    value: 42
   kernelSize:
     overrideState: 0
     value: 1
@@ -55,10 +55,10 @@ MonoBehaviour:
     value: {x: 0.5, y: 0.5}
   intensity:
     overrideState: 1
-    value: 0.26
+    value: 0.3
   smoothness:
     overrideState: 1
-    value: 0.48
+    value: 0.45
   roundness:
     overrideState: 0
     value: 1
@@ -90,10 +90,10 @@ MonoBehaviour:
     value: 1
   intensity:
     overrideState: 1
-    value: 0.4
+    value: 1.35
   threshold:
     overrideState: 1
-    value: 1.15
+    value: 1.05
   softKnee:
     overrideState: 1
     value: 0.55
@@ -172,7 +172,7 @@ MonoBehaviour:
     value: 1
   temperature:
     overrideState: 1
-    value: -4
+    value: 4
   tint:
     overrideState: 0
     value: 0
@@ -184,13 +184,13 @@ MonoBehaviour:
     value: 0
   saturation:
     overrideState: 1
-    value: -10
+    value: 6
   brightness:
     overrideState: 0
     value: 0
   postExposure:
     overrideState: 1
-    value: 0.42
+    value: 0.82
   contrast:
     overrideState: 1
     value: 14
@@ -1469,7 +1469,7 @@ MonoBehaviour:
     value: 0
   intensity:
     overrideState: 1
-    value: 0.65
+    value: 0.62
   color:
     overrideState: 0
     value: {r: 0, g: 0, b: 0, a: 1}

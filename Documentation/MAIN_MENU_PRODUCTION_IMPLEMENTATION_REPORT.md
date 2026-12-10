@@ -152,3 +152,26 @@ Awaiting explicit owner authorization before beginning any subsequent milestone:
 3. **Milestone 4 — Core First-Person Investigation & Evidence Inspection Mechanics:** Implement player locomotion, diegetic flashlight/interaction raycast, 3D rotatable evidence inspection, clue collection, and forensic photography for Case 01.
 4. **Milestone 5 — Deduction Board, Journal & Case Resolution Loop:** Build the diegetic red-string corkboard deduction system, detective notebook, contradiction linking, save/load persistence (unlocking `Continue Investigation` on the Main Menu), and Case 01 accusation/ending flow.
 5. **Milestone 6 — Atmospheric Soundscape, Foley & Performance Pass:** Layer spatialized 1998 room tone, rain, footsteps, paper rustle, and clock ticks; verify Apple Silicon M1 60 FPS frame pacing and macOS standalone build packaging.
+
+---
+
+## 11. Iterative Photorealistic Visual Evaluation & Refinement Log
+
+Following the mandatory visual-quality audit against the photorealistic vintage detective-office benchmark, two full live Unity Play Mode evaluation-and-improvement cycles were completed:
+
+### Audit Baseline Gaps Identified
+1. **No Reflection Probe:** Brass, emerald glass, bakelite, ceramic, and walnut lacked warm/cool environment specular reflections.
+2. **Pitch-Black Right Midground Void:** The original corkboard sat behind the upper-left title text while the right wall & midground were empty darkness.
+3. **Untextured Prop Surfaces & Geometry Gaps:** Banker's lamp shade was tilted open revealing a bare white bulb; rotary phone lacked perforated finger holes & draped cord; desk clock lacked printed numerals; typewriter paper was blank; fountain pen stood vertically; armchair was primitive cubes.
+4. **Shadow Texel Spread & Crushed Shadows:** `shadowDistance = 150m` wasted desk shadow resolution, while aggressive vignette/low exposure crushed midtone detail.
+
+### Round 1 & Round 2 Improvements Implemented
+- **4 Upgraded Watertight Sculta Hero Props (`WT=ok NM=0`):**
+  - Rebuilt `SM_Office_BankersLamp.glb` (11 parts: stepped brass base, goose-neck, downward-tilted glowing translucent emerald glass shade, warm frosted inner liner, tucked bulb, pull-chain).
+  - Rebuilt `SM_Office_RotaryPhone.glb` (14 parts: sculpted glossy bakelite Western Electric 500 shell, real 10-hole perforated finger wheel, brass finger stop, curved handset, draped desk cord).
+  - Modeled `SM_Office_DetectiveChair.glb` (12 parts: curved walnut & oxblood leather executive swivel armchair replacing 7 primitive cubes).
+  - Modeled `SM_Office_EvidenceBoard.glb` (8 parts: heavy walnut frame, bottom ledge, mounted brass gallery picture-lamp) mounted cleanly in the visible midground with 3D brass thumbtacks, 3D red yarn web, and a custom 1024px 1998 investigation collage (`Annex B-04` blueprint, Ashdown Chronicle clipping, 4 crime-scene Polaroids, coroner brief, handwritten notes).
+- **7 High-Res Storytelling & PBR Textures + Custom Volumetric Beam Shader:** Printed 1998 clock dial (`tex_prop_clock_dial_1998.png`), typed Sheriff's Department report (`tex_prop_typewriter_report.png`), Ashdown manila evidence dossier (`tex_prop_manila_folder_1998.png`), rainy nocturnal exterior (`tex_env_rainy_exterior_1024.png`), corkboard + normal map (`tex_prop_evidence_board_1024.png`, `tex_prop_cork_nrm.png`), leather law-book spines (`tex_prop_book_spines_512.png`), 3D Venetian blinds (`VenetianBlinds3D`), subtle rising coffee steam (`CoffeeSteamParticles`), and depth-faded volumetric light shafts (`VeritasMortis_VolumetricBeam.shader`).
+- **Reflections, Shadows & ACES Filmic Grading:** Added Box-Projected `OfficeReflectionProbe` (`256px` HDR), tightened `shadowDistance = 14m` while preserving the strict `<= 2` real-time shadow-casting light budget (`DeskLampSpotLight` warm tungsten + `WindowMoonlightSpot` cool rain-blue), balanced non-shadow practical fills (`EvidenceBoardPictureLight`, `DeskForegroundWarmFill`, `RightBookshelfAmbientFill`), and tuned ACES exposure (`0.82`), soft vignette (`0.30`), and optical DoF (`focusDistance=1.75`, `aperture=6.4`).
+- **Hardware / Pipeline Note:** Real-time raytraced reflections and hardware volumetric fog are unavailable in Unity `2022.3.62f2` Built-in Render Pipeline on M1 8 GB; achieved closest commercial-grade fidelity via Box-Projected HDR `ReflectionProbe`, depth-faded custom Fresnel volumetric beam shaders, Scalable AO, and tight `14m` soft shadows.
+- **Final Verification:** `22/22` EditMode tests passing (`1.98s`), `0` Unity Console errors, verified live in Play Mode (`audit_r1_full.png` / `audit_r1_env.png` → final `01_main_menu_full.png` / `05_environment_workstation_detail.png`).
