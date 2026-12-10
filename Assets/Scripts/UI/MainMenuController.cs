@@ -97,6 +97,16 @@ namespace VeritasMortis.UI
         [SerializeField] private Button filmGrainButton;
         [SerializeField] private Text filmGrainButtonLabel;
 
+        [Header("Phase 1B Contextual & Transition Polish")]
+        [SerializeField] private Text contextHintText;
+        [SerializeField] private CanvasGroup contextHintCanvasGroup;
+        [SerializeField] private Text archivalVersionStampText;
+        [SerializeField] private CanvasGroup subpageCanvasGroup;
+
+        private float subpageFadeElapsed = 1f;
+        private float contextHintFade = 1f;
+        private string activeContextKey = "default";
+
         private MenuPage currentScreen;
         private bool reducedMotion;
         private int contrastMode;
@@ -153,6 +163,20 @@ namespace VeritasMortis.UI
             }
 
             HandleKeyboardNavigationShortcuts();
+
+            // Smooth CanvasGroup fade for secondary archival pages (Case Files / Settings / Credits)
+            if (subpageCanvasGroup != null && currentScreen != MenuPage.Menu && subpageFadeElapsed < 0.24f)
+            {
+                subpageFadeElapsed += Time.unscaledDeltaTime;
+                subpageCanvasGroup.alpha = MainMenuVisualProfile.EvaluatePageFadeAlpha(reducedMotion, subpageFadeElapsed, 0.22f);
+            }
+
+            // Smooth crossfade for contextual archival hover whisper line
+            if (contextHintCanvasGroup != null && contextHintFade < 1f)
+            {
+                contextHintFade = reducedMotion ? 1f : Mathf.MoveTowards(contextHintFade, 1f, Time.unscaledDeltaTime * 5.5f);
+                contextHintCanvasGroup.alpha = contextHintFade;
+            }
 
             if (reducedMotion || headerCrimsonRule == null)
             {
@@ -337,6 +361,24 @@ namespace VeritasMortis.UI
             MenuPage previous = currentScreen;
             currentScreen = page;
             RefreshPageVisibility();
+
+            if (subpageCanvasGroup != null)
+            {
+                subpageFadeElapsed = reducedMotion ? 0.24f : 0f;
+                subpageCanvasGroup.alpha = reducedMotion ? 1f : 0f;
+            }
+
+            if (atmosphereController != null)
+            {
+                switch (page)
+                {
+                    case MenuPage.CaseFile: atmosphereController.SetMenuFocusContext("cases"); break;
+                    case MenuPage.Settings: atmosphereController.SetMenuFocusContext("settings"); break;
+                    case MenuPage.Credits: atmosphereController.SetMenuFocusContext("credits"); break;
+                    default: atmosphereController.SetMenuFocusContext("default"); break;
+                }
+            }
+
             if (Application.isPlaying)
             {
                 if (previous != page)
@@ -358,6 +400,7 @@ namespace VeritasMortis.UI
             }
 
             gm.Cases.ClearSelectedCase();
+            if (audioController != null) audioController.FadeOutForSceneExit();
             return gm.OpenCaseSelection();
         }
 
@@ -371,6 +414,7 @@ namespace VeritasMortis.UI
             }
 
             var gm = ResolveGameManager();
+            if (gm != null && audioController != null) audioController.FadeOutForSceneExit();
             return gm != null && gm.StartCase(continueCaseId);
         }
 
@@ -509,6 +553,13 @@ namespace VeritasMortis.UI
             if (creditsPageRoot != null) creditsPageRoot.SetActive(currentScreen == MenuPage.Credits);
             if (subpageBacking != null) subpageBacking.gameObject.SetActive(!onMainMenu);
             if (centerScrimObject != null) centerScrimObject.SetActive(onMainMenu);
+            if (contextHintText != null) contextHintText.gameObject.SetActive(onMainMenu);
+            if (footerText != null)
+            {
+                footerText.text = onMainMenu
+                    ? "ASHDOWN COUNTY ARCHIVE  //  NOV 14, 1998  //  [↑↓ / TAB] NAVIGATE  •  [ENTER] SELECT"
+                    : "ASHDOWN COUNTY ARCHIVE  //  [↑↓ / TAB] NAVIGATE  •  [ENTER] SELECT  •  [ESC] RETURN";
+            }
         }
 
         private void RefreshContinueControls()
@@ -654,16 +705,19 @@ namespace VeritasMortis.UI
             SetTextColor(creditsHeaderText, activeProfile.TitleColor);
             SetTextColor(creditsBodyText, activeProfile.BodyColor);
             SetTextColor(creditsDetailsText, activeProfile.BodyColor);
+            SetTextColor(contextHintText, highContrast ? activeProfile.BodyColor : Color.Lerp(activeProfile.SmallColor, activeProfile.BodyColor, 0.48f));
+            SetTextColor(archivalVersionStampText, highContrast ? activeProfile.BodyColor : activeProfile.SmallColor);
 
             if (reducedMotionCheckBg != null) reducedMotionCheckBg.color = activeProfile.ButtonNormalColor;
             if (reducedMotionCheckmark != null) reducedMotionCheckmark.color = activeProfile.BorderColor;
 
-            StyleButton(newInvestigationButton, true, false, false);
-            StyleButton(continueButton, true, !hasValidSave, false);
-            StyleButton(caseFilesButton, false, false, false);
-            StyleButton(settingsButton, false, false, false);
-            StyleButton(creditsButton, false, false, false);
-            StyleButton(quitButton, false, false, true);
+            StyleButton(newInvestigationButton, true, false, false, "new", "FILE 98-0411  //  ENTER ASHDOWN COUNTY ARCHIVE — ANNEX ROOM B-04");
+            StyleButton(continueButton, true, !hasValidSave, false, "continue",
+                hasValidSave ? "RESUME ACTIVE INVESTIGATION RECORD ON FILE" : "NO FIELD RECORDING DETECTED ON DISK — BEGIN A NEW FILE");
+            StyleButton(caseFilesButton, false, false, false, "cases", "INSPECT CLASSIFIED DOSSIERS, EVIDENCE LOGS & SEALED ARCHIVES");
+            StyleButton(settingsButton, false, false, false, "settings", "AUDIO MIX, DISPLAY CALIBRATION, FILM GRAIN & ACCESSIBILITY");
+            StyleButton(creditsButton, false, false, false, "credits", "CLOSING ARCHIVAL RECORD & PRODUCTION ATTRIBUTION");
+            StyleButton(quitButton, false, false, true, "quit", "CLOSE ASHDOWN ARCHIVE SESSION AND EXIT TO DESKTOP");
             StyleButton(openCaseSelectionButton, true, false, false);
             StyleButton(caseFileBackButton, false, false, false);
             StyleButton(contrastModeButton, false, false, false);
@@ -678,7 +732,45 @@ namespace VeritasMortis.UI
             StyleButton(creditsBackButton, false, false, false);
         }
 
-        private void StyleButton(Button button, bool isPrimary, bool isUnavailable = false, bool isExit = false)
+        private void OnMenuOptionFocused(string contextKey, string description)
+        {
+            if (currentScreen != MenuPage.Menu)
+            {
+                return;
+            }
+
+            if (activeContextKey != contextKey)
+            {
+                activeContextKey = contextKey;
+                contextHintFade = reducedMotion ? 1f : 0.25f;
+            }
+
+            if (contextHintText != null && !string.IsNullOrEmpty(description))
+            {
+                contextHintText.text = description;
+            }
+
+            if (atmosphereController != null)
+            {
+                atmosphereController.SetMenuFocusContext(contextKey);
+            }
+        }
+
+        private void OnMenuOptionFocusCleared()
+        {
+            if (currentScreen != MenuPage.Menu)
+            {
+                return;
+            }
+
+            activeContextKey = "default";
+            if (atmosphereController != null)
+            {
+                atmosphereController.SetMenuFocusContext("default");
+            }
+        }
+
+        private void StyleButton(Button button, bool isPrimary, bool isUnavailable = false, bool isExit = false, string contextKey = null, string contextDesc = null)
         {
             if (button == null)
             {
@@ -689,6 +781,10 @@ namespace VeritasMortis.UI
             if (optionVisual != null)
             {
                 optionVisual.SetAudioController(audioController);
+                if (!string.IsNullOrEmpty(contextKey))
+                {
+                    optionVisual.ConfigureContextFeedback(contextKey, contextDesc, OnMenuOptionFocused, OnMenuOptionFocusCleared);
+                }
                 optionVisual.ConfigureTheme(
                     activeProfile,
                     contrastMode == UserSettingsData.ContrastHigh,

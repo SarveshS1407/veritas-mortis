@@ -3,8 +3,10 @@ using UnityEngine;
 namespace VeritasMortis.UI
 {
     /// <summary>
-    /// Procedural gothic-horror main menu audio controller providing a low-frequency atmospheric drone,
-    /// subtle rain/thunder ambience, and restrained hover, selection, and transition cues with zero external assets.
+    /// Procedural psychological-noir main menu audio controller providing a 12-second seamless rainy-night
+    /// ambience, subtle 60Hz banker's lamp hum & mechanical desk clock layer, restrained archival UI foley,
+    /// page-turn rustle transitions, title reveal chord, electrical buzz, and rolling distant thunder.
+    /// Zero external copyrighted audio assets required.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class MainMenuAudioController : MonoBehaviour
@@ -12,17 +14,23 @@ namespace VeritasMortis.UI
         private const int SampleRate = 22050;
 
         private AudioSource ambienceSource;
+        private AudioSource lampClockSource;
         private AudioSource sfxSource;
+
         private AudioClip ambienceClip;
+        private AudioClip lampClockClip;
         private AudioClip hoverClip;
         private AudioClip selectClip;
         private AudioClip transitionClip;
         private AudioClip thunderClip;
         private AudioClip revealStingClip;
+        private AudioClip lampBuzzClip;
 
         private float masterVolume = 0.85f;
         private float musicVolume = 0.75f;
         private float sfxVolume = 0.85f;
+        private float fadeEnvelope;
+        private bool fadingOut;
         private bool initialized;
 
         private void Awake()
@@ -33,14 +41,46 @@ namespace VeritasMortis.UI
             }
         }
 
+        private void Update()
+        {
+            if (!Application.isPlaying || !initialized)
+            {
+                return;
+            }
+
+            float dt = Time.unscaledDeltaTime;
+            if (fadingOut)
+            {
+                fadeEnvelope = Mathf.MoveTowards(fadeEnvelope, 0f, dt * 2.8f);
+                ApplyLoopVolumes();
+                if (fadeEnvelope <= 0.001f)
+                {
+                    StopLoops();
+                }
+            }
+            else if (fadeEnvelope < 1f)
+            {
+                fadeEnvelope = Mathf.MoveTowards(fadeEnvelope, 1f, dt * 0.85f);
+                ApplyLoopVolumes();
+            }
+        }
+
+        private void OnDisable()
+        {
+            StopLoops();
+        }
+
         private void OnDestroy()
         {
+            StopLoops();
             DestroyClip(ref ambienceClip);
+            DestroyClip(ref lampClockClip);
             DestroyClip(ref hoverClip);
             DestroyClip(ref selectClip);
             DestroyClip(ref transitionClip);
             DestroyClip(ref thunderClip);
             DestroyClip(ref revealStingClip);
+            DestroyClip(ref lampBuzzClip);
         }
 
         public void ApplyVolumes(float master, float music, float sfx)
@@ -49,21 +89,23 @@ namespace VeritasMortis.UI
             musicVolume = Mathf.Clamp01(music);
             sfxVolume = Mathf.Clamp01(sfx);
             AudioListener.volume = masterVolume;
+            ApplyLoopVolumes();
+        }
 
-            if (ambienceSource != null)
-            {
-                ambienceSource.volume = musicVolume * 0.42f;
-            }
+        /// <summary>Smoothly fades out ambient loops when departing the Main Menu scene.</summary>
+        public void FadeOutForSceneExit()
+        {
+            fadingOut = true;
         }
 
         public void PlayHover()
         {
-            if (!Application.isPlaying) return;
+            if (!Application.isPlaying || fadingOut) return;
             EnsureInitialized();
             if (sfxSource != null && hoverClip != null && sfxVolume > 0.001f)
             {
-                sfxSource.pitch = Random.Range(0.95f, 1.04f);
-                sfxSource.PlayOneShot(hoverClip, sfxVolume * 0.24f);
+                sfxSource.pitch = Random.Range(0.96f, 1.05f);
+                sfxSource.PlayOneShot(hoverClip, sfxVolume * 0.22f);
             }
         }
 
@@ -73,8 +115,8 @@ namespace VeritasMortis.UI
             EnsureInitialized();
             if (sfxSource != null && selectClip != null && sfxVolume > 0.001f)
             {
-                sfxSource.pitch = 1f;
-                sfxSource.PlayOneShot(selectClip, sfxVolume * 0.48f);
+                sfxSource.pitch = Random.Range(0.97f, 1.02f);
+                sfxSource.PlayOneShot(selectClip, sfxVolume * 0.44f);
             }
         }
 
@@ -84,19 +126,19 @@ namespace VeritasMortis.UI
             EnsureInitialized();
             if (sfxSource != null && transitionClip != null && sfxVolume > 0.001f)
             {
-                sfxSource.pitch = 1f;
-                sfxSource.PlayOneShot(transitionClip, sfxVolume * 0.32f);
+                sfxSource.pitch = Random.Range(0.95f, 1.06f);
+                sfxSource.PlayOneShot(transitionClip, sfxVolume * 0.34f);
             }
         }
 
         public void PlayDistantThunder()
         {
-            if (!Application.isPlaying) return;
+            if (!Application.isPlaying || fadingOut) return;
             EnsureInitialized();
             if (sfxSource != null && thunderClip != null && musicVolume > 0.001f)
             {
-                sfxSource.pitch = Random.Range(0.88f, 1.04f);
-                sfxSource.PlayOneShot(thunderClip, musicVolume * 0.28f);
+                sfxSource.pitch = Random.Range(0.86f, 1.02f);
+                sfxSource.PlayOneShot(thunderClip, musicVolume * 0.30f);
             }
         }
 
@@ -107,8 +149,37 @@ namespace VeritasMortis.UI
             if (sfxSource != null && revealStingClip != null && musicVolume > 0.001f)
             {
                 sfxSource.pitch = 1f;
-                sfxSource.PlayOneShot(revealStingClip, musicVolume * 0.26f);
+                sfxSource.PlayOneShot(revealStingClip, musicVolume * 0.32f);
             }
+        }
+
+        public void PlayLampBuzz()
+        {
+            if (!Application.isPlaying || fadingOut) return;
+            EnsureInitialized();
+            if (sfxSource != null && lampBuzzClip != null && sfxVolume > 0.001f)
+            {
+                sfxSource.pitch = Random.Range(0.94f, 1.06f);
+                sfxSource.PlayOneShot(lampBuzzClip, sfxVolume * 0.16f);
+            }
+        }
+
+        private void ApplyLoopVolumes()
+        {
+            if (ambienceSource != null)
+            {
+                ambienceSource.volume = musicVolume * 0.40f * fadeEnvelope;
+            }
+            if (lampClockSource != null)
+            {
+                lampClockSource.volume = sfxVolume * 0.20f * fadeEnvelope;
+            }
+        }
+
+        private void StopLoops()
+        {
+            if (ambienceSource != null && ambienceSource.isPlaying) ambienceSource.Stop();
+            if (lampClockSource != null && lampClockSource.isPlaying) lampClockSource.Stop();
         }
 
         private void EnsureInitialized()
@@ -119,14 +190,8 @@ namespace VeritasMortis.UI
             if (FindObjectOfType<AudioListener>() == null)
             {
                 var cam = Camera.main;
-                if (cam != null)
-                {
-                    cam.gameObject.AddComponent<AudioListener>();
-                }
-                else
-                {
-                    gameObject.AddComponent<AudioListener>();
-                }
+                if (cam != null) cam.gameObject.AddComponent<AudioListener>();
+                else gameObject.AddComponent<AudioListener>();
             }
 
             ambienceSource = gameObject.AddComponent<AudioSource>();
@@ -134,58 +199,109 @@ namespace VeritasMortis.UI
             ambienceSource.playOnAwake = false;
             ambienceSource.spatialBlend = 0f;
 
+            lampClockSource = gameObject.AddComponent<AudioSource>();
+            lampClockSource.loop = true;
+            lampClockSource.playOnAwake = false;
+            lampClockSource.spatialBlend = 0f;
+
             sfxSource = gameObject.AddComponent<AudioSource>();
             sfxSource.loop = false;
             sfxSource.playOnAwake = false;
             sfxSource.spatialBlend = 0f;
 
-            ambienceClip = CreateAmbienceClip(4.0f);
-            hoverClip = CreateHoverClip(0.055f);
-            selectClip = CreateSelectClip(0.14f);
-            transitionClip = CreateTransitionClip(0.22f);
-            thunderClip = CreateThunderClip(1.85f);
-            revealStingClip = CreateRevealStingClip(1.1f);
+            ambienceClip = CreateRainRoomAmbienceClip(12.0f);
+            lampClockClip = CreateLampClockLayerClip(4.0f);
+            hoverClip = CreateHoverClip(0.048f);
+            selectClip = CreateSelectClip(0.15f);
+            transitionClip = CreatePaperTurnClip(0.26f);
+            thunderClip = CreateThunderClip(2.45f);
+            revealStingClip = CreateRevealStingClip(2.15f);
+            lampBuzzClip = CreateLampBuzzClip(0.18f);
 
             ambienceSource.clip = ambienceClip;
+            lampClockSource.clip = lampClockClip;
+            fadeEnvelope = 0.05f;
+            fadingOut = false;
             ApplyVolumes(masterVolume, musicVolume, sfxVolume);
             ambienceSource.Play();
+            lampClockSource.Play();
         }
 
-        private static AudioClip CreateAmbienceClip(float durationSeconds)
+        private static AudioClip CreateRainRoomAmbienceClip(float durationSeconds)
         {
             int count = Mathf.Max(1, Mathf.RoundToInt(SampleRate * durationSeconds));
             var samples = new float[count];
-            var rng = new System.Random(1998);
-            float lpRain = 0f;
-            float lpRumble = 0f;
+            var rng = new System.Random(19981114);
+            float lpRainHi = 0f;
+            float lpRainLo = 0f;
+            float lpRoom = 0f;
             float twoPi = Mathf.PI * 2f;
 
             for (int i = 0; i < count; i++)
             {
                 float t = i / (float)SampleRate;
                 float phase = i / (float)count;
-                // Seamless low-frequency dark gothic drone (55 Hz + 82.5 Hz + subtle 110.25 Hz)
-                float drone =
-                    0.34f * Mathf.Sin(twoPi * 55f * t) +
-                    0.22f * Mathf.Sin(twoPi * 82.5f * t + 0.7f) +
-                    0.10f * Mathf.Sin(twoPi * 110f * t + 1.9f);
-                drone *= 0.85f + 0.15f * Mathf.Sin(twoPi * phase);
 
-                // Subtle 60 Hz electrical desk-lamp hum + quiet 1 Hz mechanical desk clock tick
-                float lampHum = 0.032f * Mathf.Sin(twoPi * 60f * t) + 0.014f * Mathf.Sin(twoPi * 120f * t);
-                float secFrac = t - Mathf.Floor(t);
-                float tickEnv = secFrac < 0.018f ? Mathf.Exp(-secFrac * 220f) : 0f;
-                float clockTick = tickEnv * Mathf.Sin(twoPi * 1650f * secFrac) * 0.085f;
+                // Restrained noir room resonance (D2 73.42 Hz + A2 110 Hz gentle breathing pad)
+                float pad =
+                    0.22f * Mathf.Sin(twoPi * 73.42f * t) +
+                    0.13f * Mathf.Sin(twoPi * 110.0f * t + 0.8f) +
+                    0.06f * Mathf.Sin(twoPi * 146.83f * t + 1.9f);
+                float breath = 0.72f + 0.28f * Mathf.Sin(twoPi * phase);
 
-                // Filtered soft rain hiss + distant low thunder rumble
+                // Layered rain on window glass (soft steady curtain + muffled low exterior wash)
                 float white = (float)(rng.NextDouble() * 2.0 - 1.0);
-                lpRain = lpRain * 0.86f + white * 0.14f;
-                lpRumble = lpRumble * 0.992f + white * 0.008f;
-                float swell = 0.5f + 0.5f * Mathf.Sin(twoPi * phase - 1.2f);
-                samples[i] = Mathf.Clamp((drone * 0.40f) + lampHum + clockTick + (lpRain * 0.16f) + (lpRumble * 1.35f * swell), -0.95f, 0.95f);
+                lpRainHi = lpRainHi * 0.76f + white * 0.24f;
+                lpRainLo = lpRainLo * 0.94f + lpRainHi * 0.06f;
+                lpRoom = lpRoom * 0.994f + white * 0.006f;
+
+                // Occasional soft raindrop tap on glass
+                float drop = (rng.NextDouble() > 0.9988) ? ((float)(rng.NextDouble() * 0.14 - 0.07)) : 0f;
+                float rainSwell = 0.84f + 0.16f * Mathf.Sin(twoPi * phase * 2f + 0.6f);
+
+                float val = (pad * breath * 0.34f) + (lpRainHi * 0.09f + lpRainLo * 0.38f + drop) * rainSwell + (lpRoom * 1.15f);
+                samples[i] = Mathf.Clamp(val, -0.92f, 0.92f);
             }
 
-            var clip = AudioClip.Create("ProceduralGothicAmbience", count, 1, SampleRate, false);
+            // Seamless crossfade across loop seam (first/last 0.25s)
+            int seam = Mathf.Min(count / 8, SampleRate / 4);
+            for (int i = 0; i < seam; i++)
+            {
+                float w = i / (float)seam;
+                int tail = count - seam + i;
+                float blended = samples[i] * w + samples[tail] * (1f - w);
+                samples[i] = blended;
+                samples[tail] = blended;
+            }
+
+            var clip = AudioClip.Create("ProceduralNoirRainAmbience", count, 1, SampleRate, false);
+            clip.SetData(samples, 0);
+            return clip;
+        }
+
+        private static AudioClip CreateLampClockLayerClip(float durationSeconds)
+        {
+            int count = Mathf.Max(1, Mathf.RoundToInt(SampleRate * durationSeconds));
+            var samples = new float[count];
+            float twoPi = Mathf.PI * 2f;
+
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)SampleRate;
+                // Soft 60Hz tungsten desk lamp ballast hum
+                float hum = 0.045f * Mathf.Sin(twoPi * 60f * t) + 0.018f * Mathf.Sin(twoPi * 120f * t + 0.4f);
+
+                // Authentic alternating mechanical clock tick / tock (1 Hz)
+                int secIdx = Mathf.FloorToInt(t);
+                float secFrac = t - secIdx;
+                float tickFreq = (secIdx % 2 == 0) ? 1820f : 1540f;
+                float tickEnv = secFrac < 0.016f ? Mathf.Exp(-secFrac * 260f) : 0f;
+                float tick = tickEnv * Mathf.Sin(twoPi * tickFreq * secFrac) * 0.18f;
+
+                samples[i] = Mathf.Clamp(hum + tick, -0.85f, 0.85f);
+            }
+
+            var clip = AudioClip.Create("ProceduralLampAndClock", count, 1, SampleRate, false);
             clip.SetData(samples, 0);
             return clip;
         }
@@ -194,17 +310,19 @@ namespace VeritasMortis.UI
         {
             int count = Mathf.Max(1, Mathf.RoundToInt(SampleRate * durationSeconds));
             var samples = new float[count];
-            var rng = new System.Random(404);
+            var rng = new System.Random(4041998);
             float lp = 0f;
             for (int i = 0; i < count; i++)
             {
+                float t = i / (float)SampleRate;
                 float u = i / (float)count;
-                float env = Mathf.Pow(1f - u, 3.2f) * Mathf.Clamp01(u * 16f);
-                float tone = Mathf.Sin(2f * Mathf.PI * (190f - 45f * u) * (i / (float)SampleRate));
-                lp = lp * 0.78f + (float)(rng.NextDouble() * 2.0 - 1.0) * 0.22f;
-                samples[i] = (tone * 0.55f + lp * 0.45f) * env * 0.5f;
+                float env = Mathf.Pow(1f - u, 3.6f) * Mathf.Clamp01(u * 22f);
+                // Crisp archival index-card / light mechanical click
+                float click = Mathf.Sin(2f * Mathf.PI * (340f - 110f * u) * t) * 0.42f;
+                lp = lp * 0.72f + (float)(rng.NextDouble() * 2.0 - 1.0) * 0.28f;
+                samples[i] = (click + lp * 0.58f) * env * 0.48f;
             }
-            var clip = AudioClip.Create("ProceduralHoverTick", count, 1, SampleRate, false);
+            var clip = AudioClip.Create("ProceduralArchivalHover", count, 1, SampleRate, false);
             clip.SetData(samples, 0);
             return clip;
         }
@@ -213,37 +331,42 @@ namespace VeritasMortis.UI
         {
             int count = Mathf.Max(1, Mathf.RoundToInt(SampleRate * durationSeconds));
             var samples = new float[count];
-            var rng = new System.Random(719);
+            var rng = new System.Random(7191998);
             float lp = 0f;
             for (int i = 0; i < count; i++)
             {
                 float t = i / (float)SampleRate;
                 float u = i / (float)count;
-                float env = Mathf.Pow(1f - u, 2.2f) * Mathf.Clamp01(u * 28f);
-                float thud = Mathf.Sin(2f * Mathf.PI * (96f - 44f * u) * t);
-                lp = lp * 0.85f + (float)(rng.NextDouble() * 2.0 - 1.0) * 0.15f;
-                samples[i] = (thud * 0.75f + lp * 0.35f) * env * 0.75f;
+                float env = Mathf.Pow(1f - u, 2.3f) * Mathf.Clamp01(u * 32f);
+                float thump = Mathf.Sin(2f * Mathf.PI * (108f - 48f * u) * t) * 0.70f;
+                float latch = (u < 0.14f) ? Mathf.Sin(2f * Mathf.PI * 820f * t) * (1f - u / 0.14f) * 0.22f : 0f;
+                lp = lp * 0.84f + (float)(rng.NextDouble() * 2.0 - 1.0) * 0.16f;
+                samples[i] = (thump + latch + lp * 0.30f) * env * 0.72f;
             }
-            var clip = AudioClip.Create("ProceduralSelectThud", count, 1, SampleRate, false);
+            var clip = AudioClip.Create("ProceduralArchivalSelect", count, 1, SampleRate, false);
             clip.SetData(samples, 0);
             return clip;
         }
 
-        private static AudioClip CreateTransitionClip(float durationSeconds)
+        private static AudioClip CreatePaperTurnClip(float durationSeconds)
         {
             int count = Mathf.Max(1, Mathf.RoundToInt(SampleRate * durationSeconds));
             var samples = new float[count];
-            var rng = new System.Random(908);
+            var rng = new System.Random(9081998);
             float lp = 0f;
+            float hpPrev = 0f;
             for (int i = 0; i < count; i++)
             {
                 float u = i / (float)count;
-                float env = Mathf.Sin(Mathf.PI * u);
-                lp = lp * 0.90f + (float)(rng.NextDouble() * 2.0 - 1.0) * 0.10f;
-                float low = Mathf.Sin(2f * Mathf.PI * (72f + 22f * u) * (i / (float)SampleRate));
-                samples[i] = (lp * 0.65f + low * 0.35f) * env * 0.55f;
+                // Double-creased crisp dossier leaf turn envelope
+                float env = Mathf.Sin(Mathf.PI * u) * (0.65f + 0.35f * Mathf.Sin(Mathf.PI * 3f * u));
+                float w = (float)(rng.NextDouble() * 2.0 - 1.0);
+                lp = lp * 0.65f + w * 0.35f;
+                float band = lp - hpPrev * 0.82f;
+                hpPrev = lp;
+                samples[i] = Mathf.Clamp(band * env * 0.72f, -0.85f, 0.85f);
             }
-            var clip = AudioClip.Create("ProceduralTransition", count, 1, SampleRate, false);
+            var clip = AudioClip.Create("ProceduralPaperTurn", count, 1, SampleRate, false);
             clip.SetData(samples, 0);
             return clip;
         }
@@ -256,13 +379,15 @@ namespace VeritasMortis.UI
             float lp1 = 0f, lp2 = 0f;
             for (int i = 0; i < count; i++)
             {
+                float t = i / (float)SampleRate;
                 float u = i / (float)count;
-                float env = Mathf.Clamp01(u * 9f) * Mathf.Pow(1f - u, 1.85f);
+                float roll = 0.75f + 0.25f * Mathf.Sin(u * Mathf.PI * 5f);
+                float env = Mathf.Clamp01(u * 7f) * Mathf.Pow(1f - u, 1.65f) * roll;
                 float white = (float)(rng.NextDouble() * 2.0 - 1.0);
-                lp1 = lp1 * 0.965f + white * 0.035f;
-                lp2 = lp2 * 0.985f + lp1 * 0.015f;
-                float sub = Mathf.Sin(2f * Mathf.PI * (42f - 14f * u) * (i / (float)SampleRate)) * 0.25f;
-                samples[i] = Mathf.Clamp((lp2 * 4.5f + sub) * env, -0.9f, 0.9f);
+                lp1 = lp1 * 0.968f + white * 0.032f;
+                lp2 = lp2 * 0.988f + lp1 * 0.012f;
+                float sub = Mathf.Sin(2f * Mathf.PI * (38f - 12f * u) * t) * 0.28f;
+                samples[i] = Mathf.Clamp((lp2 * 4.8f + sub) * env, -0.9f, 0.9f);
             }
             var clip = AudioClip.Create("ProceduralDistantThunder", count, 1, SampleRate, false);
             clip.SetData(samples, 0);
@@ -273,15 +398,41 @@ namespace VeritasMortis.UI
         {
             int count = Mathf.Max(1, Mathf.RoundToInt(SampleRate * durationSeconds));
             var samples = new float[count];
+            float twoPi = Mathf.PI * 2f;
             for (int i = 0; i < count; i++)
             {
                 float t = i / (float)SampleRate;
                 float u = i / (float)count;
-                float env = Mathf.Clamp01(u * 6f) * Mathf.Pow(1f - u, 1.6f);
-                float tone = 0.45f * Mathf.Sin(2f * Mathf.PI * 55f * t) + 0.30f * Mathf.Sin(2f * Mathf.PI * 82.4f * t) + 0.15f * Mathf.Sin(2f * Mathf.PI * 116.5f * t);
-                samples[i] = Mathf.Clamp(tone * env * 0.65f, -0.85f, 0.85f);
+                // Slow warm D-minor noir cello/piano bloom
+                float env = Mathf.Clamp01(u * 4.2f) * Mathf.Pow(1f - u, 1.45f);
+                float tone =
+                    0.42f * Mathf.Sin(twoPi * 73.42f * t) +
+                    0.26f * Mathf.Sin(twoPi * 110.0f * t) +
+                    0.16f * Mathf.Sin(twoPi * 174.61f * t) +
+                    0.08f * Mathf.Sin(twoPi * 220.0f * t);
+                samples[i] = Mathf.Clamp(tone * env * 0.62f, -0.85f, 0.85f);
             }
-            var clip = AudioClip.Create("ProceduralTitleRevealSting", count, 1, SampleRate, false);
+            var clip = AudioClip.Create("ProceduralNoirRevealChord", count, 1, SampleRate, false);
+            clip.SetData(samples, 0);
+            return clip;
+        }
+
+        private static AudioClip CreateLampBuzzClip(float durationSeconds)
+        {
+            int count = Mathf.Max(1, Mathf.RoundToInt(SampleRate * durationSeconds));
+            var samples = new float[count];
+            var rng = new System.Random(6060);
+            float twoPi = Mathf.PI * 2f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)SampleRate;
+                float u = i / (float)count;
+                float env = Mathf.Sin(Mathf.PI * u);
+                float buzz = Mathf.Sin(twoPi * 120f * t) * 0.4f + Mathf.Sin(twoPi * 240f * t) * 0.25f;
+                float crackle = (rng.NextDouble() > 0.94) ? (float)(rng.NextDouble() * 0.6 - 0.3) : 0f;
+                samples[i] = Mathf.Clamp((buzz + crackle) * env * 0.5f, -0.8f, 0.8f);
+            }
+            var clip = AudioClip.Create("ProceduralLampBallastBuzz", count, 1, SampleRate, false);
             clip.SetData(samples, 0);
             return clip;
         }

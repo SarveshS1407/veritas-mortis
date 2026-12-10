@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -5,8 +6,8 @@ using UnityEngine.UI;
 namespace VeritasMortis.UI
 {
     /// <summary>
-    /// Frameless editorial menu row visual controller handling hover, keyboard focus, pressed, and disabled states
-    /// while strictly honoring the Reduced Motion accessibility preference.
+    /// Frameless editorial menu row visual controller handling smooth hover, keyboard focus, pressed, and disabled
+    /// states, contextual focus notifications, and strict Reduced Motion accessibility compliance.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class MainMenuOptionVisual : MonoBehaviour,
@@ -24,8 +25,8 @@ namespace VeritasMortis.UI
         [SerializeField] private Text statusTagText;
 
         [Header("Behavior")]
-        [SerializeField] private float hoverIndentPixels = 5f;
-        [SerializeField] private float transitionSpeed = 10f;
+        [SerializeField] private float hoverIndentPixels = 6f;
+        [SerializeField] private float transitionSpeed = 11f;
 
         private bool isHovered;
         private bool isSelected;
@@ -40,10 +41,23 @@ namespace VeritasMortis.UI
         private Vector2 baseContentAnchoredPos;
         private bool baseContentCached;
         private MainMenuAudioController audioController;
+        private Action<string, string> focusEnteredCallback;
+        private Action focusClearedCallback;
+        private string focusContextKey = "default";
+        private string focusDescription = string.Empty;
 
         public void SetAudioController(MainMenuAudioController audio)
         {
             audioController = audio;
+        }
+
+        /// <summary>Binds contextual focus callbacks so hover/keyboard selection updates whisper text and room lighting.</summary>
+        public void ConfigureContextFeedback(string contextKey, string description, Action<string, string> onFocusEntered, Action onFocusCleared)
+        {
+            focusContextKey = string.IsNullOrEmpty(contextKey) ? "default" : contextKey;
+            focusDescription = description ?? string.Empty;
+            focusEnteredCallback = onFocusEntered;
+            focusClearedCallback = onFocusCleared;
         }
 
         private void Awake()
@@ -136,9 +150,15 @@ namespace VeritasMortis.UI
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            if (!IsRowInteractable()) return;
+            if (!IsRowInteractable())
+            {
+                // Still show contextual explanation for disabled Continue without activating hover animation
+                focusEnteredCallback?.Invoke(focusContextKey, focusDescription);
+                return;
+            }
             isHovered = true;
             if (audioController != null) audioController.PlayHover();
+            focusEnteredCallback?.Invoke(focusContextKey, focusDescription);
             if (reducedMotion) ApplyInstantState();
         }
 
@@ -146,6 +166,10 @@ namespace VeritasMortis.UI
         {
             isHovered = false;
             isPressed = false;
+            if (!isSelected)
+            {
+                focusClearedCallback?.Invoke();
+            }
             if (reducedMotion) ApplyInstantState();
         }
 
@@ -168,6 +192,7 @@ namespace VeritasMortis.UI
             if (!IsRowInteractable()) return;
             if (!isSelected && audioController != null) audioController.PlayHover();
             isSelected = true;
+            focusEnteredCallback?.Invoke(focusContextKey, focusDescription);
             if (reducedMotion) ApplyInstantState();
         }
 
@@ -175,6 +200,10 @@ namespace VeritasMortis.UI
         {
             isSelected = false;
             isPressed = false;
+            if (!isHovered)
+            {
+                focusClearedCallback?.Invoke();
+            }
             if (reducedMotion) ApplyInstantState();
         }
 
@@ -220,7 +249,8 @@ namespace VeritasMortis.UI
         private void ApplyCurrentFactor()
         {
             bool interactable = IsRowInteractable();
-            float normalized = Mathf.Clamp01(currentHighlightFactor);
+            float rawNorm = Mathf.Clamp01(currentHighlightFactor);
+            float eased = rawNorm * rawNorm * (3f - 2f * rawNorm); // SmoothStep curve
             bool pressed = currentHighlightFactor > 1.05f;
 
             if (highlightWash != null)
@@ -229,28 +259,28 @@ namespace VeritasMortis.UI
                     ? Color.white
                     : (highContrast ? new Color(0.165f, 0.051f, 0.043f, 1f) : activeProfile.ButtonHoverColor);
                 float maxAlpha = highlightWash.sprite != null
-                    ? (highContrast ? 0.92f : 0.78f)
-                    : (highContrast ? 0.78f : 0.34f);
+                    ? (highContrast ? 0.90f : 0.72f)
+                    : (highContrast ? 0.76f : 0.30f);
                 if (pressed)
                 {
                     if (highlightWash.sprite == null) wash = activeProfile.ButtonActiveColor;
-                    maxAlpha = highContrast ? 0.98f : 0.92f;
+                    maxAlpha = highContrast ? 0.96f : 0.88f;
                 }
-                wash.a = interactable ? (normalized * maxAlpha) : 0f;
+                wash.a = interactable ? (eased * maxAlpha) : 0f;
                 highlightWash.color = wash;
             }
 
             if (focusRail != null)
             {
                 Color rail = activeProfile.BorderColor;
-                rail.a = interactable ? normalized : 0f;
+                rail.a = interactable ? eased : 0f;
                 focusRail.color = rail;
             }
 
             if (hoverHairline != null)
             {
-                Color line = activeProfile.BorderColor;
-                line.a = (interactable && highContrast) ? normalized : 0f;
+                Color line = highContrast ? activeProfile.BorderColor : activeProfile.SmallColor;
+                line.a = interactable ? (eased * (highContrast ? 0.95f : 0.34f)) : 0f;
                 hoverHairline.color = line;
             }
 
@@ -259,7 +289,7 @@ namespace VeritasMortis.UI
                 if (!interactable)
                 {
                     Color disabledIndex = highContrast ? activeProfile.BodyColor : activeProfile.SmallColor;
-                    disabledIndex.a = 0.65f;
+                    disabledIndex.a = 0.62f;
                     indexText.color = disabledIndex;
                 }
                 else
@@ -267,7 +297,7 @@ namespace VeritasMortis.UI
                     Color defaultIndex = highContrast
                         ? new Color(activeProfile.BodyColor.r, activeProfile.BodyColor.g, activeProfile.BodyColor.b, 0.78f)
                         : activeProfile.SmallColor;
-                    indexText.color = Color.Lerp(defaultIndex, activeProfile.SubtitleColor, normalized);
+                    indexText.color = Color.Lerp(defaultIndex, activeProfile.SubtitleColor, eased);
                 }
             }
 
@@ -275,33 +305,34 @@ namespace VeritasMortis.UI
             {
                 if (!interactable)
                 {
-                    Color disabledLabel = highContrast ? activeProfile.SmallColor : activeProfile.SmallColor;
-                    disabledLabel.a = 0.75f;
+                    Color disabledLabel = activeProfile.SmallColor;
+                    disabledLabel.a = 0.72f;
                     labelText.color = disabledLabel;
                 }
                 else
                 {
                     Color baseLabel = isPrimaryRow
-                        ? Color.Lerp(activeProfile.BodyColor, activeProfile.TitleColor, 0.50f)
+                        ? Color.Lerp(activeProfile.BodyColor, activeProfile.TitleColor, 0.55f)
                         : activeProfile.BodyColor;
                     if (isExitRow)
                     {
-                        baseLabel.a = highContrast ? 0.86f : 0.78f;
+                        baseLabel.a = highContrast ? 0.86f : 0.76f;
                     }
-                    labelText.color = Color.Lerp(baseLabel, activeProfile.TitleColor, normalized);
+                    Color activeLabel = pressed ? Color.white : activeProfile.TitleColor;
+                    labelText.color = Color.Lerp(baseLabel, activeLabel, eased);
                 }
             }
 
             if (statusTagText != null && statusTagText.gameObject.activeSelf)
             {
                 Color tagColor = highContrast ? activeProfile.BodyColor : activeProfile.SmallColor;
-                tagColor.a = highContrast ? 0.85f : 0.78f;
+                tagColor.a = highContrast ? 0.85f : 0.76f;
                 statusTagText.color = tagColor;
             }
 
             if (contentShiftTarget != null && baseContentCached)
             {
-                float shiftX = (reducedMotion || !interactable) ? 0f : (normalized * hoverIndentPixels);
+                float shiftX = (reducedMotion || !interactable) ? 0f : (eased * hoverIndentPixels);
                 contentShiftTarget.anchoredPosition = baseContentAnchoredPos + new Vector2(shiftX, 0f);
             }
         }
