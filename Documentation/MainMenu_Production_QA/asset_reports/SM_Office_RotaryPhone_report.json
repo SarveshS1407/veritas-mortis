@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-10T05:39:34.059893+00:00",
+  "source": "/private/tmp/veritas-stageB/SM_Office_RotaryPhone_raw.glb",
+  "output": "/Users/kingpin/Developer/Veritas Mortis/Assets/Art/Models/Office1998/SM_Office_RotaryPhone.glb",
+  "profile": "hero",
+  "profile_description": "Hero props & focal narrative objects (zero decimation, max fidelity)",
+  "original_bytes": 37496,
+  "optimized_bytes": 29416,
+  "size_reduction_percent": 21.55,
+  "gltfpack_stdout": "input: 8 nodes, 6 meshes (6 primitives), 5 materials, 0 skins, 0 animations, 0 images\ninput: 6 mesh primitives (860 triangles, 922 vertices); 8 draw calls (8 instances, 972 triangles)\noutput: 6 mesh primitives (860 triangles, 834 vertices); 8 draw calls (8 instances, 972 triangles)\noutput: 8 nodes, 6 meshes (6 primitives), 5 materials\noutput: JSON 4178 bytes, buffers 25176 bytes\noutput: buffers: vertex 20016 bytes, index 5160 bytes, skin 0 bytes, time 0 bytes, keyframe 0 bytes, instance 0 bytes, image 0 bytes",
+  "pre_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_RotaryPhone_raw V=1058 F=972 (+0) WT=open B=1016 NM=0 WC=0 C=75\ntopo: val_irr=0.820 sl_1k=46.30 small_loops=45 zf=0.00%\nbounds: vol=0.0027m3 area=0.170m2 size=[0.24,0.20,0.17] grounded=true\nparts: count=8 [body, dial_plate, dial_ring, ear_cup, handset_bar, mouth_cup, prong_l, prong_r]\nmaterials: count=5 [bakelite_black, ivory_dial, tarnished_brass, bakelite_black, tarnished_brass]"
+  },
+  "post_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_RotaryPhone V=970 F=972 (+0) WT=open B=906 NM=0 WC=0 C=45\ntopo: val_irr=0.782 sl_1k=20.58 small_loops=20 zf=0.00%\nbounds: vol=0.0027m3 area=0.170m2 size=[0.24,0.20,0.17] grounded=true\nparts: count=8 [body, dial_plate, dial_ring, ear_cup, handset_bar, mouth_cup, prong_l, prong_r]\nmaterials: count=5 [bakelite_black, ivory_dial, tarnished_brass, bakelite_black, tarnished_brass]"
+  },
+  "preview_generated": true,
+  "status": "PASSED"
+}

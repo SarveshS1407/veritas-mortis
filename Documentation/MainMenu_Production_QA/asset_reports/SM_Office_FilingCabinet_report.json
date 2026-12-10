@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-10T05:39:35.324306+00:00",
+  "source": "/private/tmp/veritas-stageB/SM_Office_FilingCabinet_raw.glb",
+  "output": "/Users/kingpin/Developer/Veritas Mortis/Assets/Art/Models/Office1998/SM_Office_FilingCabinet.glb",
+  "profile": "modular",
+  "profile_description": "Modular architecture walls, doors, trim & floors",
+  "original_bytes": 25716,
+  "optimized_bytes": 21892,
+  "size_reduction_percent": 14.87,
+  "gltfpack_stdout": "input: 4 nodes, 4 meshes (4 primitives), 4 materials, 0 skins, 0 animations, 0 images\ninput: 4 mesh primitives (344 triangles, 704 vertices); 4 draw calls (4 instances, 344 triangles)\noutput: 4 mesh primitives (344 triangles, 704 vertices); 4 draw calls (4 instances, 344 triangles)\noutput: 4 nodes, 4 meshes (4 primitives), 4 materials\noutput: JSON 2869 bytes, buffers 18960 bytes\noutput: buffers: vertex 16896 bytes, index 2064 bytes, skin 0 bytes, time 0 bytes, keyframe 0 bytes, instance 0 bytes, image 0 bytes",
+  "pre_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_FilingCabinet_raw V=704 F=344 (+0) WT=open B=704 NM=0 WC=0 C=180\ntopo: val_irr=1.000 sl_1k=517.44 small_loops=178 zf=0.00%\nbounds: vol=0.3175m3 area=3.820m2 size=[0.46,0.66,1.08] grounded=true\nparts: count=4 [drawers, handles, label_frames, shell_body]\nmaterials: count=4 [archive_steel_front, chrome_aged, antique_brass, archive_steel]"
+  },
+  "post_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_FilingCabinet V=704 F=344 (+0) WT=open B=704 NM=0 WC=0 C=180\ntopo: val_irr=1.000 sl_1k=517.44 small_loops=178 zf=0.00%\nbounds: vol=0.3175m3 area=3.820m2 size=[0.46,0.66,1.08] grounded=true\nparts: count=4 [drawers, handles, label_frames, shell_body]\nmaterials: count=4 [archive_steel_front, chrome_aged, antique_brass, archive_steel]"
+  },
+  "preview_generated": true,
+  "status": "PASSED"
+}

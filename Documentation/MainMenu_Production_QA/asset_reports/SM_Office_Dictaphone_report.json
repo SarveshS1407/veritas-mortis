@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-10T05:39:35.026009+00:00",
+  "source": "/private/tmp/veritas-stageB/SM_Office_Dictaphone_raw.glb",
+  "output": "/Users/kingpin/Developer/Veritas Mortis/Assets/Art/Models/Office1998/SM_Office_Dictaphone.glb",
+  "profile": "prop",
+  "profile_description": "Standard detective office & crime-scene props (gentle quality-gated optimization)",
+  "original_bytes": 30868,
+  "optimized_bytes": 26428,
+  "size_reduction_percent": 14.38,
+  "gltfpack_stdout": "input: 6 nodes, 5 meshes (5 primitives), 5 materials, 0 skins, 0 animations, 0 images\ninput: 5 mesh primitives (1156 triangles, 782 vertices); 6 draw calls (6 instances, 1232 triangles)\noutput: 5 mesh primitives (1000 triangles, 698 vertices); 6 draw calls (6 instances, 1064 triangles)\noutput: 6 nodes, 5 meshes (5 primitives), 5 materials\noutput: JSON 3614 bytes, buffers 22752 bytes\noutput: buffers: vertex 16752 bytes, index 6000 bytes, skin 0 bytes, time 0 bytes, keyframe 0 bytes, instance 0 bytes, image 0 bytes",
+  "pre_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_Dictaphone_raw V=862 F=1232 (+0) WT=open B=376 NM=0 WC=0 C=59\ntopo: val_irr=0.538 sl_1k=42.21 small_loops=52 zf=0.00%\nbounds: vol=0.0007m3 area=0.079m2 size=[0.12,0.17,0.04] grounded=true\nparts: count=6 [buttons, casing, rec_led, reel_l, reel_r, tape_window]\nmaterials: count=5 [bakelite_black, brushed_gunmetal, crimson_led, antique_brass, smoked_acrylic]"
+  },
+  "post_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_Dictaphone V=766 F=1064 (+0) WT=open B=352 NM=0 WC=0 C=59\ntopo: val_irr=0.530 sl_1k=48.87 small_loops=52 zf=0.00%\nbounds: vol=0.0007m3 area=0.079m2 size=[0.12,0.17,0.04] grounded=true\nparts: count=6 [buttons, casing, rec_led, reel_l, reel_r, tape_window]\nmaterials: count=5 [bakelite_black, brushed_gunmetal, crimson_led, antique_brass, smoked_acrylic]"
+  },
+  "preview_generated": true,
+  "status": "PASSED"
+}

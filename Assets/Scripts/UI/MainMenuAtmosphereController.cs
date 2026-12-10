@@ -339,6 +339,10 @@ namespace VeritasMortis.UI
 
             if (rainOverlayRenderer != null)
             {
+                if (rainPropertyBlock == null)
+                {
+                    rainPropertyBlock = new MaterialPropertyBlock();
+                }
                 rainOffset += rainScrollSpeed * dt;
                 rainOffset.x = Mathf.Repeat(rainOffset.x, 1f);
                 rainOffset.y = Mathf.Repeat(rainOffset.y, 1f);

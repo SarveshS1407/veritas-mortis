@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-10T05:39:33.745791+00:00",
+  "source": "/private/tmp/veritas-stageB/SM_Office_BankersLamp_raw.glb",
+  "output": "/Users/kingpin/Developer/Veritas Mortis/Assets/Art/Models/Office1998/SM_Office_BankersLamp.glb",
+  "profile": "hero",
+  "profile_description": "Hero props & focal narrative objects (zero decimation, max fidelity)",
+  "original_bytes": 104100,
+  "optimized_bytes": 78212,
+  "size_reduction_percent": 24.87,
+  "gltfpack_stdout": "input: 7 nodes, 6 meshes (6 primitives), 4 materials, 0 skins, 0 animations, 0 images\ninput: 6 mesh primitives (3552 triangles, 2646 vertices); 7 draw calls (7 instances, 4512 triangles)\noutput: 6 mesh primitives (3552 triangles, 2204 vertices); 7 draw calls (7 instances, 4512 triangles)\noutput: 7 nodes, 6 meshes (6 primitives), 4 materials\noutput: JSON 3940 bytes, buffers 74208 bytes\noutput: buffers: vertex 52896 bytes, index 21312 bytes, skin 0 bytes, time 0 bytes, keyframe 0 bytes, instance 0 bytes, image 0 bytes",
+  "pre_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_BankersLamp_raw V=3128 F=4512 (+0) WT=open B=1452 NM=0 WC=0 C=151\ntopo: val_irr=0.494 sl_1k=20.17 small_loops=91 zf=0.00%\nbounds: vol=0.0013m3 area=0.209m2 size=[0.28,0.21,0.41] grounded=true\nparts: count=7 [base_stem, bulb, crossbar, finial_l, finial_r, shade, swan_arm]\nmaterials: count=4 [antique_brass, warm_tungsten, antique_brass, emerald_glass]"
+  },
+  "post_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_BankersLamp V=2686 F=4512 (+0) WT=open B=824 NM=0 WC=0 C=41\ntopo: val_irr=0.349 sl_1k=0.00 small_loops=0 zf=0.00%\nbounds: vol=0.0013m3 area=0.209m2 size=[0.28,0.21,0.41] grounded=true\nparts: count=7 [base_stem, bulb, crossbar, finial_l, finial_r, shade, swan_arm]\nmaterials: count=4 [antique_brass, warm_tungsten, antique_brass, emerald_glass]"
+  },
+  "preview_generated": true,
+  "status": "PASSED"
+}

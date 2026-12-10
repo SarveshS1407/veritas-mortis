@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-10T05:39:34.384677+00:00",
+  "source": "/private/tmp/veritas-stageB/SM_Office_Typewriter1998_raw.glb",
+  "output": "/Users/kingpin/Developer/Veritas Mortis/Assets/Art/Models/Office1998/SM_Office_Typewriter1998.glb",
+  "profile": "hero",
+  "profile_description": "Hero props & focal narrative objects (zero decimation, max fidelity)",
+  "original_bytes": 76564,
+  "optimized_bytes": 69996,
+  "size_reduction_percent": 8.58,
+  "gltfpack_stdout": "input: 12 nodes, 11 meshes (11 primitives), 7 materials, 0 skins, 0 animations, 0 images\ninput: 11 mesh primitives (2016 triangles, 2152 vertices); 12 draw calls (12 instances, 2092 triangles)\noutput: 11 mesh primitives (2016 triangles, 2134 vertices); 12 draw calls (12 instances, 2092 triangles)\noutput: 12 nodes, 11 meshes (11 primitives), 7 materials\noutput: JSON 6619 bytes, buffers 63312 bytes\noutput: buffers: vertex 51216 bytes, index 12096 bytes, skin 0 bytes, time 0 bytes, keyframe 0 bytes, instance 0 bytes, image 0 bytes",
+  "pre_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_Typewriter1998_raw V=2232 F=2092 (+0) WT=open B=2166 NM=0 WC=0 C=141\ntopo: val_irr=0.959 sl_1k=15.77 small_loops=33 zf=0.00%\nbounds: vol=0.0102m3 area=0.551m2 size=[0.39,0.32,0.29] grounded=true\nparts: count=12 [chassis_front, chassis_rear, keys_r1, keys_r2, keys_r3, knob_l, knob_r, paper_bail, platen, return_lever, spacebar, typed_paper]\nmaterials: count=7 [gunmetal_enamel, ivory_keycap, tarnished_brass, chrome_aged, rubber_black, rubber_black, aged_paper]"
+  },
+  "post_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_Typewriter1998 V=2214 F=2092 (+0) WT=open B=2148 NM=0 WC=0 C=133\ntopo: val_irr=0.958 sl_1k=12.43 small_loops=26 zf=0.00%\nbounds: vol=0.0102m3 area=0.551m2 size=[0.39,0.32,0.29] grounded=true\nparts: count=12 [chassis_front, chassis_rear, keys_r1, keys_r2, keys_r3, knob_l, knob_r, paper_bail, platen, return_lever, spacebar, typed_paper]\nmaterials: count=7 [gunmetal_enamel, ivory_keycap, tarnished_brass, chrome_aged, rubber_black, rubber_black, aged_paper]"
+  },
+  "preview_generated": true,
+  "status": "PASSED"
+}

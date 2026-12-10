@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-10T05:39:35.642206+00:00",
+  "source": "/private/tmp/veritas-stageB/SM_Office_DocumentTray_raw.glb",
+  "output": "/Users/kingpin/Developer/Veritas Mortis/Assets/Art/Models/Office1998/SM_Office_DocumentTray.glb",
+  "profile": "prop",
+  "profile_description": "Standard detective office & crime-scene props (gentle quality-gated optimization)",
+  "original_bytes": 10196,
+  "optimized_bytes": 9016,
+  "size_reduction_percent": 11.57,
+  "gltfpack_stdout": "input: 7 nodes, 6 meshes (6 primitives), 4 materials, 0 skins, 0 animations, 0 images\ninput: 6 mesh primitives (96 triangles, 192 vertices); 7 draw calls (7 instances, 116 triangles)\noutput: 6 mesh primitives (96 triangles, 192 vertices); 7 draw calls (7 instances, 116 triangles)\noutput: 7 nodes, 6 meshes (6 primitives), 4 materials\noutput: JSON 3769 bytes, buffers 5184 bytes\noutput: buffers: vertex 4608 bytes, index 576 bytes, skin 0 bytes, time 0 bytes, keyframe 0 bytes, instance 0 bytes, image 0 bytes",
+  "pre_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_DocumentTray_raw V=232 F=116 (+0) WT=open B=232 NM=0 WC=0 C=58\ntopo: val_irr=1.000 sl_1k=500.00 small_loops=58 zf=0.00%\nbounds: vol=0.0032m3 area=0.743m2 size=[0.26,0.34,0.07] grounded=true\nparts: count=7 [back_wall, side_l, side_r, stack_1, stack_2, stack_3, tray_base]\nmaterials: count=4 [archive_steel, manila_folder, aged_paper, manila_folder]"
+  },
+  "post_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_DocumentTray V=232 F=116 (+0) WT=open B=232 NM=0 WC=0 C=58\ntopo: val_irr=1.000 sl_1k=500.00 small_loops=58 zf=0.00%\nbounds: vol=0.0032m3 area=0.743m2 size=[0.26,0.34,0.07] grounded=true\nparts: count=7 [back_wall, side_l, side_r, stack_1, stack_2, stack_3, tray_base]\nmaterials: count=4 [archive_steel, manila_folder, aged_paper, manila_folder]"
+  },
+  "preview_generated": true,
+  "status": "PASSED"
+}

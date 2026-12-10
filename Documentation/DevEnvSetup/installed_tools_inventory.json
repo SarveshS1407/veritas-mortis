@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-12-10",
+  "project": "Veritas Mortis",
+  "project_path": "/Users/kingpin/Developer/Veritas Mortis",
+  "host": {
+    "arch": "arm64",
+    "os": "macOS 26.5.1 (25F80)",
+    "ram_gb": 8,
+    "free_ssd_gb_after_setup": 93
+  },
+  "tools": [
+    {
+      "name": "sculta-3d",
+      "version": "0.4.6",
+      "repository": "https://github.com/wrong-nebula/sculta",
+      "install_path": "/Users/kingpin/.local/share/veritas-tools/node_modules/sculta-3d",
+      "binary_symlinks": ["/Users/kingpin/.local/bin/sculta", "/Users/kingpin/.local/bin/sculta-mcp"],
+      "config_path": "/Users/kingpin/.gemini/config/mcp_config.json",
+      "dependencies": ["node >= 18 (v24.16.0 ARM64)"],
+      "license": "GPL-3.0-or-later",
+      "install_date": "2026-12-10",
+      "verification_status": "CONNECTED AND AUTHENTICATED"
+    },
+    {
+      "name": "hullyeah-3d",
+      "version": "0.4.0",
+      "repository": "https://github.com/wrong-nebula/hullyeah",
+      "install_path": "/Users/kingpin/.local/share/veritas-tools/node_modules/hullyeah-3d",
+      "binary_symlinks": ["/Users/kingpin/.local/bin/hullyeah", "/Users/kingpin/.local/bin/hullyeah-mcp"],
+      "config_path": "/Users/kingpin/.gemini/config/mcp_config.json",
+      "dependencies": ["node >= 18 (v24.16.0 ARM64)"],
+      "license": "MIT OR Apache-2.0",
+      "install_date": "2026-12-10",
+      "verification_status": "CONNECTED AND AUTHENTICATED"
+    },
+    {
+      "name": "gltfpack (meshoptimizer)",
+      "version": "1.3.0",
+      "repository": "https://github.com/zeux/meshoptimizer",
+      "install_path": "/Users/kingpin/.local/share/veritas-tools/node_modules/gltfpack",
+      "binary_symlinks": ["/Users/kingpin/.local/bin/gltfpack"],
+      "config_path": "Tools/AssetPipeline/veritas_asset_pipeline.py",
+      "dependencies": ["node v24.16.0 ARM64"],
+      "license": "MIT",
+      "install_date": "2026-12-10",
+      "verification_status": "INSTALLED AND TESTED"
+    },
+    {
+      "name": "Veritas Built-in PBR Map Generator",
+      "version": "1.0.0",
+      "repository": "local (Veritas Mortis)",
+      "install_path": "/Users/kingpin/Developer/Veritas Mortis/Tools/AssetPipeline/pbr_map_generator.py",
+      "config_path": "Tools/AssetPipeline/pbr_map_generator.py",
+      "dependencies": ["python3 3.13.5", "Pillow"],
+      "license": "Project Internal",
+      "install_date": "2026-12-10",
+      "verification_status": "INSTALLED AND TESTED"
+    },
+    {
+      "name": "Scenario MCP & Skills",
+      "version": "main (16 skills)",
+      "repository": "https://github.com/scenario-labs/skills",
+      "install_path": "/Users/kingpin/Developer/Veritas Mortis/.agents/skills/scenario*",
+      "config_path": "/Users/kingpin/.gemini/config/mcp_config.json",
+      "dependencies": ["Scenario account OAuth at https://mcp.scenario.com/mcp"],
+      "license": "MIT",
+      "install_date": "2026-12-10",
+      "verification_status": "CONFIGURED BUT AWAITING AUTHENTICATION"
+    },
+    {
+      "name": "CoplayDev Unity MCP",
+      "version": "10.3.0 (com.coplaydev.unity-mcp)",
+      "repository": "https://github.com/CoplayDev/unity-mcp",
+      "install_path": "Packages/manifest.json",
+      "config_path": "/Users/kingpin/.gemini/config/mcp_config.json",
+      "dependencies": ["Unity 2022.3.62f2", "uvx 0.13.5", "python 3.13.5"],
+      "license": "MIT",
+      "install_date": "pre-existing (retained)",
+      "verification_status": "CONNECTED AND AUTHENTICATED"
+    },
+    {
+      "name": "Unity Agent Skills (Official Plugin + Workspace)",
+      "version": "33 global + 13 workspace + 1 project production skill",
+      "repository": "https://github.com/Unity-Technologies/skills",
+      "install_path": "/Users/kingpin/Developer/Veritas Mortis/.agents/skills/unity-*",
+      "config_path": "/Users/kingpin/.gemini/config/plugins/unity",
+      "dependencies": ["Antigravity IDE 2.0"],
+      "license": "Unity Official",
+      "install_date": "2026-12-10",
+      "verification_status": "INSTALLED AND TESTED"
+    },
+    {
+      "name": "com.atteneder.gltfast",
+      "version": "5.0.4",
+      "repository": "https://github.com/atteneder/glTFast",
+      "install_path": "Packages/manifest.json (OpenUPM scoped registry)",
+      "config_path": "Packages/manifest.json",
+      "dependencies": ["Unity 2022.3.62f2"],
+      "license": "Apache-2.0",
+      "install_date": "2026-12-10",
+      "verification_status": "INSTALLED AND TESTED"
+    },
+    {
+      "name": "Unity Production UPM Packages (Cinemachine, PostProcessing, ProBuilder, AI Navigation, Timeline, Animation Rigging)",
+      "version": "3.1.8 / 3.5.4 / 5.2.4 / 1.1.7 / 1.8.12 / 1.3.1",
+      "repository": "https://packages.unity.com",
+      "install_path": "Packages/manifest.json",
+      "config_path": "Packages/packages-lock.json",
+      "dependencies": ["Unity 2022.3.62f2 (Built-in Render Pipeline)"],
+      "license": "Unity Companion License",
+      "install_date": "2026-12-10",
+      "verification_status": "INSTALLED AND TESTED"
+    },
+    {
+      "name": "BoneDry & Jolteon (Sculta Ecosystem)",
+      "version": "unreleased",
+      "repository": "https://github.com/wrong-nebula",
+      "install_path": null,
+      "config_path": null,
+      "dependencies": ["Rust toolchain (source build only)"],
+      "license": "MIT",
+      "install_date": null,
+      "verification_status": "NOT AVAILABLE"
+    }
+  ]
+}

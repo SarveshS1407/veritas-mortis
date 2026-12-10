@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-10T05:39:34.697998+00:00",
+  "source": "/private/tmp/veritas-stageB/SM_Office_DeskClock_raw.glb",
+  "output": "/Users/kingpin/Developer/Veritas Mortis/Assets/Art/Models/Office1998/SM_Office_DeskClock.glb",
+  "profile": "prop",
+  "profile_description": "Standard detective office & crime-scene props (gentle quality-gated optimization)",
+  "original_bytes": 59216,
+  "optimized_bytes": 45240,
+  "size_reduction_percent": 23.6,
+  "gltfpack_stdout": "input: 9 nodes, 7 meshes (7 primitives), 6 materials, 0 skins, 0 animations, 0 images\ninput: 7 mesh primitives (1932 triangles, 1508 vertices); 9 draw calls (9 instances, 2984 triangles)\noutput: 7 mesh primitives (1642 triangles, 1272 vertices); 9 draw calls (9 instances, 2536 triangles)\noutput: 9 nodes, 7 meshes (7 primitives), 6 materials\noutput: JSON 4795 bytes, buffers 40380 bytes\noutput: buffers: vertex 30528 bytes, index 9852 bytes, skin 0 bytes, time 0 bytes, keyframe 0 bytes, instance 0 bytes, image 0 bytes",
+  "pre_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_DeskClock_raw V=2086 F=2984 (+0) WT=open B=1122 NM=0 WC=0 C=39\ntopo: val_irr=0.578 sl_1k=4.36 small_loops=13 zf=0.00%\nbounds: vol=0.0005m3 area=0.070m2 size=[0.11,0.05,0.13] grounded=true\nparts: count=9 [bell_l, bell_r, bezel, case_body, dial, foot_l, foot_r, hand_h, hand_m]\nmaterials: count=6 [antique_brass, antique_brass, gunmetal_enamel, clock_ivory, antique_brass, iron_black]"
+  },
+  "post_inspection": {
+    "available": true,
+    "ok": true,
+    "summary": "OK [0.00ms] asset=SM_Office_DeskClock V=1764 F=2536 (+0) WT=open B=944 NM=0 WC=0 C=32\ntopo: val_irr=0.562 sl_1k=4.73 small_loops=12 zf=0.00%\nbounds: vol=0.0005m3 area=0.070m2 size=[0.11,0.05,0.13] grounded=true\nparts: count=9 [bell_l, bell_r, bezel, case_body, dial, foot_l, foot_r, hand_h, hand_m]\nmaterials: count=6 [antique_brass, antique_brass, gunmetal_enamel, clock_ivory, antique_brass, iron_black]"
+  },
+  "preview_generated": true,
+  "status": "PASSED"
+}
