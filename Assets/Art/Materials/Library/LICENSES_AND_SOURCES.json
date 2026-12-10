@@ -1,0 +1,522 @@
+{
+  "materials": {
+    "tex_arch_victorian_plaster": {
+      "prefix": "tex_arch_victorian_plaster",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_arch_victorian_plaster_albedo.png",
+        "normal": "tex_arch_victorian_plaster_nrm.png",
+        "metallic_smoothness": "tex_arch_victorian_plaster_ms.png",
+        "ao": "tex_arch_victorian_plaster_ao.png"
+      },
+      "source_provider": "PolyHaven",
+      "source_asset_id": "painted_plaster_wall",
+      "source_url": "https://polyhaven.com/a/painted_plaster_wall",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:55:50.806084+00:00"
+    },
+    "tex_arch_aged_wallpaper": {
+      "prefix": "tex_arch_aged_wallpaper",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_arch_aged_wallpaper_albedo.png",
+        "normal": "tex_arch_aged_wallpaper_nrm.png",
+        "metallic_smoothness": "tex_arch_aged_wallpaper_ms.png"
+      },
+      "source_provider": "ambientCG",
+      "source_asset_id": "Wallpaper001B",
+      "source_url": "https://ambientcg.com/a/Wallpaper001B",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:55:57.350247+00:00"
+    },
+    "tex_arch_cellar_stone_masonry": {
+      "prefix": "tex_arch_cellar_stone_masonry",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_arch_cellar_stone_masonry_albedo.png",
+        "normal": "tex_arch_cellar_stone_masonry_nrm.png",
+        "metallic_smoothness": "tex_arch_cellar_stone_masonry_ms.png",
+        "ao": "tex_arch_cellar_stone_masonry_ao.png"
+      },
+      "source_provider": "PolyHaven",
+      "source_asset_id": "castle_brick_07",
+      "source_url": "https://polyhaven.com/a/castle_brick_07",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:56:09.133063+00:00"
+    },
+    "tex_arch_dark_marble": {
+      "prefix": "tex_arch_dark_marble",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_arch_dark_marble_albedo.png",
+        "normal": "tex_arch_dark_marble_nrm.png",
+        "metallic_smoothness": "tex_arch_dark_marble_ms.png"
+      },
+      "source_provider": "ambientCG",
+      "source_asset_id": "Marble006",
+      "source_url": "https://ambientcg.com/a/Marble006",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:56:14.999913+00:00"
+    },
+    "tex_arch_interior_ceiling_plaster": {
+      "prefix": "tex_arch_interior_ceiling_plaster",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_arch_interior_ceiling_plaster_albedo.png",
+        "normal": "tex_arch_interior_ceiling_plaster_nrm.png",
+        "metallic_smoothness": "tex_arch_interior_ceiling_plaster_ms.png",
+        "ao": "tex_arch_interior_ceiling_plaster_ao.png"
+      },
+      "source_provider": "PolyHaven",
+      "source_asset_id": "damaged_plaster",
+      "source_url": "https://polyhaven.com/a/damaged_plaster",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:56:23.318043+00:00"
+    },
+    "tex_wood_dark_victorian_hardwood": {
+      "prefix": "tex_wood_dark_victorian_hardwood",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_wood_dark_victorian_hardwood_albedo.png",
+        "normal": "tex_wood_dark_victorian_hardwood_nrm.png",
+        "metallic_smoothness": "tex_wood_dark_victorian_hardwood_ms.png",
+        "ao": "tex_wood_dark_victorian_hardwood_ao.png"
+      },
+      "source_provider": "PolyHaven",
+      "source_asset_id": "dark_wood",
+      "source_url": "https://polyhaven.com/a/dark_wood",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:56:33.241869+00:00"
+    },
+    "tex_wood_aged_oak": {
+      "prefix": "tex_wood_aged_oak",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_wood_aged_oak_albedo.png",
+        "normal": "tex_wood_aged_oak_nrm.png",
+        "metallic_smoothness": "tex_wood_aged_oak_ms.png",
+        "ao": "tex_wood_aged_oak_ao.png"
+      },
+      "source_provider": "PolyHaven",
+      "source_asset_id": "black_oak_veneer",
+      "source_url": "https://polyhaven.com/a/black_oak_veneer",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:56:47.929761+00:00"
+    },
+    "tex_wood_mahogany": {
+      "prefix": "tex_wood_mahogany",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_wood_mahogany_albedo.png",
+        "normal": "tex_wood_mahogany_nrm.png",
+        "metallic_smoothness": "tex_wood_mahogany_ms.png",
+        "ao": "tex_wood_mahogany_ao.png"
+      },
+      "source_provider": "PolyHaven",
+      "source_asset_id": "american_walnut_veneer",
+      "source_url": "https://polyhaven.com/a/american_walnut_veneer",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:57:00.293079+00:00"
+    },
+    "tex_wood_weathered_painted": {
+      "prefix": "tex_wood_weathered_painted",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_wood_weathered_painted_albedo.png",
+        "normal": "tex_wood_weathered_painted_nrm.png",
+        "metallic_smoothness": "tex_wood_weathered_painted_ms.png",
+        "ao": "tex_wood_weathered_painted_ao.png"
+      },
+      "source_provider": "PolyHaven",
+      "source_asset_id": "blue_painted_planks",
+      "source_url": "https://polyhaven.com/a/blue_painted_planks",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:57:09.115891+00:00"
+    },
+    "tex_wood_herringbone_parquet": {
+      "prefix": "tex_wood_herringbone_parquet",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_wood_herringbone_parquet_albedo.png",
+        "normal": "tex_wood_herringbone_parquet_nrm.png",
+        "metallic_smoothness": "tex_wood_herringbone_parquet_ms.png",
+        "ao": "tex_wood_herringbone_parquet_ao.png"
+      },
+      "source_provider": "PolyHaven",
+      "source_asset_id": "herringbone_parquet",
+      "source_url": "https://polyhaven.com/a/herringbone_parquet",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:57:23.081190+00:00"
+    },
+    "tex_metal_antique_brass": {
+      "prefix": "tex_metal_antique_brass",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_metal_antique_brass_albedo.png",
+        "normal": "tex_metal_antique_brass_nrm.png",
+        "metallic_smoothness": "tex_metal_antique_brass_ms.png"
+      },
+      "source_provider": "ambientCG",
+      "source_asset_id": "Metal048A",
+      "source_url": "https://ambientcg.com/a/Metal048A",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:57:27.117214+00:00"
+    },
+    "tex_metal_tarnished_bronze": {
+      "prefix": "tex_metal_tarnished_bronze",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_metal_tarnished_bronze_albedo.png",
+        "normal": "tex_metal_tarnished_bronze_nrm.png",
+        "metallic_smoothness": "tex_metal_tarnished_bronze_ms.png"
+      },
+      "source_provider": "ambientCG",
+      "source_asset_id": "Metal017",
+      "source_url": "https://ambientcg.com/a/Metal017",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:57:32.896814+00:00"
+    },
+    "tex_metal_wrought_iron": {
+      "prefix": "tex_metal_wrought_iron",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_metal_wrought_iron_albedo.png",
+        "normal": "tex_metal_wrought_iron_nrm.png",
+        "metallic_smoothness": "tex_metal_wrought_iron_ms.png"
+      },
+      "source_provider": "ambientCG",
+      "source_asset_id": "Metal055A",
+      "source_url": "https://ambientcg.com/a/Metal055A",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:57:37.071367+00:00"
+    },
+    "tex_metal_aged_fixture": {
+      "prefix": "tex_metal_aged_fixture",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_metal_aged_fixture_albedo.png",
+        "normal": "tex_metal_aged_fixture_nrm.png",
+        "metallic_smoothness": "tex_metal_aged_fixture_ms.png"
+      },
+      "source_provider": "ambientCG",
+      "source_asset_id": "Metal063",
+      "source_url": "https://ambientcg.com/a/Metal063",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:57:41.702644+00:00"
+    },
+    "tex_other_victorian_upholstery": {
+      "prefix": "tex_other_victorian_upholstery",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_other_victorian_upholstery_albedo.png",
+        "normal": "tex_other_victorian_upholstery_nrm.png",
+        "metallic_smoothness": "tex_other_victorian_upholstery_ms.png"
+      },
+      "source_provider": "ambientCG",
+      "source_asset_id": "Fabric026",
+      "source_url": "https://ambientcg.com/a/Fabric026",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:57:47.180947+00:00"
+    },
+    "tex_other_aged_leather": {
+      "prefix": "tex_other_aged_leather",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_other_aged_leather_albedo.png",
+        "normal": "tex_other_aged_leather_nrm.png",
+        "metallic_smoothness": "tex_other_aged_leather_ms.png",
+        "ao": "tex_other_aged_leather_ao.png"
+      },
+      "source_provider": "PolyHaven",
+      "source_asset_id": "brown_leather",
+      "source_url": "https://polyhaven.com/a/brown_leather",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:57:51.631948+00:00"
+    },
+    "tex_other_aged_porcelain": {
+      "prefix": "tex_other_aged_porcelain",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_other_aged_porcelain_albedo.png",
+        "normal": "tex_other_aged_porcelain_nrm.png",
+        "metallic_smoothness": "tex_other_aged_porcelain_ms.png"
+      },
+      "source_provider": "ambientCG",
+      "source_asset_id": "Porcelain002",
+      "source_url": "https://ambientcg.com/a/Porcelain002",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:57:55.382562+00:00"
+    },
+    "tex_other_dusty_weathered_surface": {
+      "prefix": "tex_other_dusty_weathered_surface",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_other_dusty_weathered_surface_albedo.png",
+        "normal": "tex_other_dusty_weathered_surface_nrm.png",
+        "metallic_smoothness": "tex_other_dusty_weathered_surface_ms.png",
+        "ao": "tex_other_dusty_weathered_surface_ao.png"
+      },
+      "source_provider": "PolyHaven",
+      "source_asset_id": "brushed_concrete_2",
+      "source_url": "https://polyhaven.com/a/brushed_concrete_2",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:58:09.345529+00:00"
+    },
+    "tex_decal_blood_splatter": {
+      "prefix": "tex_decal_blood_splatter",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_decal_blood_splatter_albedo.png",
+        "normal": "tex_decal_blood_splatter_nrm.png"
+      },
+      "source_provider": "VeritasMortis_Procedural",
+      "source_asset_id": "tex_decal_blood_splatter",
+      "source_url": "Tools/AssetPipeline/generate_victorian_decals.py",
+      "license": "ProjectOriginal",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T11:01:47.807017+00:00"
+    },
+    "tex_decal_blood_smear_footprint": {
+      "prefix": "tex_decal_blood_smear_footprint",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_decal_blood_smear_footprint_albedo.png",
+        "normal": "tex_decal_blood_smear_footprint_nrm.png"
+      },
+      "source_provider": "VeritasMortis_Procedural",
+      "source_asset_id": "tex_decal_blood_smear_footprint",
+      "source_url": "Tools/AssetPipeline/generate_victorian_decals.py",
+      "license": "ProjectOriginal",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T11:01:47.807017+00:00"
+    },
+    "tex_decal_scratches_impact": {
+      "prefix": "tex_decal_scratches_impact",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_decal_scratches_impact_albedo.png",
+        "normal": "tex_decal_scratches_impact_nrm.png"
+      },
+      "source_provider": "VeritasMortis_Procedural",
+      "source_asset_id": "tex_decal_scratches_impact",
+      "source_url": "Tools/AssetPipeline/generate_victorian_decals.py",
+      "license": "ProjectOriginal",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T11:01:47.807017+00:00"
+    },
+    "tex_decal_dust_grime": {
+      "prefix": "tex_decal_dust_grime",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_decal_dust_grime_albedo.png",
+        "normal": "tex_decal_dust_grime_nrm.png"
+      },
+      "source_provider": "VeritasMortis_Procedural",
+      "source_asset_id": "tex_decal_dust_grime",
+      "source_url": "Tools/AssetPipeline/generate_victorian_decals.py",
+      "license": "ProjectOriginal",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T11:01:47.807017+00:00"
+    },
+    "tex_decal_water_damage_stain": {
+      "prefix": "tex_decal_water_damage_stain",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_decal_water_damage_stain_albedo.png",
+        "normal": "tex_decal_water_damage_stain_nrm.png"
+      },
+      "source_provider": "VeritasMortis_Procedural",
+      "source_asset_id": "tex_decal_water_damage_stain",
+      "source_url": "Tools/AssetPipeline/generate_victorian_decals.py",
+      "license": "ProjectOriginal",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T11:01:47.807017+00:00"
+    },
+    "tex_decal_environmental_wear": {
+      "prefix": "tex_decal_environmental_wear",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_decal_environmental_wear_albedo.png",
+        "normal": "tex_decal_environmental_wear_nrm.png"
+      },
+      "source_provider": "VeritasMortis_Procedural",
+      "source_asset_id": "tex_decal_environmental_wear",
+      "source_url": "Tools/AssetPipeline/generate_victorian_decals.py",
+      "license": "ProjectOriginal",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T11:01:47.807017+00:00"
+    },
+    "tex_other_antique_glass": {
+      "prefix": "tex_other_antique_glass",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "metallic_smoothness": "tex_other_antique_glass_ms.png",
+        "normal": "tex_other_antique_glass_nrm.png"
+      },
+      "source_provider": "VeritasMortis_Procedural",
+      "source_asset_id": "tex_other_antique_glass",
+      "source_url": "Tools/AssetPipeline/generate_victorian_decals.py",
+      "license": "ProjectOriginal",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T11:01:47.807017+00:00"
+    },
+    "tex_trim_victorian_woodwork": {
+      "prefix": "tex_trim_victorian_woodwork",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_trim_victorian_woodwork_albedo.png",
+        "normal": "tex_trim_victorian_woodwork_nrm.png",
+        "metallic_smoothness": "tex_trim_victorian_woodwork_ms.png",
+        "ao": "tex_trim_victorian_woodwork_ao.png"
+      },
+      "source_provider": "VeritasMortis_BlenderBake",
+      "source_asset_id": "tex_trim_victorian_woodwork",
+      "source_url": "Tools/AssetPipeline/bake_victorian_trim_sheets.py",
+      "license": "ProjectOriginal",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:58:46.363581+00:00"
+    },
+    "tex_trim_victorian_plaster_brass": {
+      "prefix": "tex_trim_victorian_plaster_brass",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_trim_victorian_plaster_brass_albedo.png",
+        "normal": "tex_trim_victorian_plaster_brass_nrm.png",
+        "metallic_smoothness": "tex_trim_victorian_plaster_brass_ms.png",
+        "ao": "tex_trim_victorian_plaster_brass_ao.png"
+      },
+      "source_provider": "VeritasMortis_BlenderBake",
+      "source_asset_id": "tex_trim_victorian_plaster_brass",
+      "source_url": "Tools/AssetPipeline/bake_victorian_trim_sheets.py",
+      "license": "ProjectOriginal",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T10:58:58.622075+00:00"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 # Unity generated project data
-[Ll]ibrary/
+/[Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
 [Ll]ogs/
@@ -49,3 +49,6 @@ sysinfo.txt
 .venv/
 __pycache__/
 *.pyc
+
+# Local-only visual QA renders (preserved on disk, excluded from Git)
+Documentation/MaterialLibrary/QA/
