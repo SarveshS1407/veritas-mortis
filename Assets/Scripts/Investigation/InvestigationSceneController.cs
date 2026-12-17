@@ -22,10 +22,18 @@ namespace VeritasMortis.Investigation
 
         private GUIStyle headerStyle, subStyle, hintStyle, buttonStyle;
         private Texture2D panelBg, buttonNormal, buttonHover;
+        private bool externalPresentationActive;
 
         public Transform PlayerSpawn => playerSpawn;
         public string LocationTitle => locationTitle;
         public string SubLocation => subLocation;
+        public bool IsExternalPresentationActive => externalPresentationActive;
+
+        /// <summary>Suppresses the legacy Milestone 2.1 OnGUI HUD when the 3D LockedAnnexExperienceController is active.</summary>
+        public void SetExternalPresentationActive(bool active)
+        {
+            externalPresentationActive = active;
+        }
 
         private void Awake()
         {
@@ -87,7 +95,7 @@ namespace VeritasMortis.Investigation
 
         private void Update()
         {
-            if (!Application.isPlaying)
+            if (!Application.isPlaying || externalPresentationActive)
             {
                 return;
             }
@@ -100,6 +108,10 @@ namespace VeritasMortis.Investigation
 
         private void OnGUI()
         {
+            if (externalPresentationActive)
+            {
+                return;
+            }
             EnsureStyles();
 
             float margin = 16f;
