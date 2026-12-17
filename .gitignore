@@ -54,6 +54,11 @@ __pycache__/
 Documentation/MaterialLibrary/QA/
 Documentation/VictorianMansion/QA/
 Documentation/CharacterBenchmark/QA/
+Documentation/VisualEnhancement/QA/
+Documentation/VisualRefinementSprint2/QA/
+Documentation/MainMenuVisualOverhaul/QA/
+Documentation/CharacterRealismOverhaul/QA/
+Documentation/CaseSelection/QA/
 
 # Local-only character source files & non-redistributable Mixamo clips
 Assets/Art/Characters/Animations/MixamoLocal/
