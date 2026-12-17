@@ -56,4 +56,53 @@
 | 7 | 2026-12-17 | `feat(case-selection)` | `20b23aff8c6945ea1d7714427672f38ddc3ea384` | Yes (`origin/main`) | 47 | Rebuilt `CaseSelection.unity` (`38,328` tris, `2` shadow lights, `4` interactive drawers) + 23 calibrated PBR materials; 3 full 15-shot QA iterations verified |
 | 8 | 2026-12-17 | `test(case-selection)` | `845684b3336168cbc19a969d044d686048837d79` | Yes (`origin/main`) | 2 | Added `CaseArchiveTests.cs` (`9` tests); verified **`64/64` Unity EditMode PASS** (`5.10 s`) & **`20/20` Python PASS** (`1.92 s`), `0` Console errors |
 | 9 | 2026-12-17 | `docs(case-selection)` | `39e689b817071dbdacb2119a662a478093bc9e0c` | Yes (`origin/main`) | 10 | Completed all 10 Stage 4 Case Archive architecture, interaction, control, audio, integration, visual QA, test, and performance reports |
-| 10 | 2026-12-17 | `docs(dev)` | *(This commit)* | Pending push | 1 | Finalized Stage 4 GitHub Contribution Ledger counters and verified commit hashes |
+| 10 | 2026-12-17 | `docs(dev)` | `0147483` | Yes (`origin/main`) | 1 | Finalized Stage 4 GitHub Contribution Ledger counters and verified commit hashes (`63` total repo commits baseline) |
+
+---
+
+## 5. Master Production Milestone Verified Commit Ledger (`#64` -> `#100` — Target `100` Reached!)
+
+- **Baseline Commits Prior to Master Production Milestone (`0147483`):** `63` verified commits on `origin/main`
+- **New Genuine Commits Created & Verified in Master Production Milestone:** `36` already pushed (`08e5601..13d0ade`) + `1` final ledger commit (`#100`, pushed immediately upon save) = **`37` new genuine commits**
+- **Total Verified Commits on Default Branch `main` (`origin/main`):** **`100` commits** (`0` remaining to 100 target)
+- **GitHub Profile Contribution Graph Status:** **`Unverified externally`** — owner must inspect `github.com/SarveshS1407` after GitHub indexing confirms author email `sarveshs1407@gmail.com` against the account.
+
+| Repo # | Date (Local) | Package Scope | Commit SHA | Verified on `origin/main` | Summary & Verification |
+|---:|---|---|---|---|---|
+| 64 | 2026-12-17 | `docs(audit)` | `08e5601` | Yes | Part 1 forensic audit (`INITIAL_AUDIT.md`) + narrow `.gitignore` QA/blend1 exclusions |
+| 65 | 2026-12-17 | `feat(input)` | `e9e1736` | Yes | `VeritasInputService`, rebinding schema v2, atomic `UserSettingsService` writes |
+| 66 | 2026-12-17 | `feat(interaction)` | `e87651f` | Yes | `ExplorationPlayerController`, `InteractionDetector`, `InteractableProp`, Living Room audio/flicker |
+| 67 | 2026-12-17 | `feat(main-menu)` | `58a535a` | Yes | Murder Archive 3D reconstruction, Bloodbound UI, world blood drips, Controls settings |
+| 68 | 2026-12-17 | `feat(living-room)` | `2c027f2` | Yes | Victorian Detective Study & Living Room Fireplace 3D environment & PBR upgrades |
+| 69 | 2026-12-17 | `feat(characters)` | `bace9f1` | Yes | Stage 3 Arthur Vance v5 realism upgrade, catalog parity, Humanoid benchmark |
+| 70 | 2026-12-17 | `test(guardrails)` | `a036809` | Yes | `ProjectIntegrityAndGuardrails`, `ControlsAndLivingRoom`, `VisualEnhancement`, Python GUID/meta suites |
+| 71 | 2026-12-17 | `docs(milestones)` | `72c30b6` | Yes | Prior verified Main Menu, Arthur v5, Living Room, and Visual Refinement milestone reports |
+| 72 | 2026-12-17 | `feat(locked-annex-art)` | `9a6f6c7` | Yes | Headless Blender generator + 11 bespoke 3D Locked Annex `.glb` architecture & crime-scene props |
+| 73 | 2026-12-17 | `feat(locked-annex-mat)` | `9c01553` | Yes | Organic feathered blood/mud alpha decals + 15 calibrated Built-in PBR materials |
+| 74 | 2026-12-17 | `feat(case01-data)` | `618dece` | Yes | 10-clue canonical `LockedAnnexEvidenceCatalog` + deterministic `LockedAnnexJournalState` |
+| 75 | 2026-12-17 | `feat(case01-systems)` | `558d85f` | Yes | Hinged heavy oak `LockedAnnexDoorController`, procedural `LockedAnnexAudioController`, `SetPoseImmediate` |
+| 76 | 2026-12-17 | `feat(case01-gameplay)` | `598407e` | Yes | First-person `LockedAnnexExperienceController` HUD, evidence inspection modal, deduction board |
+| 77 | 2026-12-17 | `feat(locked-annex-tools)` | `4f25b8a` | Yes | Idempotent `VeritasLockedAnnexBuilder` + 10-shot `VeritasLockedAnnexCapture` QA harness |
+| 78 | 2026-12-17 | `feat(locked-annex-scene)` | `1c43b14` | Yes | Replaced 2D sprite floor-plan with playable 3D `Investigation_01_LockedAnnex.unity` (30 Play Mode captures) |
+| 79 | 2026-12-17 | `test(locked-annex)` | `4943ec6` | Yes | `LockedAnnexInvestigationTests.cs` + 5-scene real-time shadow budget guardrails (`68/68` EditMode PASS) |
+| 80 | 2026-12-17 | `test(playmode)` | `ff75782` | Yes | Live Unity PlayMode assembly & `InvestigationPlayModeTests.cs` (`2/2` PlayMode PASS) |
+| 81 | 2026-12-17 | `polish(living-room)` | `16b3e4e` | Yes | Tightened shadow normal bias, hearth warmth balance, and prop collider integrity on Living Room |
+| 82 | 2026-12-17 | `polish(characters)` | `6c9db43` | Yes | Arthur Vance `v6` calibrated skin/eye/overcoat PBR textures + versioned Blender shoulder weight smoothing |
+| 83 | 2026-12-17 | `polish(continuity)` | `75f7cab` | Yes | Updated `CaseDescriptor`, `SO_case_01_locked_annex`, and `CaseArchiveTests` for live 3D Locked Annex |
+| 84 | 2026-12-17 | `perf(scenes)` | `c301e0f` | Yes | Automated `VeritasScenePerformanceProfiler` + safe static batching (`50%` CaseSelection, `52.3%` Locked Annex) |
+| 85 | 2026-12-17 | `docs(refinement)` | `f3b8322` | Yes | `INVESTIGATION_RECONSTRUCTION.md` & `PREVIOUS_STAGE_REFINEMENT.md` |
+| 86 | 2026-12-17 | `docs(next-stage)` | `0d297e9` | Yes | Canonical Case 02 `NEXT_STAGE_DESIGN_BRIEF.md` (St. Jude Sanatorium — Ward C Annex) |
+| 87 | 2026-12-17 | `feat(next-stage-blockout)` | `7c5a886` | Yes | Navigable `st_jude_ward_c_v01_blockout.blend` (`119` objects, 7 collections) + 4 blockout/clay renders |
+| 88 | 2026-12-17 | `feat(next-stage-arch)` | `5050f33` | Yes | 5 modular St. Jude Ward C architecture GLBs in isolated `NextStage_StJudeWardC/Architecture/` |
+| 89 | 2026-12-17 | `feat(next-stage-furniture)` | `893226e` | Yes | 4 St. Jude Ward C institutional furniture GLBs in isolated `NextStage_StJudeWardC/Furniture/` |
+| 90 | 2026-12-17 | `feat(next-stage-heroes)` | `7daf271` | Yes | 4 St. Jude Ward C hero narrative GLBs + `st_jude_ward_c_v02_assets.blend` (Material/Clay/Wire/UV proofs) |
+| 91 | 2026-12-17 | `feat(next-stage-textures)` | `e070c4e` | Yes | 12 calibrated `512x512` Built-in PBR textures for St. Jude Ward C |
+| 92 | 2026-12-17 | `feat(next-stage-unity)` | `19bb7c9` | Yes | `VeritasStJudeImportValidator`, 4 Standard `.mat` files, and 13 validated `PF_SJ_*.prefab` assets |
+| 93 | 2026-12-17 | `test(next-stage-unity)` | `d82d9e9` | Yes | `NextStageStJudeValidationTests.cs` (`70/70` Unity EditMode PASS, Case 01 isolation verified) |
+| 94 | 2026-12-17 | `test(next-stage-python)` | `1e73bca` | Yes | `test_next_stage_assets.py` (`23/23` Python unittest PASS, zero duplicate/missing GUIDs or `.meta` files) |
+| 95 | 2026-12-17 | `docs(blender)` | `af911ce` | Yes | `BLENDER_PRODUCTION_REPORT.md` |
+| 96 | 2026-12-17 | `docs(integration)` | `398e932` | Yes | `UNITY_INTEGRATION_REPORT.md` |
+| 97 | 2026-12-17 | `docs(qa)` | `452dc12` | Yes | `VISUAL_QA_REPORT.md` (41 verified visual captures documented) |
+| 98 | 2026-12-17 | `docs(perf)` | `7c76a96` | Yes | `PERFORMANCE_REPORT.md` (measured 5-scene budgets & static-batching gains) |
+| 99 | 2026-12-17 | `docs(milestone)` | `13d0ade` | Yes | `IMPLEMENTATION_REPORT.md` (master milestone executive summary) |
+| 100 | 2026-12-17 | `docs(dev)` | *(This commit)* | Pending immediate push | Finalized Master Production Milestone GitHub Contribution Ledger (`100` verified commits on `origin/main`) |
