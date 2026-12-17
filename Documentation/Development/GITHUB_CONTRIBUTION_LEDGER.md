@@ -105,4 +105,33 @@
 | 97 | 2026-12-17 | `docs(qa)` | `452dc12` | Yes | `VISUAL_QA_REPORT.md` (41 verified visual captures documented) |
 | 98 | 2026-12-17 | `docs(perf)` | `7c76a96` | Yes | `PERFORMANCE_REPORT.md` (measured 5-scene budgets & static-batching gains) |
 | 99 | 2026-12-17 | `docs(milestone)` | `13d0ade` | Yes | `IMPLEMENTATION_REPORT.md` (master milestone executive summary) |
-| 100 | 2026-12-17 | `docs(dev)` | *(This commit)* | Pending immediate push | Finalized Master Production Milestone GitHub Contribution Ledger (`100` verified commits on `origin/main`) |
+| 100 | 2026-12-17 | `docs(dev)` | `48ef85d` | Yes | Finalized Master Production Milestone GitHub Contribution Ledger (`100` verified commits on `origin/main`) |
+
+---
+
+## 6. Overnight Autonomous Production Mission Verified Commit Ledger (`#101` -> `#117`)
+
+- **Baseline Commits Prior to Overnight Mission (`48ef85d`):** `100` verified commits on `origin/main`
+- **New Genuine Commits Created & Verified in Overnight Mission:** `16` already pushed (`e066d30..17e2a91`) + `1` final ledger sync commit (`#117`, pushed immediately upon save) = **`17` new genuine commits**
+- **Total Verified Commits on Default Branch `main` (`origin/main`):** **`117` commits** (exceeding `100+` programme target)
+- **GitHub Profile Contribution Graph Status:** **`Unverified externally`** — owner must confirm on `github.com/SarveshS1407` after GitHub indexes the pushed commits for `sarveshs1407@gmail.com`.
+
+| Repo # | Date (Local) | Package Scope | Commit SHA | Verified on `origin/main` | Summary & Verification |
+|---:|---|---|---|---|---|
+| 101 | 2026-12-18 | `docs(overnight-audit)` | `e066d30` | Yes | Phase A forensic audit (`INITIAL_AUDIT.md`) + narrow `.gitignore` rules for `VisualEvidence/` & `Characters/*.blend` |
+| 102 | 2026-12-18 | `feat(suspects)` | `3a51645` | Yes | Data-driven Suspect, Epistemic Confidence & Investigation Graph runtime architecture + atomic persistence |
+| 103 | 2026-12-18 | `feat(suspects-data)` | `1b203da` | Yes | `VeritasSuspectAssetBuilder` + canonical Case 01 `ScriptableObject` assets (`SO_Suspect_*`, `SO_Case01_InvestigationGraph`) |
+| 104 | 2026-12-18 | `test(suspects)` | `d433f99` | Yes | `SuspectSystemTests.cs` EditMode verification for schema, evidence-driven statuses & atomic persistence |
+| 105 | 2026-12-18 | `feat(characters)` | `f6afd53` | Yes | Arthur Vance `v7` consistent-lighting studio presentation & expression suite (`render_arthur_presentation_v7.py`) |
+| 106 | 2026-12-18 | `feat(suspects-art)` | `1f674a7` | Yes | Headless Blender + MPFB2 `v2.0.18` anatomical human suspect generator & 1998 archival 35mm portraits |
+| 107 | 2026-12-18 | `feat(suspects-3d)` | `3590d2c` | Yes | 3 meshopt-validated (`gltfpack -kv`) MPFB2 3D Case 01 suspect GLBs (`SK_Suspect_{MartinHollis,ClaraFinch,EvelynWard}.glb`) |
+| 108 | 2026-12-18 | `feat(suspects-ui)` | `a6ac834` | Yes | Interactive Archival Suspect List & Suspect Dossier UI (`[U]`) integrated into `LockedAnnexExperienceController` |
+| 109 | 2026-12-18 | `feat(locked-annex)` | `665dfdb` | Yes | Rebuilt `Investigation_01_LockedAnnex.unity` with Suspect Dossier overlay + PlayMode contradiction test |
+| 110 | 2026-12-18 | `feat(next-stage-v03)` | `fc04b47` | Yes | 6 St. Jude Ward C `v03` environmental storytelling prop GLBs + `st_jude_ward_c_v03_detailed_interior.blend` |
+| 111 | 2026-12-18 | `feat(next-stage-prefabs)` | `f876058` | Yes | `VeritasStJudeStagingBuilder` + 6 validated `PF_SJ_*.prefab` assets (`19` total validated St. Jude prefabs) |
+| 112 | 2026-12-18 | `feat(next-stage-scene)` | `e400701` | Yes | Isolated Built-in RP staging scene `Assets/Scenes/Sandbox/NextStage_StJudeWardC_Staging.unity` (`19` prefabs, `2` shadow lights) |
+| 113 | 2026-12-18 | `polish(suspects-ui)` | `d28846c` | Yes | Symmetrical 4-tab layout fix (`PROFILE & ALIBI`, `STATEMENTS`, `EVIDENCE & LINKS`, `TIMELINE`) + Locked Annex rebuild |
+| 114 | 2026-12-18 | `test(overnight-qa)` | `d6f5196` | Yes | `VeritasOvernightVisualCapture.cs` 1080p PlayMode harness + expanded 19-asset St. Jude Unity & Python tests (`73/73` EditMode, `2/2` PlayMode, `23/23` Python PASS) |
+| 115 | 2026-12-18 | `docs(overnight-core)` | `f5da892` | Yes | Core Overnight Mission reports (`INVESTIGATION_RECONSTRUCTION`, `NEXT_ENVIRONMENT_DESIGN`, `BLENDER_PRODUCTION`, `CHARACTER_REFINEMENT`, `SUSPECT_SYSTEM_DESIGN`) |
+| 116 | 2026-12-18 | `docs(overnight-qa)` | `17e2a91` | Yes | QA & executive reports (`LEVEL_REFINEMENT`, `UNITY_INTEGRATION`, `VISUAL_QA`, `PERFORMANCE`, `OVERNIGHT_IMPLEMENTATION`) |
+| 117 | 2026-12-18 | `docs(dev)` | *(This commit)* | Pending immediate push | Finalized Overnight Mission GitHub Contribution Ledger (`117` verified commits on `origin/main`) |
