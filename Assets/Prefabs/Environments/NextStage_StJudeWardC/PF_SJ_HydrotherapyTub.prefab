@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6585504155063621926
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -5809603013346072260, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_Name
+      value: PF_SJ_HydrotherapyTub
+      objectReference: {fileID: 0}
+    - target: {fileID: 433580590740129854, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 433580590740129854, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 433580590740129854, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 433580590740129854, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 433580590740129854, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 433580590740129854, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 433580590740129854, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 433580590740129854, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 433580590740129854, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 433580590740129854, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -5809603013346072260, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4784331805445249985}
+  m_SourcePrefab: {fileID: -4161369568681901532, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+--- !u!1 &8359892519514468378 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5809603013346072260, guid: d5c867981727a48db94334ce4731ea8f, type: 3}
+  m_PrefabInstance: {fileID: 6585504155063621926}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &4784331805445249985
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8359892519514468378}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.35, y: 1.16, z: 1.12}
+  m_Center: {x: 0.1049999, y: 0.58, z: 0}
