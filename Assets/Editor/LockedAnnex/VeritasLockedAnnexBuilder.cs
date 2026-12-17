@@ -703,11 +703,11 @@ namespace VeritasMortis.Editor.LockedAnnex
             var btnQuestioned = CreateButton(card.transform, "BtnLogQuestioned", "LOG FIELD QUESTIONING", monoFont, 12, new Vector2(0.34f, 1f), new Vector2(0.34f, 1f), new Vector2(556f, -226f), new Vector2(860f, -190f), new Color(0.18f, 0.16f, 0.14f, 0.96f), new Color(0.92f, 0.86f, 0.74f, 1f));
             var btnQuestionedTxt = btnQuestioned.GetComponentInChildren<Text>();
 
-            // 4 Functional Dossier Tabs
-            var tabProfile = CreateButton(card.transform, "BtnTabProfile", "PROFILE & ALIBI", monoFont, 11, new Vector2(0.34f, 1f), new Vector2(0.50f, 1f), new Vector2(224f, -280f), new Vector2(-4f, -242f), new Color(0.24f, 0.14f, 0.10f, 0.95f), new Color(0.96f, 0.91f, 0.82f, 1f));
-            var tabStatements = CreateButton(card.transform, "BtnTabStatements", "STATEMENTS", monoFont, 11, new Vector2(0.50f, 1f), new Vector2(0.66f, 1f), new Vector2(4f, -280f), new Vector2(-4f, -242f), new Color(0.14f, 0.12f, 0.10f, 0.95f), new Color(0.90f, 0.84f, 0.74f, 1f));
-            var tabLinks = CreateButton(card.transform, "BtnTabLinks", "EVIDENCE & LINKS", monoFont, 11, new Vector2(0.66f, 1f), new Vector2(0.83f, 1f), new Vector2(4f, -280f), new Vector2(-4f, -242f), new Color(0.14f, 0.12f, 0.10f, 0.95f), new Color(0.90f, 0.84f, 0.74f, 1f));
-            var tabTimeline = CreateButton(card.transform, "BtnTabTimeline", "TIMELINE", monoFont, 11, new Vector2(0.83f, 1f), new Vector2(1f, 1f), new Vector2(4f, -280f), new Vector2(-32f, -242f), new Color(0.14f, 0.12f, 0.10f, 0.95f), new Color(0.90f, 0.84f, 0.74f, 1f));
+            // 4 Symmetrical Full-Width Functional Dossier Tabs aligned cleanly beside PortraitFrame
+            var tabProfile = CreateButton(card.transform, "BtnTabProfile", "PROFILE & ALIBI", monoFont, 11, new Vector2(0.488f, 1f), new Vector2(0.608f, 1f), new Vector2(0f, -280f), new Vector2(-4f, -242f), new Color(0.24f, 0.14f, 0.10f, 0.95f), new Color(0.96f, 0.91f, 0.82f, 1f));
+            var tabStatements = CreateButton(card.transform, "BtnTabStatements", "STATEMENTS", monoFont, 11, new Vector2(0.612f, 1f), new Vector2(0.732f, 1f), new Vector2(0f, -280f), new Vector2(-4f, -242f), new Color(0.14f, 0.12f, 0.10f, 0.95f), new Color(0.90f, 0.84f, 0.74f, 1f));
+            var tabLinks = CreateButton(card.transform, "BtnTabLinks", "EVIDENCE & LINKS", monoFont, 11, new Vector2(0.736f, 1f), new Vector2(0.858f, 1f), new Vector2(0f, -280f), new Vector2(-4f, -242f), new Color(0.14f, 0.12f, 0.10f, 0.95f), new Color(0.90f, 0.84f, 0.74f, 1f));
+            var tabTimeline = CreateButton(card.transform, "BtnTabTimeline", "TIMELINE", monoFont, 11, new Vector2(0.862f, 1f), new Vector2(0.979f, 1f), new Vector2(0f, -280f), new Vector2(0f, -242f), new Color(0.14f, 0.12f, 0.10f, 0.95f), new Color(0.90f, 0.84f, 0.74f, 1f));
 
             var bodyPanel = CreatePanel(card.transform, "DossierBodyBg", new Vector2(0.34f, 0f), new Vector2(1f, 1f), new Vector2(10f, 92f), new Vector2(-32f, -334f), new Color(0.036f, 0.033f, 0.030f, 0.94f));
             var sectionHeading = CreateLabel(bodyPanel.transform, "SectionHeading", "PROFILE, APPEARANCE & ALIBI RECORD", monoFont, 12, FontStyle.Bold, new Color(0.86f, 0.68f, 0.36f, 1f), TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(18f, -36f), new Vector2(-18f, -8f));
