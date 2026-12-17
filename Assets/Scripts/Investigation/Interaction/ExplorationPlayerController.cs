@@ -34,6 +34,28 @@ namespace VeritasMortis.Investigation.Interaction
         public Transform CameraPivot => cameraPivot;
         public float WalkSpeed => walkSpeed;
 
+        /// <summary>Synchronizes internal yaw/pitch state and teleports the player rig cleanly.</summary>
+        public void SetPoseImmediate(Vector3 worldPosition, float yawDegrees, float pitchDegrees)
+        {
+            if (controller == null) controller = GetComponent<CharacterController>();
+            if (controller != null) controller.enabled = false;
+
+            transform.position = worldPosition;
+            yaw = targetYaw = yawDegrees;
+            pitch = targetPitch = Mathf.Clamp(pitchDegrees, minPitch, maxPitch);
+            verticalVelocity = 0f;
+            stepPhase = 0f;
+
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            if (cameraPivot != null)
+            {
+                cameraPivot.localPosition = new Vector3(0f, eyeHeight, 0f);
+                cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            }
+
+            if (controller != null) controller.enabled = true;
+        }
+
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
