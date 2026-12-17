@@ -44,7 +44,8 @@ namespace VeritasMortis.Tests.EditMode
             Assert.IsTrue(CaseCatalog.TryGetCase(CaseCatalog.Case01Id, out var c01));
             Assert.AreEqual(3, c01.Documents.Count);
             Assert.AreEqual(3, c01.Photographs.Count);
-            Assert.IsTrue(c01.IsPrototypeDestination, "Case 01 must honestly identify its Milestone 2.1 foundation destination.");
+            Assert.IsFalse(c01.IsPrototypeDestination, "Case 01 now launches the reconstructed playable 3D Locked Annex crime scene.");
+            StringAssert.Contains("3D CRIME SCENE", c01.DestinationStatusNotice);
             StringAssert.DoesNotContain("hollis", c01.Summary.ToLowerInvariant());
             StringAssert.DoesNotContain("twine", c01.Summary.ToLowerInvariant());
         }

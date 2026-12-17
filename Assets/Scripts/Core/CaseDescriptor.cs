@@ -166,8 +166,8 @@ namespace VeritasMortis.Core
                 defaultStatus: CaseStatus.Available,
                 unlockRequirement: "Assigned to Detective Arthur Vance — Ready for active field entry.",
                 drawerIndex: 0,
-                isPrototypeDestination: true,
-                destinationStatusNotice: "PLAYABLE FOUNDATION BUILD: Launches Investigation_01_LockedAnnex (Milestone 2.1 interactive scene foundation).",
+                isPrototypeDestination: false,
+                destinationStatusNotice: "PLAYABLE 3D CRIME SCENE: Launches Investigation_01_LockedAnnex (3 zones, 10 canonical clues, deduction board).",
                 documents: new[]
                 {
                     new CaseDocumentPage(

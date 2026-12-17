@@ -28,9 +28,9 @@ MonoBehaviour:
   unlockRequirement: "Assigned to Detective Arthur Vance \u2014 Ready for active
     field entry."
   drawerIndex: 0
-  isPrototypeDestination: 1
-  destinationStatusNotice: 'PLAYABLE FOUNDATION BUILD: Launches Investigation_01_LockedAnnex
-    (Milestone 2.1 interactive scene foundation).'
+  isPrototypeDestination: 0
+  destinationStatusNotice: 'PLAYABLE 3D CRIME SCENE: Launches Investigation_01_LockedAnnex
+    (3 zones, 10 canonical clues, deduction board).'
   summary: Night Records Clerk Thomas Hale was found dead inside Sheriff's Records
     Annex B-04. The heavy oak door was deadbolted from within, yet county ledgers
     list the annex as condemned and empty since 1987.
