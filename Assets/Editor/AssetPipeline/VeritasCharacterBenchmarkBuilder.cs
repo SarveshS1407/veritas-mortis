@@ -48,6 +48,7 @@ namespace VeritasMortis.Editor.AssetPipeline
             VeritasAssetCatalogSync.EnsureAssetFolder(PrefabsDir);
 
             ConfigureCharacterImporters();
+            ConfigureCharacterTextureBudgets();
             Dictionary<string, Material> mats = BuildCharacterMaterials();
             AnimatorController controller = BuildAnimatorController();
 
@@ -148,6 +149,41 @@ namespace VeritasMortis.Editor.AssetPipeline
                     }
                     imp.SaveAndReimport();
                 }
+            }
+        }
+
+        /// <summary>
+        /// Applies M1 8 GB memory-disciplined texture import budgets while keeping hero facial
+        /// skin albedo & normal maps at crisp 2048px and garments at 1024px/512px.
+        /// </summary>
+        public static void ConfigureCharacterTextureBudgets()
+        {
+            string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { TexturesDir });
+            foreach (string g in guids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(g);
+                var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (ti == null) continue;
+
+                string name = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
+                int targetMax = 1024;
+                if (name == "tex_char_arthur_skin_albedo" || name == "tex_char_arthur_skin_nrm")
+                {
+                    targetMax = 2048;
+                }
+                else if (name.Contains("_eyes_") || name.Contains("_teeth_") || name.Contains("_brows_") || name.Contains("_tie_"))
+                {
+                    targetMax = 512;
+                }
+                else if (name.Contains("_leather_") || name.Contains("_waistcoat_") || name.EndsWith("_ao") || name.EndsWith("_ms"))
+                {
+                    targetMax = name.StartsWith("tex_char_arthur_skin_") ? 1024 : 512;
+                }
+
+                bool changed = false;
+                if (ti.maxTextureSize != targetMax) { ti.maxTextureSize = targetMax; changed = true; }
+                if (ti.textureCompression != TextureImporterCompression.Compressed) { ti.textureCompression = TextureImporterCompression.Compressed; changed = true; }
+                if (changed) ti.SaveAndReimport();
             }
         }
 
@@ -272,69 +308,101 @@ namespace VeritasMortis.Editor.AssetPipeline
             return mat;
         }
 
-        /// <summary>Builds all Built-in Standard character materials under Assets/Art/Characters/ArthurVance/Materials/.</summary>
+        /// <summary>Builds all Built-in character materials under Assets/Art/Characters/ArthurVance/Materials/.</summary>
         public static Dictionary<string, Material> BuildCharacterMaterials()
         {
             var dict = new Dictionary<string, Material>(StringComparer.OrdinalIgnoreCase);
 
-            dict["Mat_Char_Arthur_Skin"] = CreateOrUpdateStandardMaterial(
-                "Mat_Char_Arthur_Skin", "tex_char_arthur_skin", Color.white,
-                bumpScale: 0.95f, glossMapScale: 0.92f, occlusionStrength: 0.72f, renderMode: 0);
+            // 1. Pre-Integrated Subsurface Scattering Skin Shader (Built-in RP, Gamma-calibrated!)
+            Material skinMat = CreateOrUpdateStandardMaterial(
+                "Mat_Char_Arthur_Skin", "tex_char_arthur_skin", new Color(0.91f, 0.89f, 0.87f, 1f),
+                bumpScale: 0.54f, glossMapScale: 0.52f, occlusionStrength: 0.62f, renderMode: 0);
+            Shader skinShader = Shader.Find("VeritasMortis/CharacterSkin");
+            if (skinShader != null)
+            {
+                skinMat.shader = skinShader;
+                skinMat.SetColor("_Color", new Color(0.91f, 0.89f, 0.87f, 1f));
+                skinMat.SetFloat("_BumpScale", 0.54f);
+                skinMat.SetFloat("_GlossMapScale", 0.52f);
+                skinMat.SetFloat("_OcclusionStrength", 0.62f);
+                skinMat.SetColor("_SSSColor", new Color(0.74f, 0.22f, 0.15f, 1f));
+                skinMat.SetFloat("_SSSWrap", 0.20f);
+                skinMat.SetFloat("_SSSStrength", 0.21f);
+                skinMat.SetColor("_RimColor", new Color(0.82f, 0.66f, 0.54f, 1f));
+                skinMat.SetFloat("_RimStrength", 0.08f);
+                skinMat.SetFloat("_RimPower", 3.8f);
+                EditorUtility.SetDirty(skinMat);
+            }
+            dict["Mat_Char_Arthur_Skin"] = skinMat;
 
             dict["Mat_Char_Arthur_Eyes"] = CreateOrUpdateStandardMaterial(
                 "Mat_Char_Arthur_Eyes", "tex_char_arthur_eyes", Color.white,
-                bumpScale: 0.0f, glossMapScale: 1.0f, occlusionStrength: 0.0f, renderMode: 0);
+                bumpScale: 0.0f, glossMapScale: 0.90f, occlusionStrength: 0.0f, renderMode: 0);
 
-            // Wet transparent corneal reflection shell for realistic eye specular catchlights in low-light noir
+            // Restrained wet corneal reflection shell (natural catchlight without glassy marble glow)
             Material cornea = CreateOrUpdateStandardMaterial(
-                "Mat_Char_Arthur_Cornea", null, new Color(1.0f, 1.0f, 1.0f, 0.05f),
+                "Mat_Char_Arthur_Cornea", null, new Color(1.0f, 1.0f, 1.0f, 0.036f),
                 bumpScale: 0.0f, glossMapScale: 1.0f, occlusionStrength: 0.0f, renderMode: 3);
-            cornea.SetFloat("_Glossiness", 0.96f);
-            cornea.SetFloat("_Metallic", 0.05f);
+            cornea.SetFloat("_Glossiness", 0.94f);
+            cornea.SetFloat("_Metallic", 0.02f);
             EditorUtility.SetDirty(cornea);
             dict["Mat_Char_Arthur_Cornea"] = cornea;
 
             dict["Mat_Char_Arthur_Teeth"] = CreateOrUpdateStandardMaterial(
                 "Mat_Char_Arthur_Teeth", "tex_char_arthur_teeth", Color.white,
-                bumpScale: 0.0f, glossMapScale: 0.85f, occlusionStrength: 0.0f, renderMode: 0);
+                bumpScale: 0.0f, glossMapScale: 0.72f, occlusionStrength: 0.0f, renderMode: 0);
 
-            dict["Mat_Char_Arthur_Hair"] = CreateOrUpdateStandardMaterial(
+            // 2. Dual-Pass Soft-Feathered Built-in Hair & Brow Shader (eliminates jagged cutout stepping!)
+            Shader hairShader = Shader.Find("VeritasMortis/CharacterHair");
+            Material hairMat = CreateOrUpdateStandardMaterial(
                 "Mat_Char_Arthur_Hair", "tex_char_arthur_hair", Color.white,
-                bumpScale: 0.85f, glossMapScale: 0.75f, occlusionStrength: 0.0f, renderMode: 1, cutoff: 0.32f);
+                bumpScale: 0.70f, glossMapScale: 0.42f, occlusionStrength: 0.0f, renderMode: 1, cutoff: 0.28f);
+            if (hairShader != null)
+            {
+                hairMat.shader = hairShader;
+                hairMat.SetFloat("_Cutoff", 0.42f);
+                hairMat.SetFloat("_SoftEdgeAlpha", 0.88f);
+                hairMat.SetFloat("_BumpScale", 0.68f);
+                hairMat.SetFloat("_GlossMapScale", 0.42f);
+                EditorUtility.SetDirty(hairMat);
+            }
+            dict["Mat_Char_Arthur_Hair"] = hairMat;
 
-            dict["Mat_Char_Arthur_Brows"] = CreateOrUpdateStandardMaterial(
+            Material browMat = CreateOrUpdateStandardMaterial(
                 "Mat_Char_Arthur_Brows", "tex_char_arthur_brows", Color.white,
-                bumpScale: 0.0f, glossMapScale: 0.25f, occlusionStrength: 0.0f, renderMode: 1, cutoff: 0.28f);
-            dict["Mat_Char_Arthur_Brows"].SetFloat("_Glossiness", 0.22f);
+                bumpScale: 0.0f, glossMapScale: 0.18f, occlusionStrength: 0.0f, renderMode: 1, cutoff: 0.24f);
+            if (hairShader != null)
+            {
+                browMat.shader = hairShader;
+                browMat.SetFloat("_Cutoff", 0.25f);
+                browMat.SetFloat("_SoftEdgeAlpha", 0.78f);
+                browMat.SetFloat("_BumpScale", 0.0f);
+                browMat.SetFloat("_GlossMapScale", 0.18f);
+                EditorUtility.SetDirty(browMat);
+            }
+            dict["Mat_Char_Arthur_Brows"] = browMat;
+            dict["Mat_Char_Arthur_Lashes"] = browMat;
 
-            dict["Mat_Char_Arthur_Lashes"] = CreateOrUpdateStandardMaterial(
-                "Mat_Char_Arthur_Lashes", "tex_char_arthur_lashes", Color.white,
-                bumpScale: 0.0f, glossMapScale: 0.25f, occlusionStrength: 0.0f, renderMode: 1, cutoff: 0.30f);
-            dict["Mat_Char_Arthur_Lashes"].SetFloat("_Glossiness", 0.20f);
-
+            // 3. Tailored Zero-Moiré Heavy Wool, Tweed, Oxford Cotton & Pebbled Leather
             dict["Mat_Char_Arthur_Overcoat"] = CreateOrUpdateStandardMaterial(
-                "Mat_Char_Arthur_Overcoat", "tex_char_arthur_overcoat", Color.white,
-                bumpScale: 0.48f, glossMapScale: 0.78f, occlusionStrength: 0.0f, renderMode: 0);
+                "Mat_Char_Arthur_Overcoat", "tex_char_arthur_overcoat", new Color(0.92f, 0.92f, 0.91f, 1f),
+                bumpScale: 0.58f, glossMapScale: 0.42f, occlusionStrength: 0.0f, renderMode: 0);
 
             dict["Mat_Char_Arthur_Waistcoat"] = CreateOrUpdateStandardMaterial(
-                "Mat_Char_Arthur_Waistcoat", "tex_char_arthur_waistcoat", Color.white,
-                bumpScale: 1.05f, glossMapScale: 0.85f, occlusionStrength: 0.0f, renderMode: 0);
+                "Mat_Char_Arthur_Waistcoat", "tex_char_arthur_waistcoat", new Color(0.92f, 0.91f, 0.90f, 1f),
+                bumpScale: 0.72f, glossMapScale: 0.40f, occlusionStrength: 0.0f, renderMode: 0);
 
             dict["Mat_Char_Arthur_Shirt"] = CreateOrUpdateStandardMaterial(
-                "Mat_Char_Arthur_Shirt", "tex_char_arthur_shirt", Color.white,
-                bumpScale: 0.75f, glossMapScale: 0.80f, occlusionStrength: 0.0f, renderMode: 0);
+                "Mat_Char_Arthur_Shirt", "tex_char_arthur_shirt", new Color(0.93f, 0.91f, 0.88f, 1f),
+                bumpScale: 0.62f, glossMapScale: 0.34f, occlusionStrength: 0.0f, renderMode: 0);
 
             dict["Mat_Char_Arthur_Tie"] = CreateOrUpdateStandardMaterial(
                 "Mat_Char_Arthur_Tie", "tex_char_arthur_tie", Color.white,
-                bumpScale: 0.85f, glossMapScale: 0.90f, occlusionStrength: 0.0f, renderMode: 0);
-
-            dict["Mat_Char_Arthur_Trousers"] = CreateOrUpdateStandardMaterial(
-                "Mat_Char_Arthur_Trousers", "tex_char_arthur_trousers", Color.white,
-                bumpScale: 1.0f, glossMapScale: 0.80f, occlusionStrength: 0.0f, renderMode: 0);
+                bumpScale: 0.65f, glossMapScale: 0.62f, occlusionStrength: 0.0f, renderMode: 0);
 
             dict["Mat_Char_Arthur_Leather"] = CreateOrUpdateStandardMaterial(
-                "Mat_Char_Arthur_Leather", "tex_char_arthur_leather", Color.white,
-                bumpScale: 1.10f, glossMapScale: 0.92f, occlusionStrength: 0.0f, renderMode: 0);
+                "Mat_Char_Arthur_Leather", "tex_char_arthur_leather", new Color(0.94f, 0.90f, 0.86f, 1f),
+                bumpScale: 0.55f, glossMapScale: 0.74f, occlusionStrength: 0.0f, renderMode: 0);
 
             AssetDatabase.SaveAssets();
             return dict;
@@ -501,15 +569,13 @@ namespace VeritasMortis.Editor.AssetPipeline
             string low = objName.ToLowerInvariant();
             if (low.Contains("cornea")) return mats["Mat_Char_Arthur_Cornea"];
             if (low.Contains("eye") && !low.Contains("brow") && !low.Contains("lash")) return mats["Mat_Char_Arthur_Eyes"];
-            if (low.Contains("brow")) return mats["Mat_Char_Arthur_Brows"];
-            if (low.Contains("lash")) return mats["Mat_Char_Arthur_Lashes"];
+            if (low.Contains("brow") || low.Contains("lash")) return mats["Mat_Char_Arthur_Brows"];
             if (low.Contains("hair")) return mats["Mat_Char_Arthur_Hair"];
             if (low.Contains("teeth")) return mats["Mat_Char_Arthur_Teeth"];
             if (low.Contains("overcoat") && !low.Contains("belt")) return mats["Mat_Char_Arthur_Overcoat"];
             if (low.Contains("waistcoat")) return mats["Mat_Char_Arthur_Waistcoat"];
-            if (low.Contains("shirt")) return mats["Mat_Char_Arthur_Shirt"];
+            if (low.Contains("shirt") || low.Contains("suit_b")) return mats["Mat_Char_Arthur_Shirt"];
             if (low.Contains("tie")) return mats["Mat_Char_Arthur_Tie"];
-            if (low.Contains("trouser")) return mats["Mat_Char_Arthur_Trousers"];
             if (low.Contains("shoe") || low.Contains("belt") || low.Contains("holster")) return mats["Mat_Char_Arthur_Leather"];
             return mats["Mat_Char_Arthur_Skin"];
         }
@@ -526,7 +592,10 @@ namespace VeritasMortis.Editor.AssetPipeline
 
             try
             {
-                // Ambient & Fog baseline tuned for Gamma Built-in horror lighting
+                // Ambient & Fog baseline tuned for Gamma Built-in horror lighting (no default skybox glare)
+                RenderSettings.skybox = null;
+                RenderSettings.defaultReflectionMode = UnityEngine.Rendering.DefaultReflectionMode.Custom;
+                RenderSettings.reflectionIntensity = 0.55f;
                 RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
                 RenderSettings.ambientSkyColor = new Color(0.14f, 0.16f, 0.21f, 1f);
                 RenderSettings.ambientEquatorColor = new Color(0.12f, 0.11f, 0.10f, 1f);
@@ -561,6 +630,7 @@ namespace VeritasMortis.Editor.AssetPipeline
                 PlaceBackdropPrefab("Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Bookshelf_Tall.prefab", envRoot.transform, new Vector3(-2.05f, 0f, -1.78f), new Vector3(0f, 10f, 0f));
                 PlaceBackdropPrefab("Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_WritingDesk_Victorian.prefab", envRoot.transform, new Vector3(1.55f, 0f, -1.42f), new Vector3(0f, -20f, 0f));
                 PlaceBackdropPrefab("Assets/Prefabs/Environments/VictorianMansion/Props/PF_VM_Prop_TableLamp_Victorian.prefab", envRoot.transform, new Vector3(1.28f, 0.78f, -1.30f), Vector3.zero);
+                PlaceBackdropPrefab("Assets/Prefabs/Environments/VictorianMansion/Props/PF_VM_Prop_BooksAndPapers.prefab", envRoot.transform, new Vector3(1.72f, 0.78f, -1.46f), new Vector3(0f, -28f, 0f));
                 PlaceBackdropPrefab("Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Armchair_Wingback.prefab", envRoot.transform, new Vector3(-1.45f, 0f, -0.82f), new Vector3(0f, 32f, 0f));
                 PlaceBackdropPrefab("Assets/Prefabs/Environments/VictorianMansion/Decorative/PF_VM_Prop_PictureFrame_Ornate.prefab", envRoot.transform, new Vector3(0.0f, 1.68f, -2.02f), Vector3.zero);
                 PlaceBackdropPrefab("Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_WallClock_Regulator.prefab", envRoot.transform, new Vector3(2.35f, 1.55f, -2.02f), Vector3.zero);
@@ -571,6 +641,8 @@ namespace VeritasMortis.Editor.AssetPipeline
                 ReflectionProbe rp = probeGo.AddComponent<ReflectionProbe>();
                 rp.mode = UnityEngine.Rendering.ReflectionProbeMode.Realtime;
                 rp.refreshMode = UnityEngine.Rendering.ReflectionProbeRefreshMode.OnAwake;
+                rp.clearFlags = UnityEngine.Rendering.ReflectionProbeClearFlags.SolidColor;
+                rp.backgroundColor = new Color(0.03f, 0.035f, 0.045f);
                 rp.resolution = 256;
                 rp.size = new Vector3(8f, 4f, 8f);
                 rp.intensity = 0.75f;

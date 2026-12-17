@@ -1,37 +1,46 @@
 {
-  "schemaVersion": "1.0",
-  "assetId": "SK_Char_ArthurVance_Overcoat",
-  "displayName": "Detective Arthur Vance (Field Overcoat)",
-  "category": "character",
-  "sourceTool": "blender",
-  "environmentFamilies": [
-    "VictorianMansion",
-    "Ashdown1998"
-  ],
-  "roomTags": [
-    "DetectiveStudy",
-    "Investigation",
-    "PlayableProtagonist"
-  ],
-  "modelFile": "SK_Char_ArthurVance_Overcoat.fbx",
-  "lodFiles": [],
-  "colliderMode": "capsule",
-  "colliderFile": "",
-  "boundsSizeMeters": [
-    0,
-    0,
-    0
-  ],
-  "boundsMinMeters": [
-    0,
-    0,
-    0
-  ],
-  "triCountLod0": 0,
-  "materials": [],
-  "isStatic": false,
-  "generateLightmapUv2": false,
-  "licenseSource": "CC0-1.0 + ProjectOriginal",
-  "budgetExceptionReason": "",
-  "verifiedUtc": "2026-12-10T12:31:16.021039+00:00"
+    "schemaVersion": "1.0",
+    "assetId": "SK_Char_ArthurVance_Overcoat",
+    "displayName": "Detective Arthur Vance (Field Overcoat)",
+    "category": "character",
+    "sourceTool": "mpfb2_blender",
+    "environmentFamilies": [
+        "VictorianMansion",
+        "Ashdown1998"
+    ],
+    "roomTags": [
+        "DetectiveStudy",
+        "Investigation",
+        "PlayableProtagonist"
+    ],
+    "modelFile": "SK_Char_ArthurVance_Overcoat.fbx",
+    "lodFiles": [],
+    "colliderMode": "capsule",
+    "colliderFile": "",
+    "boundsSizeMeters": [
+        1.8194353580474854,
+        1.8225507736206055,
+        0.38202017545700076
+    ],
+    "boundsMinMeters": [
+        -0.9097176790237427,
+        -5.960464477539063e-8,
+        -0.19101008772850038
+    ],
+    "triCountLod0": 43930,
+    "materials": [
+        "Mat_Char_Arthur_Brows",
+        "Mat_Char_Arthur_Cornea",
+        "Mat_Char_Arthur_Eyes",
+        "Mat_Char_Arthur_Hair",
+        "Mat_Char_Arthur_Leather",
+        "Mat_Char_Arthur_Overcoat",
+        "Mat_Char_Arthur_Skin",
+        "Mat_Char_Arthur_Teeth"
+    ],
+    "isStatic": false,
+    "generateLightmapUv2": false,
+    "licenseSource": "CC0-1.0 + ProjectOriginal",
+    "budgetExceptionReason": "",
+    "verifiedUtc": "2026-12-14T04:26:55.9153610Z"
 }

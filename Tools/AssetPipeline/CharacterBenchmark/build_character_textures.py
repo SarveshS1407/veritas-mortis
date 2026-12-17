@@ -91,13 +91,17 @@ def build_skin_maps(manifest: dict, license_manifest: Path):
     g_tzone = zones[:, :, 1]
     b_fatigue = zones[:, :, 2]
 
-    # 1. Gamma-calibrated weathered skin tone: slightly richer & less pale/flat than raw MakeHuman diffuse
+    # 1. Gamma-calibrated weathered skin tone with subtle warm cheek/ear/nose vascular depth
     luma = 0.299 * base_rgb[:, :, 0] + 0.587 * base_rgb[:, :, 1] + 0.114 * base_rgb[:, :, 2]
-    albedo = luma[:, :, None] * 0.14 + base_rgb * 0.86
-    # Subtle warm/cinematic grade (slight darkening so Gamma tungsten highlights never blow out)
-    albedo[:, :, 0] *= 0.90
-    albedo[:, :, 1] *= 0.87
-    albedo[:, :, 2] *= 0.84
+    albedo = luma[:, :, None] * 0.12 + base_rgb * 0.88
+    albedo[:, :, 0] *= 0.92
+    albedo[:, :, 1] *= 0.86
+    albedo[:, :, 2] *= 0.82
+    # Subtle warm sub-dermal hemoglobin richness in T-zone/nose/lips/eyelids (G zone)
+    warm_mask = (g_tzone * 0.14)[:, :, None]
+    albedo[:, :, 0] = np.clip(albedo[:, :, 0] * (1.0 + warm_mask[:, :, 0] * 0.45), 0.0, 1.0)
+    albedo[:, :, 1] = np.clip(albedo[:, :, 1] * (1.0 - warm_mask[:, :, 0] * 0.10), 0.0, 1.0)
+    albedo[:, :, 2] = np.clip(albedo[:, :, 2] * (1.0 - warm_mask[:, :, 0] * 0.18), 0.0, 1.0)
 
     # Natural skin micro-mottling (sub-dermal hemoglobin/melanin variation)
     mottle_coarse = _rng_noise(size // 4, size // 4, seed=101, blur_sigma=3.5)
@@ -108,41 +112,39 @@ def build_skin_maps(manifest: dict, license_manifest: Path):
     albedo[:, :, 2] *= (0.96 + 0.06 * (1.0 - mottle_coarse))
 
     # 2. Tired dark under-eye circles & mild orbital hollowing (B zone)
-    fatigue_tint = np.array([0.74, 0.70, 0.75], dtype=np.float32)
-    f_mask = (b_fatigue * 0.65)[:, :, None]
+    fatigue_tint = np.array([0.68, 0.65, 0.71], dtype=np.float32)
+    f_mask = (b_fatigue * 0.72)[:, :, None]
     albedo = albedo * (1.0 - f_mask) + (albedo * fatigue_tint) * f_mask
 
-    # 3. 5-o'clock beard stubble (R zone): soft cool shadow + high-frequency follicle speckles
+    # 3. Seasoned 2-day detective stubble (R zone): cool slate-charcoal jaw shadow + crisp follicle speckles
     follicles = _rng_noise(size, size, seed=207, blur_sigma=0.35)
-    follicle_dots = np.clip((follicles - 0.62) / 0.38, 0.0, 1.0)
-    # Soft bluish-charcoal beard shadow under the jaw/cheeks/upper lip
-    stubble_shadow = np.array([0.74, 0.73, 0.76], dtype=np.float32)
-    s_soft = (r_stubble * 0.42)[:, :, None]
+    follicle_dots = np.clip((follicles - 0.58) / 0.42, 0.0, 1.0)
+    stubble_shadow = np.array([0.70, 0.69, 0.73], dtype=np.float32)
+    s_soft = (r_stubble * 0.50)[:, :, None]
     albedo = albedo * (1.0 - s_soft) + (albedo * stubble_shadow) * s_soft
-    # Individual dark-brown / occasional silver stubble hairs
-    hair_dark = np.array([0.14, 0.12, 0.11], dtype=np.float32)
-    s_dots = (r_stubble * follicle_dots * 0.58)[:, :, None]
+    hair_dark = np.array([0.13, 0.11, 0.10], dtype=np.float32)
+    s_dots = (r_stubble * follicle_dots * 0.68)[:, :, None]
     albedo = albedo * (1.0 - s_dots) + hair_dark * s_dots
 
     # 4. Subtle cavity/AO darkening in nostrils, ear folds, eyelids, nasolabial creases
-    ao_factor = np.clip(0.76 + 0.24 * ao, 0.68, 1.0)[:, :, None]
+    ao_factor = np.clip(0.74 + 0.26 * ao, 0.65, 1.0)[:, :, None]
     albedo = np.clip(albedo * ao_factor, 0.0, 1.0)
 
     # 5. Skin pore + stubble micro-normal blended onto Cycles-baked facial sculpt normal
-    pore_h = _rng_noise(size, size, seed=303, blur_sigma=0.8) * 0.65 + _rng_noise(size, size, seed=304, blur_sigma=2.2) * 0.35
-    pore_h += r_stubble * follicle_dots * 0.45
-    pore_nrm = _height_to_normal(pore_h, strength=1.85)
-    final_nrm = _blend_normals_rnm(sculpt_nrm, pore_nrm, detail_weight=0.40)
+    pore_h = _rng_noise(size, size, seed=303, blur_sigma=0.75) * 0.65 + _rng_noise(size, size, seed=304, blur_sigma=2.0) * 0.35
+    pore_h += r_stubble * follicle_dots * 0.62
+    pore_nrm = _height_to_normal(pore_h, strength=2.15)
+    final_nrm = _blend_normals_rnm(sculpt_nrm, pore_nrm, detail_weight=0.46)
 
-    # 6. Anatomically zoned Roughness (inverted to Smoothness by pbr_pack_unity):
-    #    - Base cheeks/neck: roughness ~0.68 (smoothness 0.32)
-    #    - Forehead T-zone / nose / eyelids / lips (G zone): roughness ~0.44-0.52 (smoothness 0.48-0.56)
-    #    - Stubble zone (R zone): roughness ~0.78-0.84 (smoothness 0.16-0.22)
-    rough = np.full((size, size), 0.68, dtype=np.float32)
-    rough -= g_tzone * 0.22
-    rough += r_stubble * 0.14
+    # 6. Realistic Photographic Matte-Satin Human Skin Roughness (eliminates plastic mannequin sheen in Gamma!)
+    #    - Base cheeks/neck: roughness ~0.78 (smoothness 0.22)
+    #    - Forehead T-zone / nose / eyelids / lips (G zone): roughness ~0.62-0.66 (smoothness 0.34-0.38)
+    #    - Stubble zone (R zone): roughness ~0.86-0.91 (smoothness 0.09-0.14)
+    rough = np.full((size, size), 0.78, dtype=np.float32)
+    rough -= g_tzone * 0.14
+    rough += r_stubble * 0.11
     rough += (mottle_fine - 0.5) * 0.08
-    rough = np.clip(rough, 0.40, 0.88)
+    rough = np.clip(rough, 0.58, 0.92)
 
     albedo_tmp = TMP_DIR / "skin_albedo.png"
     nrm_tmp = TMP_DIR / "skin_nrm.png"
@@ -173,15 +175,22 @@ def build_skin_maps(manifest: dict, license_manifest: Path):
 
 def build_eyes_hair_teeth_maps(manifest: dict, license_manifest: Path):
     """Packs realistic steel-grey eyes, noir charcoal-brown hair cards, brows, lashes, and aged enamel teeth."""
-    # 1. Eyes (512x512 — deepened steel-grey iris contrast, natural warm-shadowed sclera so eyes look deeply lifelike)
+    # 1. Eyes (512x512 — crisp natural ivory sclera with deepened steel-grey iris & limbal ring)
     eye_src = Path(manifest["mpfb_source_textures"]["eye_diffuse"])
     eye_img = Image.open(eye_src).convert("RGB").resize((512, 512), Image.Resampling.LANCZOS)
     eye_arr = np.asarray(eye_img, dtype=np.float32) / 255.0
-    # Slightly deepen sclera & enhance iris/pupil richness so eyes never look pale or washed out in Gamma
-    eye_arr = np.power(np.clip(eye_arr, 0.0, 1.0), 1.28)
-    eye_arr[:, :, 0] *= 0.90
-    eye_arr[:, :, 1] *= 0.87
-    eye_arr[:, :, 2] *= 0.86
+    yy_e, xx_e = np.mgrid[0:512, 0:512].astype(np.float32)
+    # Distance to the two MakeHuman eye iris centers in 512x512 atlas
+    d1 = np.sqrt((xx_e - 361.0) ** 2 + (yy_e - 152.0) ** 2)
+    d2 = np.sqrt((xx_e - 152.0) ** 2 + (yy_e - 361.0) ** 2)
+    d_iris = np.minimum(d1, d2)
+    iris_mask = np.clip(1.0 - (d_iris - 54.0) / 10.0, 0.0, 1.0)
+    limbal_ring = np.exp(-((d_iris - 56.0) / 6.5) ** 2)
+    # Clean warm ivory sclera outside iris; deeper steel-grey iris + crisp dark limbal ring inside
+    sclera = np.clip(eye_arr * np.array([1.06, 1.04, 1.02], dtype=np.float32), 0.0, 0.94)
+    iris_deep = np.power(np.clip(eye_arr, 0.0, 1.0), 1.32) * np.array([0.82, 0.88, 0.94], dtype=np.float32)
+    eye_arr = sclera * (1.0 - iris_mask[:, :, None]) + iris_deep * iris_mask[:, :, None]
+    eye_arr *= (1.0 - 0.34 * limbal_ring[:, :, None])
     eye_tmp = TMP_DIR / "eye_albedo.png"
     Image.fromarray((np.clip(eye_arr, 0.0, 1.0) * 255.0).astype(np.uint8)).save(eye_tmp)
     pack_unity_standard_pbr(
@@ -198,47 +207,55 @@ def build_eyes_hair_teeth_maps(manifest: dict, license_manifest: Path):
         license_id="CC0-1.0",
     )
 
-    # 2. Hair (1024x1024 RGBA alpha-cutout + normal + ms)
+    # 2. Hair (1024x1024 RGBA alpha-cutout + strand-derived OpenGL normal + ms for short04 swept noir hairstyle!)
     hair_src = Path(manifest["mpfb_source_textures"]["hair_diffuse"])
-    hair_nrm = Path(manifest["mpfb_source_textures"]["hair_normal"])
+    hair_nrm_str = manifest["mpfb_source_textures"].get("hair_normal", "")
     h_rgba = Image.open(hair_src).convert("RGBA").resize((1024, 1024), Image.Resampling.LANCZOS)
     h_arr = np.asarray(h_rgba, dtype=np.float32)
-    # Dark noir charcoal-espresso brown with subtle silver strand variation
+    # Dark noir charcoal-espresso brown with subtle natural strand tonal depth & weathered silver hint
     luma = (0.299 * h_arr[:, :, 0] + 0.587 * h_arr[:, :, 1] + 0.114 * h_arr[:, :, 2]) / 255.0
-    h_arr[:, :, 0] = np.clip(luma * 92.0 + 14.0, 0, 255)
-    h_arr[:, :, 1] = np.clip(luma * 76.0 + 11.0, 0, 255)
-    h_arr[:, :, 2] = np.clip(luma * 64.0 + 10.0, 0, 255)
-    # Save RGBA directly to TEX_OUT_DIR so Unity preserves alpha channel for Cutout hair cards!
+    luma_c = np.clip((luma - 0.18) * 1.45 + 0.22, 0.05, 1.0)
+    h_arr[:, :, 0] = np.clip(luma_c * 96.0 + 16.0, 0, 255)
+    h_arr[:, :, 1] = np.clip(luma_c * 78.0 + 13.0, 0, 255)
+    h_arr[:, :, 2] = np.clip(luma_c * 66.0 + 11.0, 0, 255)
+    alpha_soft = Image.fromarray(h_arr[:, :, 3].astype(np.uint8), mode="L").filter(ImageFilter.GaussianBlur(radius=0.9))
+    h_arr[:, :, 3] = np.asarray(alpha_soft, dtype=np.float32)
     hair_albedo_out = TEX_OUT_DIR / "tex_char_arthur_hair_albedo.png"
     Image.fromarray(h_arr.astype(np.uint8), mode="RGBA").save(hair_albedo_out, optimize=True)
-    # Pack normal & ms via pbr_pack_unity into temp, then copy _nrm and _ms (preserving RGBA albedo)
-    h_nrm_img = Image.open(hair_nrm).convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS)
-    h_nrm_img.save(TEX_OUT_DIR / "tex_char_arthur_hair_nrm.png", optimize=True)
-    # Hair smoothness ~0.34 with subtle strand variation
-    h_smooth = np.clip((0.28 + 0.14 * luma) * 255.0, 40, 130).astype(np.uint8)
+    # Pack normal & ms at 512x512 (derive crisp strand normal from short04 luminance if no source normal exists)
+    if hair_nrm_str and Path(hair_nrm_str).exists():
+        h_nrm_img = Image.open(hair_nrm_str).convert("RGB").resize((512, 512), Image.Resampling.LANCZOS)
+        h_nrm_img.save(TEX_OUT_DIR / "tex_char_arthur_hair_nrm.png", optimize=True)
+    else:
+        strand_nrm = _height_to_normal(luma_c[::2, ::2], strength=2.6)
+        Image.fromarray(strand_nrm, mode="RGB").save(TEX_OUT_DIR / "tex_char_arthur_hair_nrm.png", optimize=True)
+    h_smooth = np.clip((0.20 + 0.14 * luma_c[::2, ::2]) * 255.0, 32, 108).astype(np.uint8)
     h_zero = np.zeros_like(h_smooth)
     Image.fromarray(np.stack([h_zero, h_zero, h_zero, h_smooth], axis=-1), mode="RGBA").save(
         TEX_OUT_DIR / "tex_char_arthur_hair_ms.png", optimize=True
     )
 
-    # 3. Eyebrows (eyebrow001 — natural masculine brow) & subtle male Eyelashes (softened alpha)
+    # 3. Unified Eyebrows (left half u=0..0.5) + Softened Male Eyelashes (right half u=0.5..1.0) in ONE 512x512 atlas!
     brows_src = Path(manifest["mpfb_source_textures"]["brows_diffuse"])
-    bim = Image.open(brows_src).convert("RGBA").resize((512, 512), Image.Resampling.LANCZOS)
+    bim = Image.open(brows_src).convert("RGBA").resize((256, 512), Image.Resampling.LANCZOS)
     barr = np.asarray(bim, dtype=np.float32)
     barr[:, :, 0] *= 0.48
     barr[:, :, 1] *= 0.42
     barr[:, :, 2] *= 0.37
     barr[:, :, 3] *= 0.85
-    Image.fromarray(np.clip(barr, 0, 255).astype(np.uint8), mode="RGBA").save(TEX_OUT_DIR / "tex_char_arthur_brows_albedo.png", optimize=True)
 
     lashes_src = Path(manifest["mpfb_source_textures"]["lashes_diffuse"])
-    lim = Image.open(lashes_src).convert("RGBA").resize((512, 512), Image.Resampling.LANCZOS)
+    lim = Image.open(lashes_src).convert("RGBA").resize((256, 512), Image.Resampling.LANCZOS)
     larr = np.asarray(lim, dtype=np.float32)
-    larr[:, :, 0] *= 0.38
-    larr[:, :, 1] *= 0.34
-    larr[:, :, 2] *= 0.30
-    larr[:, :, 3] *= 0.50  # subtle natural male lashes, not heavy mascara
-    Image.fromarray(np.clip(larr, 0, 255).astype(np.uint8), mode="RGBA").save(TEX_OUT_DIR / "tex_char_arthur_lashes_albedo.png", optimize=True)
+    larr[:, :, 0] *= 0.36
+    larr[:, :, 1] *= 0.32
+    larr[:, :, 2] *= 0.28
+    larr[:, :, 3] *= 0.45
+
+    atlas = np.zeros((512, 512, 4), dtype=np.uint8)
+    atlas[:, :256, :] = np.clip(barr, 0, 255).astype(np.uint8)
+    atlas[:, 256:, :] = np.clip(larr, 0, 255).astype(np.uint8)
+    Image.fromarray(atlas, mode="RGBA").save(TEX_OUT_DIR / "tex_char_arthur_brows_albedo.png", optimize=True)
 
     # 4. Teeth (512x512 toned ivory enamel)
     teeth_src = Path(manifest["mpfb_source_textures"]["teeth_diffuse"])
@@ -269,36 +286,38 @@ def build_garment_pbr_maps(manifest: dict, license_manifest: Path):
     wool_lib_nrm = MAT_LIB_DIR / "Other/tex_other_victorian_upholstery_nrm.png"
     leather_lib_nrm = MAT_LIB_DIR / "Other/tex_other_aged_leather_nrm.png"
 
-    # 1. Outfit A: Dark Charcoal-Olive Heavy Wool Overcoat + Shirt Collar + Oxblood Tie + Trousers (2048x2048 UV atlas)
-    s_coat = 2048
+    # 1. Outfit A: Dark Charcoal-Olive Heavy Wool Overcoat + Shirt Collar + Oxblood Tie + Trousers (1024x1024 lean VRAM!)
+    # FIXES AUDIT DEFECT #1: Uses exact blue-dominant tie UV bounds x=[0.34..0.56], y=[0.05..0.29] -> ZERO red patch on coat back!
+    s_coat = 1024
     suit_a_src = Path(manifest["mpfb_source_textures"]["suit_a_diffuse"])
     sa_rgb = np.asarray(Image.open(suit_a_src).convert("RGB").resize((s_coat, s_coat), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
-    # Detect bright shirt collar/cuffs (high luma), striped blue tie (top-left x~[220..360], y~[100..360]), vs dark wool suit
     luma_a = 0.299 * sa_rgb[:, :, 0] + 0.587 * sa_rgb[:, :, 1] + 0.114 * sa_rgb[:, :, 2]
     is_shirt_a = (luma_a > 0.62)
     yy_a, xx_a = np.mgrid[0:s_coat, 0:s_coat].astype(np.float32)
-    is_tie_a = (xx_a > 0.10 * s_coat) & (xx_a < 0.19 * s_coat) & (yy_a > 0.06 * s_coat) & (yy_a < 0.22 * s_coat) & (luma_a > 0.16) & (~is_shirt_a)
+    # Exact verified blue-striped necktie island (zero overlap with overcoat back!)
+    is_tie_a = (
+        (xx_a >= 0.34 * s_coat) & (xx_a <= 0.56 * s_coat)
+        & (yy_a >= 0.05 * s_coat) & (yy_a <= 0.29 * s_coat)
+        & ((sa_rgb[:, :, 2] - sa_rgb[:, :, 0]) > 0.020)
+    )
 
-    # Subtle herringbone wool modulation on coat/trousers
-    band = ((xx_a // 10) % 2) * 2.0 - 1.0
-    herring = 0.5 + 0.5 * np.sin((xx_a * 0.55 * band + yy_a * 0.55) * 1.0)
+    band = ((xx_a // 6) % 2) * 2.0 - 1.0
+    herring = 0.5 + 0.5 * np.sin((xx_a * 0.90 * band + yy_a * 0.90) * 1.0)
     coat_out = sa_rgb.copy()
-    # Grade dark suit wool -> rich dark charcoal-olive heavy detective overcoat (#282C28)
     wool_mask = (~is_shirt_a) & (~is_tie_a)
-    w_mod = 0.88 + 0.22 * herring
+    w_mod = 0.90 + 0.18 * herring
     coat_out[:, :, 0] = np.where(wool_mask, np.clip(sa_rgb[:, :, 0] * 0.72 * w_mod + 0.03, 0.03, 0.35), coat_out[:, :, 0])
     coat_out[:, :, 1] = np.where(wool_mask, np.clip(sa_rgb[:, :, 1] * 0.76 * w_mod + 0.035, 0.03, 0.36), coat_out[:, :, 1])
     coat_out[:, :, 2] = np.where(wool_mask, np.clip(sa_rgb[:, :, 2] * 0.70 * w_mod + 0.028, 0.03, 0.34), coat_out[:, :, 2])
-    # Tone shirt collar/cuffs to warm parchment so never blown out in Gamma
     coat_out[:, :, 0] = np.where(is_shirt_a, np.clip(sa_rgb[:, :, 0] * 0.84, 0.5, 0.82), coat_out[:, :, 0])
     coat_out[:, :, 1] = np.where(is_shirt_a, np.clip(sa_rgb[:, :, 1] * 0.81, 0.48, 0.79), coat_out[:, :, 1])
     coat_out[:, :, 2] = np.where(is_shirt_a, np.clip(sa_rgb[:, :, 2] * 0.75, 0.44, 0.74), coat_out[:, :, 2])
-    # Grade tie to deep muted noir oxblood crimson
-    coat_out[:, :, 0] = np.where(is_tie_a, np.clip(luma_a * 0.75 + 0.08, 0.08, 0.38), coat_out[:, :, 0])
-    coat_out[:, :, 1] = np.where(is_tie_a, np.clip(luma_a * 0.18 + 0.02, 0.02, 0.12), coat_out[:, :, 1])
-    coat_out[:, :, 2] = np.where(is_tie_a, np.clip(luma_a * 0.20 + 0.02, 0.02, 0.14), coat_out[:, :, 2])
+    # Grade actual necktie to deep muted noir oxblood crimson with subtle diagonal stripe preserved
+    coat_out[:, :, 0] = np.where(is_tie_a, np.clip(luma_a * 0.65 + 0.09, 0.08, 0.36), coat_out[:, :, 0])
+    coat_out[:, :, 1] = np.where(is_tie_a, np.clip(luma_a * 0.16 + 0.02, 0.02, 0.11), coat_out[:, :, 1])
+    coat_out[:, :, 2] = np.where(is_tie_a, np.clip(luma_a * 0.18 + 0.02, 0.02, 0.13), coat_out[:, :, 2])
 
-    coat_nrm = _tile_image(wool_lib_nrm, 1024, repeats=4) if wool_lib_nrm.exists() else _height_to_normal(herring[::2, ::2], strength=1.6)
+    coat_nrm = _tile_image(wool_lib_nrm, s_coat, repeats=4) if wool_lib_nrm.exists() else _height_to_normal(herring, strength=1.5)
     coat_rough = np.where(is_tie_a, 0.50, np.where(is_shirt_a, 0.80, 0.85)).astype(np.float32)
 
     Image.fromarray((coat_out * 255).astype(np.uint8)).save(TMP_DIR / "coat_albedo.png")
@@ -311,7 +330,7 @@ def build_garment_pbr_maps(manifest: dict, license_manifest: Path):
         normal_path=TMP_DIR / "coat_nrm.png",
         roughness_path=TMP_DIR / "coat_rough.png",
         default_metallic=0.0,
-        max_size=2048,
+        max_size=1024,
         license_manifest_path=license_manifest,
         source_provider="MakeHuman Community (male_elegantsuit01 CC0) + Sub-Stage 1B CC0 Upholstery Normal",
         source_asset_id="arthur_overcoat_suit_atlas",
@@ -348,8 +367,8 @@ def build_garment_pbr_maps(manifest: dict, license_manifest: Path):
         license_id="CC0-1.0",
     )
 
-    # 3. Outfit B: Rolled-Sleeve Aged Parchment Shirt + Dark Charcoal Trousers (2048x2048 from male_casualsuit01 + native baked Normal & AO!)
-    s_sh = 2048
+    # 3. Outfit B: Rolled-Sleeve Aged Parchment Shirt + Dark Charcoal Trousers (1024x1024 lean VRAM + native baked Normal & AO!)
+    s_sh = 1024
     suit_b_src = Path(manifest["mpfb_source_textures"]["suit_b_diffuse"])
     suit_b_nrm = Path(manifest["mpfb_source_textures"]["suit_b_normal"])
     suit_b_ao = Path(manifest["mpfb_source_textures"]["suit_b_ao"])
@@ -392,7 +411,7 @@ def build_garment_pbr_maps(manifest: dict, license_manifest: Path):
         ao_path=TMP_DIR / "shirt_ao.png",
         default_metallic=0.0,
         default_roughness=0.82,
-        max_size=2048,
+        max_size=1024,
         license_manifest_path=license_manifest,
         source_provider="MakeHuman Community (male_casualsuit01 CC0) + Project Noir Grade",
         source_asset_id="arthur_indoor_shirt_trousers",

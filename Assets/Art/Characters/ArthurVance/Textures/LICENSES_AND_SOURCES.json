@@ -13,12 +13,12 @@
         "metallic_smoothness": "tex_char_arthur_skin_ms.png",
         "ao": "tex_char_arthur_skin_ao.png"
       },
-      "source_provider": "MakeHuman Community (MPFB2 System Assets) + Project Sculpt/Bake",
-      "source_asset_id": "middleage_caucasian_male + arthur_vance_sculpt",
+      "source_provider": "MakeHuman Community (MPFB2 CC0) + Project Stage 3 (v5) Sculpt/Bake",
+      "source_asset_id": "arthur_vance_v5_skin_2k",
       "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
       "license": "CC0-1.0",
       "budget_exception": null,
-      "packed_utc": "2026-12-10T12:31:04.176478+00:00"
+      "packed_utc": "2026-12-12T07:13:50.700658+00:00"
     },
     "tex_char_arthur_eyes": {
       "prefix": "tex_char_arthur_eyes",
@@ -31,12 +31,12 @@
         "albedo": "tex_char_arthur_eyes_albedo.png",
         "metallic_smoothness": "tex_char_arthur_eyes_ms.png"
       },
-      "source_provider": "MakeHuman Community (MPFB2 System Assets)",
-      "source_asset_id": "eyes/grey_eye",
+      "source_provider": "MakeHuman Community (CC0) + Project v4 Iris Stroma Detail",
+      "source_asset_id": "arthur_vance_v4_eyes",
       "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
       "license": "CC0-1.0",
       "budget_exception": null,
-      "packed_utc": "2026-12-10T12:31:04.361414+00:00"
+      "packed_utc": "2026-12-10T17:16:20.790209+00:00"
     },
     "tex_char_arthur_teeth": {
       "prefix": "tex_char_arthur_teeth",
@@ -54,13 +54,13 @@
       "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
       "license": "CC0-1.0",
       "budget_exception": null,
-      "packed_utc": "2026-12-10T12:31:06.138813+00:00"
+      "packed_utc": "2026-12-10T15:15:18.757730+00:00"
     },
     "tex_char_arthur_overcoat": {
       "prefix": "tex_char_arthur_overcoat",
       "resolution": [
-        2048,
-        2048
+        1024,
+        1024
       ],
       "normal_input_format": "opengl",
       "outputs": {
@@ -68,12 +68,12 @@
         "normal": "tex_char_arthur_overcoat_nrm.png",
         "metallic_smoothness": "tex_char_arthur_overcoat_ms.png"
       },
-      "source_provider": "MakeHuman Community (male_elegantsuit01 CC0) + Sub-Stage 1B CC0 Upholstery Normal",
-      "source_asset_id": "arthur_overcoat_suit_atlas",
+      "source_provider": "MakeHuman (CC0) + Stage 3 Fine Wool Twill",
+      "source_asset_id": "arthur_vance_v5_overcoat",
       "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
       "license": "CC0-1.0",
       "budget_exception": null,
-      "packed_utc": "2026-12-10T12:31:10.459976+00:00"
+      "packed_utc": "2026-12-12T07:13:54.218384+00:00"
     },
     "tex_char_arthur_waistcoat": {
       "prefix": "tex_char_arthur_waistcoat",
@@ -87,18 +87,18 @@
         "normal": "tex_char_arthur_waistcoat_nrm.png",
         "metallic_smoothness": "tex_char_arthur_waistcoat_ms.png"
       },
-      "source_provider": "Project Procedural Tweed + Sub-Stage 1B CC0 Upholstery Normal",
-      "source_asset_id": "arthur_waistcoat_tweed",
-      "source_url": "local://Assets/Art/Materials/Library/Other/tex_other_victorian_upholstery_nrm.png",
+      "source_provider": "Project Stage 3 Fine Herringbone Suiting",
+      "source_asset_id": "arthur_vance_v5_waistcoat",
+      "source_url": "procedural://veritas-mortis/stage3",
       "license": "CC0-1.0",
       "budget_exception": null,
-      "packed_utc": "2026-12-10T12:31:11.809725+00:00"
+      "packed_utc": "2026-12-12T07:13:55.802683+00:00"
     },
     "tex_char_arthur_shirt": {
       "prefix": "tex_char_arthur_shirt",
       "resolution": [
-        2048,
-        2048
+        1024,
+        1024
       ],
       "normal_input_format": "opengl",
       "outputs": {
@@ -112,7 +112,7 @@
       "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
       "license": "CC0-1.0",
       "budget_exception": null,
-      "packed_utc": "2026-12-10T12:31:14.761050+00:00"
+      "packed_utc": "2026-12-10T15:15:21.888284+00:00"
     },
     "tex_char_arthur_tie": {
       "prefix": "tex_char_arthur_tie",
@@ -131,7 +131,7 @@
       "source_url": "ProjectOriginal",
       "license": "CC0-1.0",
       "budget_exception": null,
-      "packed_utc": "2026-12-10T12:31:14.793944+00:00"
+      "packed_utc": "2026-12-10T15:15:21.921218+00:00"
     },
     "tex_char_arthur_trousers": {
       "prefix": "tex_char_arthur_trousers",
@@ -164,12 +164,12 @@
         "normal": "tex_char_arthur_leather_nrm.png",
         "metallic_smoothness": "tex_char_arthur_leather_ms.png"
       },
-      "source_provider": "MakeHuman Community (shoes01 CC0) + Sub-Stage 1B CC0 Aged Leather Normal",
-      "source_asset_id": "arthur_weathered_leather_brogues",
-      "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "source_provider": "Project Stage 3 Burnished Calfskin & Antique Brass",
+      "source_asset_id": "arthur_vance_v5_leather",
+      "source_url": "procedural://veritas-mortis/stage3",
       "license": "CC0-1.0",
       "budget_exception": null,
-      "packed_utc": "2026-12-10T12:31:15.776665+00:00"
+      "packed_utc": "2026-12-12T07:13:58.209644+00:00"
     }
   }
 }

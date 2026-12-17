@@ -684,20 +684,19 @@ MonoBehaviour:
     budgetExceptionReason: 
     verifiedUtc: 2026-12-10T11:24:37.1118740Z
   - assetId: SM_VM_Furn_Armchair_Wingback
-    displayName: Victorian Tufted Leather Wingback Armchair
+    displayName: Victorian Leather Wingback Armchair
     category: hero
     sourceTool: blender
     environmentFamilies:
     - VictorianMansion
     roomTags:
     - Study
-    - Library
-    - Bedroom
+    - Parlor
     modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Armchair_Wingback.glb
     prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Armchair_Wingback.prefab
     prefabGuid: c625c6a86286e49658057b9f690edc0e
-    boundsSizeMeters: {x: 0.88, y: 1.1099999, z: 0.72395444}
-    triCountLod0: 1604
+    boundsSizeMeters: {x: 0.92386127, y: 1.135, z: 0.83652914}
+    triCountLod0: 3760
     lodCount: 3
     colliderMode: convex
     materialIds:
@@ -707,11 +706,11 @@ MonoBehaviour:
     hasLightmapUv2: 1
     licenseSource: ProjectOriginal
     budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T11:24:37.1796930Z
+    verifiedUtc: 2026-12-10T13:30:25.9030720Z
   - assetId: SM_VM_Furn_Bookshelf_Grand
-    displayName: Victorian Grand Library Bookshelf (2.65m)
+    displayName: Grand Victorian Carved Walnut Bookshelf
     category: hero
-    sourceTool: sculta
+    sourceTool: blender
     environmentFamilies:
     - VictorianMansion
     roomTags:
@@ -720,63 +719,62 @@ MonoBehaviour:
     modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Bookshelf_Grand.glb
     prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Bookshelf_Grand.prefab
     prefabGuid: 54d2c5a60dc1f46c784d440b1fd08029
-    boundsSizeMeters: {x: 1.48, y: 2.65, z: 0.5}
-    triCountLod0: 2248
+    boundsSizeMeters: {x: 1.46, y: 2.535, z: 0.54}
+    triCountLod0: 10936
     lodCount: 3
     colliderMode: box
     materialIds:
+    - Mat_Wood_DarkVictorianHardwood
     - Mat_Other_AgedLeather
     - Mat_Other_VictorianUpholstery
-    - Mat_Wood_AgedOak
     - Mat_Wood_Mahogany
-    - Mat_Wood_DarkVictorianHardwood
+    - Mat_Other_AgedPorcelain
     - Mat_Metal_AntiqueBrass
     hasLightmapUv2: 1
     licenseSource: ProjectOriginal
     budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T11:24:37.4007560Z
+    verifiedUtc: 2026-12-10T15:08:07.1144780Z
   - assetId: SM_VM_Furn_Cabinet_Curio
-    displayName: Victorian Glass-Fronted Curio Cabinet
-    category: hero
-    sourceTool: sculta
-    environmentFamilies:
-    - VictorianMansion
-    roomTags:
-    - Study
-    - Library
-    - EntranceHall
-    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Cabinet_Curio.glb
-    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Cabinet_Curio.prefab
-    prefabGuid: ef40c920a77ef4a3e8007455009d6132
-    boundsSizeMeters: {x: 1.12, y: 1.9199998, z: 0.52}
-    triCountLod0: 2256
-    lodCount: 3
-    colliderMode: box
-    materialIds:
-    - Mat_Other_VictorianUpholstery
-    - Mat_Wood_DarkVictorianHardwood
-    - Mat_Other_AntiqueGlass
-    - Mat_Metal_AntiqueBrass
-    - Mat_Wood_Mahogany
-    hasLightmapUv2: 1
-    licenseSource: ProjectOriginal
-    budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T11:24:37.6133810Z
-  - assetId: SM_VM_Furn_Fireplace_Victorian
-    displayName: Victorian Dark Marble & Mahogany Fireplace
+    displayName: Victorian Mahogany Glass-Front Curio Cabinet
     category: hero
     sourceTool: blender
     environmentFamilies:
     - VictorianMansion
     roomTags:
     - Study
-    - Library
-    - EntranceHall
+    - Parlor
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Cabinet_Curio.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Cabinet_Curio.prefab
+    prefabGuid: ef40c920a77ef4a3e8007455009d6132
+    boundsSizeMeters: {x: 1.18, y: 1.9025, z: 0.53}
+    triCountLod0: 3280
+    lodCount: 3
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_Mahogany
+    - Mat_Other_AntiqueGlass
+    - Mat_Other_AgedPorcelain
+    - Mat_Other_AgedLeather
+    - Mat_Metal_AntiqueBrass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T15:08:07.2235600Z
+  - assetId: SM_VM_Furn_Fireplace_Victorian
+    displayName: Grand Victorian Marble Fireplace with Tool Set
+    category: hero
+    sourceTool: blender
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Hall
+    - Parlor
     modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Fireplace_Victorian.glb
     prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Fireplace_Victorian.prefab
     prefabGuid: 009f3739c5b814cb883103ac7942157f
-    boundsSizeMeters: {x: 1.92, y: 1.5150001, z: 0.70000005}
-    triCountLod0: 1524
+    boundsSizeMeters: {x: 1.96, y: 1.5149999, z: 0.755}
+    triCountLod0: 3940
     lodCount: 3
     colliderMode: convex
     materialIds:
@@ -788,7 +786,7 @@ MonoBehaviour:
     hasLightmapUv2: 1
     licenseSource: ProjectOriginal
     budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T11:24:37.8260800Z
+    verifiedUtc: 2026-12-10T15:21:11.9972440Z
   - assetId: SM_VM_Furn_SideTable_Occasional
     displayName: Victorian Turned-Leg Side Table
     category: prop
@@ -816,110 +814,105 @@ MonoBehaviour:
     budgetExceptionReason: 
     verifiedUtc: 2026-12-10T11:24:37.9869870Z
   - assetId: SM_VM_Furn_WallClock_Regulator
-    displayName: Victorian Pendulum Regulator Wall Clock
+    displayName: Victorian Mahogany Regulator Wall Clock
+    category: prop
+    sourceTool: blender
+    environmentFamilies:
+    - VictorianMansion
+    roomTags:
+    - Study
+    - Hall
+    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_WallClock_Regulator.glb
+    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_WallClock_Regulator.prefab
+    prefabGuid: 60e77e1dda88540a391dd05c43e4f06b
+    boundsSizeMeters: {x: 0.4, y: 1.02, z: 0.16499999}
+    triCountLod0: 940
+    lodCount: 3
+    colliderMode: box
+    materialIds:
+    - Mat_Wood_Mahogany
+    - Mat_Other_ClockDial
+    - Mat_Metal_AntiqueBrass
+    - Mat_Other_AntiqueGlass
+    hasLightmapUv2: 1
+    licenseSource: ProjectOriginal
+    budgetExceptionReason: 
+    verifiedUtc: 2026-12-10T15:08:07.5953370Z
+  - assetId: SM_VM_Furn_WritingDesk_Victorian
+    displayName: Victorian Pedestal Detective Writing Desk
     category: hero
     sourceTool: blender
     environmentFamilies:
     - VictorianMansion
     roomTags:
     - Study
-    - EntranceHall
-    - Corridor
-    modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_WallClock_Regulator.glb
-    prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_WallClock_Regulator.prefab
-    prefabGuid: 60e77e1dda88540a391dd05c43e4f06b
-    boundsSizeMeters: {x: 0.38, y: 0.95, z: 0.1695}
-    triCountLod0: 936
-    lodCount: 3
-    colliderMode: box
-    materialIds:
-    - Mat_Wood_Mahogany
-    - Mat_Metal_AntiqueBrass
-    - Mat_Other_AgedPorcelain
-    - Mat_Wood_DarkVictorianHardwood
-    - Mat_Other_AntiqueGlass
-    hasLightmapUv2: 1
-    licenseSource: ProjectOriginal
-    budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T11:24:38.0547110Z
-  - assetId: SM_VM_Furn_WritingDesk_Victorian
-    displayName: Victorian Pedestal Detective Writing Desk
-    category: hero
-    sourceTool: sculta
-    environmentFamilies:
-    - VictorianMansion
-    roomTags:
-    - Study
-    - Library
     modelAssetPath: Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_WritingDesk_Victorian.glb
     prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_WritingDesk_Victorian.prefab
     prefabGuid: 90fa0f5e52f2f45b88b0a3ce686ca786
-    boundsSizeMeters: {x: 1.64, y: 0.8299999, z: 0.86}
-    triCountLod0: 756
+    boundsSizeMeters: {x: 1.58, y: 0.855, z: 0.84}
+    triCountLod0: 3612
     lodCount: 3
-    colliderMode: convex
+    colliderMode: box
     materialIds:
-    - Mat_Wood_Mahogany
     - Mat_Wood_DarkVictorianHardwood
-    - Mat_Metal_AntiqueBrass
     - Mat_Other_AgedLeather
+    - Mat_Metal_AntiqueBrass
     hasLightmapUv2: 1
     licenseSource: ProjectOriginal
     budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T11:24:38.2594810Z
+    verifiedUtc: 2026-12-10T15:08:07.3052450Z
   - assetId: SM_VM_Prop_BooksAndPapers
-    displayName: Victorian Leather Books & Detective Notes Stack
-    category: small
-    sourceTool: sculta
+    displayName: Forensic Dossier, Reference Books, Inkwell and Magnifier
+    category: prop
+    sourceTool: blender
     environmentFamilies:
     - VictorianMansion
     roomTags:
     - Study
-    - Library
-    - Bedroom
     modelAssetPath: Assets/Art/Environments/VictorianMansion/Props/SM_VM_Prop_BooksAndPapers.glb
     prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Props/PF_VM_Prop_BooksAndPapers.prefab
     prefabGuid: 97cb80dad9e6c4999a627c83ac197118
-    boundsSizeMeters: {x: 0.5075754, y: 0.11, z: 0.3963565}
-    triCountLod0: 156
-    lodCount: 1
+    boundsSizeMeters: {x: 0.62866104, y: 0.101, z: 0.3868613}
+    triCountLod0: 1716
+    lodCount: 3
     colliderMode: box
     materialIds:
     - Mat_Other_AgedLeather
     - Mat_Other_VictorianUpholstery
-    - Mat_Wood_DarkVictorianHardwood
-    - Mat_Arch_VictorianPlaster
-    - Mat_Arch_InteriorCeilingPlaster
+    - Mat_Other_AgedPorcelain
+    - Mat_Other_ForensicDossier
+    - Mat_Other_AntiqueGlass
+    - Mat_Metal_WroughtIron
+    - Mat_Metal_AntiqueBrass
     hasLightmapUv2: 1
     licenseSource: ProjectOriginal
     budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T11:24:38.3088260Z
+    verifiedUtc: 2026-12-10T15:08:07.4573500Z
   - assetId: SM_VM_Prop_CandleHolder_Candelabra
-    displayName: Victorian 3-Arm Brass Candelabra
+    displayName: Victorian Scrolled Brass Candelabra
     category: prop
-    sourceTool: sculta
+    sourceTool: blender
     environmentFamilies:
     - VictorianMansion
     roomTags:
     - Study
-    - Library
-    - EntranceHall
-    - Bedroom
+    - Parlor
+    - Hall
     modelAssetPath: Assets/Art/Environments/VictorianMansion/Props/SM_VM_Prop_CandleHolder_Candelabra.glb
     prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Props/PF_VM_Prop_CandleHolder_Candelabra.prefab
     prefabGuid: 8a172110a25b24d38b761ccb8d857fed
-    boundsSizeMeters: {x: 0.29799998, y: 0.425, z: 0.15}
-    triCountLod0: 516
+    boundsSizeMeters: {x: 0.336, y: 0.4551443, z: 0.15045285}
+    triCountLod0: 1660
     lodCount: 3
-    colliderMode: convex
+    colliderMode: box
     materialIds:
-    - Mat_Metal_TarnishedBronze
     - Mat_Metal_AntiqueBrass
     - Mat_Other_AgedPorcelain
+    - Mat_Metal_WroughtIron
     hasLightmapUv2: 1
     licenseSource: ProjectOriginal
     budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T11:24:38.4707640Z
+    verifiedUtc: 2026-12-10T13:30:26.0469510Z
   - assetId: SM_VM_Prop_TableLamp_Victorian
     displayName: Victorian Brass & Glass Study Table Lamp
     category: hero
@@ -972,21 +965,21 @@ MonoBehaviour:
     budgetExceptionReason: 
     verifiedUtc: 2026-12-10T11:24:38.8754530Z
   - assetId: SM_VM_Prop_Mirror_Antique
-    displayName: Victorian Ornate Framed Antique Mirror
+    displayName: Gilded Carved Scrollwork Victorian Overmantel Mirror
     category: prop
-    sourceTool: sculta
+    sourceTool: blender
     environmentFamilies:
     - VictorianMansion
     roomTags:
     - Study
-    - EntranceHall
-    - Bedroom
+    - Parlor
+    - Hall
     modelAssetPath: Assets/Art/Environments/VictorianMansion/Decorative/SM_VM_Prop_Mirror_Antique.glb
     prefabAssetPath: Assets/Prefabs/Environments/VictorianMansion/Decorative/PF_VM_Prop_Mirror_Antique.prefab
     prefabGuid: c3f0d2457e6a14275ac07b26f5bbcfd2
-    boundsSizeMeters: {x: 0.96, y: 1.3899999, z: 0.112}
-    triCountLod0: 150
-    lodCount: 1
+    boundsSizeMeters: {x: 1.1, y: 1.28, z: 0.15299992}
+    triCountLod0: 1006
+    lodCount: 3
     colliderMode: box
     materialIds:
     - Mat_Metal_AntiqueBrass
@@ -995,7 +988,7 @@ MonoBehaviour:
     hasLightmapUv2: 1
     licenseSource: ProjectOriginal
     budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T11:24:38.9245810Z
+    verifiedUtc: 2026-12-10T15:08:07.5253690Z
   - assetId: SM_VM_Prop_PictureFrame_Ornate
     displayName: Victorian Ornate Moulded Picture Frame
     category: small
@@ -1037,8 +1030,8 @@ MonoBehaviour:
     modelAssetPath: Assets/Art/Characters/ArthurVance/SK_Char_ArthurVance_Overcoat.fbx
     prefabAssetPath: Assets/Prefabs/Characters/ArthurVance/PF_Char_ArthurVance_Overcoat.prefab
     prefabGuid: afc1d19e005374da181b7ec3510b1c74
-    boundsSizeMeters: {x: 1.8192718, y: 1.8225671, z: 0.36789274}
-    triCountLod0: 41146
+    boundsSizeMeters: {x: 1.8194354, y: 1.8225508, z: 0.38202018}
+    triCountLod0: 43930
     lodCount: 1
     colliderMode: capsule
     materialIds:
@@ -1046,7 +1039,6 @@ MonoBehaviour:
     - Mat_Char_Arthur_Cornea
     - Mat_Char_Arthur_Eyes
     - Mat_Char_Arthur_Hair
-    - Mat_Char_Arthur_Lashes
     - Mat_Char_Arthur_Leather
     - Mat_Char_Arthur_Overcoat
     - Mat_Char_Arthur_Skin
@@ -1054,7 +1046,7 @@ MonoBehaviour:
     hasLightmapUv2: 0
     licenseSource: CC0-1.0 + ProjectOriginal
     budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T12:31:56Z
+    verifiedUtc: 2026-12-14T04:26:55.9153610Z
   - assetId: SK_Char_ArthurVance_Indoor
     displayName: Detective Arthur Vance (Indoor Investigation)
     category: character
@@ -1069,8 +1061,8 @@ MonoBehaviour:
     modelAssetPath: Assets/Art/Characters/ArthurVance/SK_Char_ArthurVance_Indoor.fbx
     prefabAssetPath: Assets/Prefabs/Characters/ArthurVance/PF_Char_ArthurVance_Indoor.prefab
     prefabGuid: 82449e63177b14c0eac419309766369b
-    boundsSizeMeters: {x: 1.8192718, y: 1.8225671, z: 0.38298053}
-    triCountLod0: 44636
+    boundsSizeMeters: {x: 1.8194354, y: 1.8225508, z: 0.35618174}
+    triCountLod0: 44970
     lodCount: 1
     colliderMode: capsule
     materialIds:
@@ -1078,7 +1070,6 @@ MonoBehaviour:
     - Mat_Char_Arthur_Cornea
     - Mat_Char_Arthur_Eyes
     - Mat_Char_Arthur_Hair
-    - Mat_Char_Arthur_Lashes
     - Mat_Char_Arthur_Leather
     - Mat_Char_Arthur_Shirt
     - Mat_Char_Arthur_Skin
@@ -1088,4 +1079,4 @@ MonoBehaviour:
     hasLightmapUv2: 0
     licenseSource: CC0-1.0 + ProjectOriginal
     budgetExceptionReason: 
-    verifiedUtc: 2026-12-10T12:31:56Z
+    verifiedUtc: 2026-12-14T04:26:55.9153610Z

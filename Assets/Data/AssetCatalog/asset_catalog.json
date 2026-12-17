@@ -1,6 +1,6 @@
 {
     "schemaVersion": "1.0",
-    "updatedUtc": "2026-12-10T12:31:56.5703000Z",
+    "updatedUtc": "2026-12-14T04:26:56.2550540Z",
     "entries": [
         {
             "assetId": "SM_VM_Arch_Balustrade_1_5m",
@@ -907,7 +907,7 @@
         },
         {
             "assetId": "SM_VM_Furn_Armchair_Wingback",
-            "displayName": "Victorian Tufted Leather Wingback Armchair",
+            "displayName": "Victorian Leather Wingback Armchair",
             "category": "hero",
             "sourceTool": "blender",
             "environmentFamilies": [
@@ -915,18 +915,17 @@
             ],
             "roomTags": [
                 "Study",
-                "Library",
-                "Bedroom"
+                "Parlor"
             ],
             "modelAssetPath": "Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Armchair_Wingback.glb",
             "prefabAssetPath": "Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Armchair_Wingback.prefab",
             "prefabGuid": "c625c6a86286e49658057b9f690edc0e",
             "boundsSizeMeters": {
-                "x": 0.8799999952316284,
-                "y": 1.1099998950958253,
-                "z": 0.723954439163208
+                "x": 0.9238612651824951,
+                "y": 1.1349999904632569,
+                "z": 0.8365291357040405
             },
-            "triCountLod0": 1604,
+            "triCountLod0": 3760,
             "lodCount": 3,
             "colliderMode": "convex",
             "materialIds": [
@@ -937,13 +936,13 @@
             "hasLightmapUv2": true,
             "licenseSource": "ProjectOriginal",
             "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T11:24:37.1796930Z"
+            "verifiedUtc": "2026-12-10T13:30:25.9030720Z"
         },
         {
             "assetId": "SM_VM_Furn_Bookshelf_Grand",
-            "displayName": "Victorian Grand Library Bookshelf (2.65m)",
+            "displayName": "Grand Victorian Carved Walnut Bookshelf",
             "category": "hero",
-            "sourceTool": "sculta",
+            "sourceTool": "blender",
             "environmentFamilies": [
                 "VictorianMansion"
             ],
@@ -955,65 +954,29 @@
             "prefabAssetPath": "Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Bookshelf_Grand.prefab",
             "prefabGuid": "54d2c5a60dc1f46c784d440b1fd08029",
             "boundsSizeMeters": {
-                "x": 1.4800000190734864,
-                "y": 2.6500000953674318,
-                "z": 0.5
+                "x": 1.4600000381469727,
+                "y": 2.5350000858306886,
+                "z": 0.5400000214576721
             },
-            "triCountLod0": 2248,
+            "triCountLod0": 10936,
             "lodCount": 3,
             "colliderMode": "box",
             "materialIds": [
+                "Mat_Wood_DarkVictorianHardwood",
                 "Mat_Other_AgedLeather",
                 "Mat_Other_VictorianUpholstery",
-                "Mat_Wood_AgedOak",
                 "Mat_Wood_Mahogany",
-                "Mat_Wood_DarkVictorianHardwood",
+                "Mat_Other_AgedPorcelain",
                 "Mat_Metal_AntiqueBrass"
             ],
             "hasLightmapUv2": true,
             "licenseSource": "ProjectOriginal",
             "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T11:24:37.4007560Z"
+            "verifiedUtc": "2026-12-10T15:08:07.1144780Z"
         },
         {
             "assetId": "SM_VM_Furn_Cabinet_Curio",
-            "displayName": "Victorian Glass-Fronted Curio Cabinet",
-            "category": "hero",
-            "sourceTool": "sculta",
-            "environmentFamilies": [
-                "VictorianMansion"
-            ],
-            "roomTags": [
-                "Study",
-                "Library",
-                "EntranceHall"
-            ],
-            "modelAssetPath": "Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Cabinet_Curio.glb",
-            "prefabAssetPath": "Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Cabinet_Curio.prefab",
-            "prefabGuid": "ef40c920a77ef4a3e8007455009d6132",
-            "boundsSizeMeters": {
-                "x": 1.1200000047683716,
-                "y": 1.9199998378753663,
-                "z": 0.5199999809265137
-            },
-            "triCountLod0": 2256,
-            "lodCount": 3,
-            "colliderMode": "box",
-            "materialIds": [
-                "Mat_Other_VictorianUpholstery",
-                "Mat_Wood_DarkVictorianHardwood",
-                "Mat_Other_AntiqueGlass",
-                "Mat_Metal_AntiqueBrass",
-                "Mat_Wood_Mahogany"
-            ],
-            "hasLightmapUv2": true,
-            "licenseSource": "ProjectOriginal",
-            "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T11:24:37.6133810Z"
-        },
-        {
-            "assetId": "SM_VM_Furn_Fireplace_Victorian",
-            "displayName": "Victorian Dark Marble & Mahogany Fireplace",
+            "displayName": "Victorian Mahogany Glass-Front Curio Cabinet",
             "category": "hero",
             "sourceTool": "blender",
             "environmentFamilies": [
@@ -1021,18 +984,53 @@
             ],
             "roomTags": [
                 "Study",
-                "Library",
-                "EntranceHall"
+                "Parlor"
+            ],
+            "modelAssetPath": "Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Cabinet_Curio.glb",
+            "prefabAssetPath": "Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Cabinet_Curio.prefab",
+            "prefabGuid": "ef40c920a77ef4a3e8007455009d6132",
+            "boundsSizeMeters": {
+                "x": 1.1799999475479127,
+                "y": 1.902500033378601,
+                "z": 0.5299999713897705
+            },
+            "triCountLod0": 3280,
+            "lodCount": 3,
+            "colliderMode": "box",
+            "materialIds": [
+                "Mat_Wood_Mahogany",
+                "Mat_Other_AntiqueGlass",
+                "Mat_Other_AgedPorcelain",
+                "Mat_Other_AgedLeather",
+                "Mat_Metal_AntiqueBrass"
+            ],
+            "hasLightmapUv2": true,
+            "licenseSource": "ProjectOriginal",
+            "budgetExceptionReason": "",
+            "verifiedUtc": "2026-12-10T15:08:07.2235600Z"
+        },
+        {
+            "assetId": "SM_VM_Furn_Fireplace_Victorian",
+            "displayName": "Grand Victorian Marble Fireplace with Tool Set",
+            "category": "hero",
+            "sourceTool": "blender",
+            "environmentFamilies": [
+                "VictorianMansion"
+            ],
+            "roomTags": [
+                "Study",
+                "Hall",
+                "Parlor"
             ],
             "modelAssetPath": "Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_Fireplace_Victorian.glb",
             "prefabAssetPath": "Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_Fireplace_Victorian.prefab",
             "prefabGuid": "009f3739c5b814cb883103ac7942157f",
             "boundsSizeMeters": {
-                "x": 1.9199999570846558,
-                "y": 1.5150001049041749,
-                "z": 0.7000000476837158
+                "x": 1.9600000381469727,
+                "y": 1.5149998664855958,
+                "z": 0.7549999952316284
             },
-            "triCountLod0": 1524,
+            "triCountLod0": 3940,
             "lodCount": 3,
             "colliderMode": "convex",
             "materialIds": [
@@ -1045,7 +1043,7 @@
             "hasLightmapUv2": true,
             "licenseSource": "ProjectOriginal",
             "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T11:24:37.8260800Z"
+            "verifiedUtc": "2026-12-10T15:21:11.9972440Z"
         },
         {
             "assetId": "SM_VM_Furn_SideTable_Occasional",
@@ -1084,144 +1082,139 @@
         },
         {
             "assetId": "SM_VM_Furn_WallClock_Regulator",
-            "displayName": "Victorian Pendulum Regulator Wall Clock",
-            "category": "hero",
+            "displayName": "Victorian Mahogany Regulator Wall Clock",
+            "category": "prop",
             "sourceTool": "blender",
             "environmentFamilies": [
                 "VictorianMansion"
             ],
             "roomTags": [
                 "Study",
-                "EntranceHall",
-                "Corridor"
+                "Hall"
             ],
             "modelAssetPath": "Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_WallClock_Regulator.glb",
             "prefabAssetPath": "Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_WallClock_Regulator.prefab",
             "prefabGuid": "60e77e1dda88540a391dd05c43e4f06b",
             "boundsSizeMeters": {
-                "x": 0.3799999952316284,
-                "y": 0.949999988079071,
-                "z": 0.16949999332427979
+                "x": 0.4000000059604645,
+                "y": 1.0199999809265137,
+                "z": 0.16499999165534974
             },
-            "triCountLod0": 936,
+            "triCountLod0": 940,
             "lodCount": 3,
             "colliderMode": "box",
             "materialIds": [
                 "Mat_Wood_Mahogany",
+                "Mat_Other_ClockDial",
                 "Mat_Metal_AntiqueBrass",
-                "Mat_Other_AgedPorcelain",
-                "Mat_Wood_DarkVictorianHardwood",
                 "Mat_Other_AntiqueGlass"
             ],
             "hasLightmapUv2": true,
             "licenseSource": "ProjectOriginal",
             "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T11:24:38.0547110Z"
+            "verifiedUtc": "2026-12-10T15:08:07.5953370Z"
         },
         {
             "assetId": "SM_VM_Furn_WritingDesk_Victorian",
             "displayName": "Victorian Pedestal Detective Writing Desk",
             "category": "hero",
-            "sourceTool": "sculta",
+            "sourceTool": "blender",
             "environmentFamilies": [
                 "VictorianMansion"
             ],
             "roomTags": [
-                "Study",
-                "Library"
+                "Study"
             ],
             "modelAssetPath": "Assets/Art/Environments/VictorianMansion/Furniture/SM_VM_Furn_WritingDesk_Victorian.glb",
             "prefabAssetPath": "Assets/Prefabs/Environments/VictorianMansion/Furniture/PF_VM_Furn_WritingDesk_Victorian.prefab",
             "prefabGuid": "90fa0f5e52f2f45b88b0a3ce686ca786",
             "boundsSizeMeters": {
-                "x": 1.6399999856948853,
-                "y": 0.8299999237060547,
-                "z": 0.8600000143051148
+                "x": 1.5800000429153443,
+                "y": 0.8550000190734863,
+                "z": 0.8399999737739563
             },
-            "triCountLod0": 756,
+            "triCountLod0": 3612,
             "lodCount": 3,
-            "colliderMode": "convex",
+            "colliderMode": "box",
             "materialIds": [
-                "Mat_Wood_Mahogany",
                 "Mat_Wood_DarkVictorianHardwood",
-                "Mat_Metal_AntiqueBrass",
-                "Mat_Other_AgedLeather"
+                "Mat_Other_AgedLeather",
+                "Mat_Metal_AntiqueBrass"
             ],
             "hasLightmapUv2": true,
             "licenseSource": "ProjectOriginal",
             "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T11:24:38.2594810Z"
+            "verifiedUtc": "2026-12-10T15:08:07.3052450Z"
         },
         {
             "assetId": "SM_VM_Prop_BooksAndPapers",
-            "displayName": "Victorian Leather Books & Detective Notes Stack",
-            "category": "small",
-            "sourceTool": "sculta",
+            "displayName": "Forensic Dossier, Reference Books, Inkwell and Magnifier",
+            "category": "prop",
+            "sourceTool": "blender",
             "environmentFamilies": [
                 "VictorianMansion"
             ],
             "roomTags": [
-                "Study",
-                "Library",
-                "Bedroom"
+                "Study"
             ],
             "modelAssetPath": "Assets/Art/Environments/VictorianMansion/Props/SM_VM_Prop_BooksAndPapers.glb",
             "prefabAssetPath": "Assets/Prefabs/Environments/VictorianMansion/Props/PF_VM_Prop_BooksAndPapers.prefab",
             "prefabGuid": "97cb80dad9e6c4999a627c83ac197118",
             "boundsSizeMeters": {
-                "x": 0.5075753927230835,
-                "y": 0.10999999940395355,
-                "z": 0.3963564932346344
+                "x": 0.628661036491394,
+                "y": 0.10100000351667404,
+                "z": 0.38686129450798037
             },
-            "triCountLod0": 156,
-            "lodCount": 1,
+            "triCountLod0": 1716,
+            "lodCount": 3,
             "colliderMode": "box",
             "materialIds": [
                 "Mat_Other_AgedLeather",
                 "Mat_Other_VictorianUpholstery",
-                "Mat_Wood_DarkVictorianHardwood",
-                "Mat_Arch_VictorianPlaster",
-                "Mat_Arch_InteriorCeilingPlaster"
+                "Mat_Other_AgedPorcelain",
+                "Mat_Other_ForensicDossier",
+                "Mat_Other_AntiqueGlass",
+                "Mat_Metal_WroughtIron",
+                "Mat_Metal_AntiqueBrass"
             ],
             "hasLightmapUv2": true,
             "licenseSource": "ProjectOriginal",
             "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T11:24:38.3088260Z"
+            "verifiedUtc": "2026-12-10T15:08:07.4573500Z"
         },
         {
             "assetId": "SM_VM_Prop_CandleHolder_Candelabra",
-            "displayName": "Victorian 3-Arm Brass Candelabra",
+            "displayName": "Victorian Scrolled Brass Candelabra",
             "category": "prop",
-            "sourceTool": "sculta",
+            "sourceTool": "blender",
             "environmentFamilies": [
                 "VictorianMansion"
             ],
             "roomTags": [
                 "Study",
-                "Library",
-                "EntranceHall",
-                "Bedroom"
+                "Parlor",
+                "Hall"
             ],
             "modelAssetPath": "Assets/Art/Environments/VictorianMansion/Props/SM_VM_Prop_CandleHolder_Candelabra.glb",
             "prefabAssetPath": "Assets/Prefabs/Environments/VictorianMansion/Props/PF_VM_Prop_CandleHolder_Candelabra.prefab",
             "prefabGuid": "8a172110a25b24d38b761ccb8d857fed",
             "boundsSizeMeters": {
-                "x": 0.2979999780654907,
-                "y": 0.42500001192092898,
-                "z": 0.15000000596046449
+                "x": 0.335999995470047,
+                "y": 0.4551442861557007,
+                "z": 0.1504528522491455
             },
-            "triCountLod0": 516,
+            "triCountLod0": 1660,
             "lodCount": 3,
-            "colliderMode": "convex",
+            "colliderMode": "box",
             "materialIds": [
-                "Mat_Metal_TarnishedBronze",
                 "Mat_Metal_AntiqueBrass",
-                "Mat_Other_AgedPorcelain"
+                "Mat_Other_AgedPorcelain",
+                "Mat_Metal_WroughtIron"
             ],
             "hasLightmapUv2": true,
             "licenseSource": "ProjectOriginal",
             "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T11:24:38.4707640Z"
+            "verifiedUtc": "2026-12-10T13:30:26.0469510Z"
         },
         {
             "assetId": "SM_VM_Prop_TableLamp_Victorian",
@@ -1294,27 +1287,27 @@
         },
         {
             "assetId": "SM_VM_Prop_Mirror_Antique",
-            "displayName": "Victorian Ornate Framed Antique Mirror",
+            "displayName": "Gilded Carved Scrollwork Victorian Overmantel Mirror",
             "category": "prop",
-            "sourceTool": "sculta",
+            "sourceTool": "blender",
             "environmentFamilies": [
                 "VictorianMansion"
             ],
             "roomTags": [
                 "Study",
-                "EntranceHall",
-                "Bedroom"
+                "Parlor",
+                "Hall"
             ],
             "modelAssetPath": "Assets/Art/Environments/VictorianMansion/Decorative/SM_VM_Prop_Mirror_Antique.glb",
             "prefabAssetPath": "Assets/Prefabs/Environments/VictorianMansion/Decorative/PF_VM_Prop_Mirror_Antique.prefab",
             "prefabGuid": "c3f0d2457e6a14275ac07b26f5bbcfd2",
             "boundsSizeMeters": {
-                "x": 0.9599999785423279,
-                "y": 1.3899998664855958,
-                "z": 0.1120000034570694
+                "x": 1.100000023841858,
+                "y": 1.2799999713897706,
+                "z": 0.15299992263317109
             },
-            "triCountLod0": 150,
-            "lodCount": 1,
+            "triCountLod0": 1006,
+            "lodCount": 3,
             "colliderMode": "box",
             "materialIds": [
                 "Mat_Metal_AntiqueBrass",
@@ -1324,7 +1317,7 @@
             "hasLightmapUv2": true,
             "licenseSource": "ProjectOriginal",
             "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T11:24:38.9245810Z"
+            "verifiedUtc": "2026-12-10T15:08:07.5253690Z"
         },
         {
             "assetId": "SM_VM_Prop_PictureFrame_Ornate",
@@ -1380,11 +1373,11 @@
             "prefabAssetPath": "Assets/Prefabs/Characters/ArthurVance/PF_Char_ArthurVance_Overcoat.prefab",
             "prefabGuid": "afc1d19e005374da181b7ec3510b1c74",
             "boundsSizeMeters": {
-                "x": 1.8192718029022217,
-                "y": 1.822567105293274,
-                "z": 0.3678927421569824
+                "x": 1.8194353580474854,
+                "y": 1.8225507736206055,
+                "z": 0.38202017545700076
             },
-            "triCountLod0": 41146,
+            "triCountLod0": 43930,
             "lodCount": 1,
             "colliderMode": "capsule",
             "materialIds": [
@@ -1392,7 +1385,6 @@
                 "Mat_Char_Arthur_Cornea",
                 "Mat_Char_Arthur_Eyes",
                 "Mat_Char_Arthur_Hair",
-                "Mat_Char_Arthur_Lashes",
                 "Mat_Char_Arthur_Leather",
                 "Mat_Char_Arthur_Overcoat",
                 "Mat_Char_Arthur_Skin",
@@ -1401,7 +1393,7 @@
             "hasLightmapUv2": false,
             "licenseSource": "CC0-1.0 + ProjectOriginal",
             "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T12:31:56Z"
+            "verifiedUtc": "2026-12-14T04:26:55.9153610Z"
         },
         {
             "assetId": "SK_Char_ArthurVance_Indoor",
@@ -1421,11 +1413,11 @@
             "prefabAssetPath": "Assets/Prefabs/Characters/ArthurVance/PF_Char_ArthurVance_Indoor.prefab",
             "prefabGuid": "82449e63177b14c0eac419309766369b",
             "boundsSizeMeters": {
-                "x": 1.8192718029022217,
-                "y": 1.822567105293274,
-                "z": 0.3829805254936218
+                "x": 1.8194353580474854,
+                "y": 1.8225507736206055,
+                "z": 0.3561817407608032
             },
-            "triCountLod0": 44636,
+            "triCountLod0": 44970,
             "lodCount": 1,
             "colliderMode": "capsule",
             "materialIds": [
@@ -1433,7 +1425,6 @@
                 "Mat_Char_Arthur_Cornea",
                 "Mat_Char_Arthur_Eyes",
                 "Mat_Char_Arthur_Hair",
-                "Mat_Char_Arthur_Lashes",
                 "Mat_Char_Arthur_Leather",
                 "Mat_Char_Arthur_Shirt",
                 "Mat_Char_Arthur_Skin",
@@ -1444,7 +1435,7 @@
             "hasLightmapUv2": false,
             "licenseSource": "CC0-1.0 + ProjectOriginal",
             "budgetExceptionReason": "",
-            "verifiedUtc": "2026-12-10T12:31:56Z"
+            "verifiedUtc": "2026-12-14T04:26:55.9153610Z"
         }
     ]
 }

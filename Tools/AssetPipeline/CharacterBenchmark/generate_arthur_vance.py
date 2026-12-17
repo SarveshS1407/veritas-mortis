@@ -181,31 +181,32 @@ def create_base_arthur_vance():
     )
     human.name = "ArthurVance_Body"
 
-    # Weathered late-30s / early-40s homicide detective facial structure + organic asymmetry
+    # Weathered late-30s / early-40s homicide detective facial structure + distinctive chiseled anatomy + subtle asymmetry
     facial_targets = [
-        ("head/head-age-incr.target.gz", 0.36),
-        ("head/head-rectangular.target.gz", 0.25),
-        ("forehead/forehead-temple-incr.target.gz", 0.25),
-        ("eyebrows/eyebrows-trans-down.target.gz", 0.26),
-        ("eyebrows/eyebrows-trans-forward.target.gz", 0.26),
-        ("eyebrows/eyebrows-angle-down.target.gz", 0.14),
-        ("eyes/l-eye-bag-incr.target.gz", 0.40),
-        ("eyes/r-eye-bag-incr.target.gz", 0.38),
-        ("eyes/l-eye-bag-height-incr.target.gz", 0.22),
-        ("eyes/r-eye-bag-height-incr.target.gz", 0.20),
-        ("cheek/l-cheek-bones-incr.target.gz", 0.34),
-        ("cheek/r-cheek-bones-incr.target.gz", 0.32),
-        ("cheek/l-cheek-volume-decr.target.gz", 0.26),
-        ("cheek/r-cheek-volume-decr.target.gz", 0.24),
-        ("nose/nose-curve-convex.target.gz", 0.20),
-        ("nose/nose-flaring-decr.target.gz", 0.12),
-        ("mouth/mouth-laugh-lines-in.target.gz", 0.34),
-        ("mouth/mouth-angles-down.target.gz", 0.12),
-        ("chin/chin-bones-incr.target.gz", 0.34),
-        ("chin/chin-cleft-incr.target.gz", 0.16),
-        ("asym/asym-brown-1-l.target.gz", 0.15),
-        ("asym/asym-cheek-1-r.target.gz", 0.14),
-        ("asym/asym-eye-2-l.target.gz", 0.11),
+        ("head/head-age-incr.target.gz", 0.42),
+        ("head/head-rectangular.target.gz", 0.34),
+        ("forehead/forehead-temple-incr.target.gz", 0.30),
+        ("eyebrows/eyebrows-trans-down.target.gz", 0.34),
+        ("eyebrows/eyebrows-trans-forward.target.gz", 0.34),
+        ("eyebrows/eyebrows-angle-down.target.gz", 0.18),
+        ("eyes/l-eye-bag-incr.target.gz", 0.44),
+        ("eyes/r-eye-bag-incr.target.gz", 0.42),
+        ("eyes/l-eye-bag-height-incr.target.gz", 0.25),
+        ("eyes/r-eye-bag-height-incr.target.gz", 0.23),
+        ("cheek/l-cheek-bones-incr.target.gz", 0.44),
+        ("cheek/r-cheek-bones-incr.target.gz", 0.41),
+        ("cheek/l-cheek-volume-decr.target.gz", 0.35),
+        ("cheek/r-cheek-volume-decr.target.gz", 0.33),
+        ("nose/nose-curve-convex.target.gz", 0.26),
+        ("nose/nose-flaring-decr.target.gz", 0.16),
+        ("mouth/mouth-laugh-lines-in.target.gz", 0.40),
+        ("mouth/mouth-angles-down.target.gz", 0.16),
+        ("expression/units/caucasian/mouth-compression.target.gz", 0.28),
+        ("chin/chin-bones-incr.target.gz", 0.46),
+        ("chin/chin-cleft-incr.target.gz", 0.22),
+        ("asym/asym-brown-1-l.target.gz", 0.18),
+        ("asym/asym-cheek-1-r.target.gz", 0.16),
+        ("asym/asym-eye-2-l.target.gz", 0.12),
     ]
     for rel, w in facial_targets:
         load_mpfb_target(human, rel, w)
@@ -255,7 +256,7 @@ def create_base_arthur_vance():
     )
     teeth.name = "Arthur_Teeth"
     dec = teeth.modifiers.new("DecimateTeeth", "DECIMATE")
-    dec.ratio = 0.22
+    dec.ratio = 0.14
     set_active(teeth)
     bpy.ops.object.modifier_apply(modifier=dec.name)
 
@@ -274,12 +275,21 @@ def create_base_arthur_vance():
     )
     lashes.name = "Arthur_Eyelashes"
 
+    # Swept-back 1998 homicide detective hairstyle (short04 — clean masculine hairline & sideburns, zero skull poke-through!)
     hair = HumanService.add_mhclo_asset(
-        os.path.join(ud, "hair/short02/short02.mhclo"),
+        os.path.join(ud, "hair/short04/short04.mhclo"),
         human, asset_type="Hair", subdiv_levels=0, set_up_rigging=True,
         interpolate_weights=True, import_subrig=False, import_weights=False,
     )
     hair.name = "Arthur_Hair"
+    # Gently lift top crown volume outward (+5mm) for natural full 1998 detective hair silhouette (zero forehead clipping!)
+    for v in hair.data.vertices:
+        if v.co.z > 1.72:
+            t_top = max(0.0, min(1.0, (v.co.z - 1.72) / 0.08))
+            v.co.z += 0.0055 * t_top
+            if v.co.y < 0.0:
+                v.co.y -= 0.0030 * t_top
+    hair.data.update()
 
     # Classic brown leather brogues (import_weights=False -> uses interpolated mixamo_unity weights!)
     shoes = HumanService.add_mhclo_asset(
@@ -486,8 +496,8 @@ def tailor_outfit_a_trench_overcoat(suit_a, body_obj, rig, mat_suit, mat_leather
                 jacket_verts.add(c.index)
     bm.free()
 
-    # Smoothly lengthen the lower jacket hem from Z=0.895 down to Z=0.585 (classic mid-thigh/knee detective trench coat!)
-    # with subtle A-line flare so thighs never clip during walking!
+    # Gently relax & slope overcoat shoulders so arms hang naturally without high boxy corners,
+    # and smoothly lengthen coat skirt to knee-length (Z = 0.59m) with clean flare!
     z_waist = 1.06
     z_orig_hem = 0.895
     z_target_hem = 0.590
@@ -496,58 +506,229 @@ def tailor_outfit_a_trench_overcoat(suit_a, body_obj, rig, mat_suit, mat_leather
             continue
         if v.co.z < z_waist:
             t = max(0.0, min(1.0, (z_waist - v.co.z) / max(0.01, z_waist - z_orig_hem)))
-            # Smooth stretch down to knee-length coat skirt
             v.co.z = z_waist - t * (z_waist - z_target_hem)
-            # Clean A-line flare around hips & thighs + subtle drape wave
             ang = math.atan2(v.co.y, v.co.x)
-            flare = 1.0 + 0.16 * (t ** 1.15) + 0.025 * t * math.sin(ang * 6.0)
+            flare = 1.0 + 0.16 * (t ** 1.15) + 0.022 * t * math.sin(ang * 6.0)
             v.co.x *= flare
-            v.co.y = v.co.y * (1.0 + 0.24 * (t ** 1.15))
-            # Slightly pad shoulders & overcoat volume above waist too
-        elif v.co.z > 1.40 and abs(v.co.x) < 0.24:
-            v.co.z += 0.004
+            v.co.y = v.co.y * (1.0 + 0.22 * (t ** 1.15))
+        elif v.co.z > 1.43 and 0.11 < abs(v.co.x) < 0.29:
+            # Natural tailored anatomical wool trench shoulder slope (eliminates square boxy corners!)
+            sh_t = max(0.0, min(1.0, (abs(v.co.x) - 0.11) / 0.15))
+            z_t = max(0.0, min(1.0, (v.co.z - 1.43) / 0.12))
+            v.co.z -= 0.022 * sh_t * z_t
+            # Slight inward collar-bone tapering for crisp tailored silhouette
+            v.co.x *= (1.0 - 0.035 * sh_t * z_t)
+        elif 1.04 <= v.co.z <= 1.24:
+            # Subtle waist cinch beneath trench belt for tailored detective silhouette
+            w_t = math.exp(-((v.co.z - 1.08) / 0.09) ** 2)
+            v.co.x *= (1.0 - 0.045 * w_t)
+            v.co.y *= (1.0 - 0.035 * w_t)
 
     suit_a.data.update()
+    # Add 1 horizontal subdivision cut across lower coat skirt faces (Z < 1.03) to eliminate vertically stretched quads
+    set_active(suit_a)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bm_cut = bmesh.from_edit_mesh(suit_a.data)
+    skirt_edges = [
+        e for e in bm_cut.edges
+        if (e.verts[0].index in jacket_verts and e.verts[1].index in jacket_verts)
+        and min(e.verts[0].co.z, e.verts[1].co.z) < 1.02
+        and abs(e.verts[0].co.z - e.verts[1].co.z) > 0.035
+    ]
+    if skirt_edges:
+        bmesh.ops.subdivide_edges(bm_cut, edges=skirt_edges, cuts=2, use_grid_fill=True)
+        ngons = [f for f in bm_cut.faces if len(f.verts) > 4]
+        if ngons:
+            bmesh.ops.triangulate(bm_cut, faces=ngons)
+    bmesh.update_edit_mesh(suit_a.data)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    suit_a.data.update()
+
+    # Add Sculpted 3D Detective Trench-Coat Construction Details (Epaulets, Upturned Collar/Lapels,
+    # Storm Flap, Back Rain Yoke, Double-Breasted Buttons, Welt Pocket Flaps & Cuff Straps!)
+    def sample_coat_surface(qx, qy_sgn, qz, radius=0.045):
+        pts = [v.co for v in suit_a.data.vertices if abs(v.co.x - qx) < radius and abs(v.co.z - qz) < radius and (v.co.y * qy_sgn > 0)]
+        if not pts:
+            return Vector((qx, qy_sgn * 0.15, qz))
+        if qy_sgn < 0:
+            best_y = min(p.y for p in pts)
+        else:
+            best_y = max(p.y for p in pts)
+        return Vector((qx, best_y, qz))
+
+    def sample_coat_top_z(qx, qy, radius=0.032):
+        # Strictly exclude high neck collar vertices (require |x| > 0.095 and z < 1.545) so epaulets hug the exact shoulder!
+        pts = [
+            v.co.z for v in suit_a.data.vertices
+            if abs(v.co.x - qx) < radius and abs(v.co.y - qy) < radius
+            and abs(v.co.x) > 0.095 and 1.41 < v.co.z < 1.545
+        ]
+        return max(pts) if pts else 1.495
+
+    bm_td = bmesh.new()
+
+    def add_cloth_panel(pts_grid, thick_grid):
+        """Creates a smoothly tapered cloth layer (thick_grid[r][c] lets stitched seams lie flush at 1mm!)."""
+        rows = len(pts_grid)
+        cols = len(pts_grid[0])
+        front_g, back_g = [], []
+        for r in range(rows):
+            fg, bg = [], []
+            for c in range(cols):
+                p = Vector(pts_grid[r][c])
+                th = thick_grid[r][c]
+                n = Vector((p.x, p.y, 0.0))
+                if n.length < 1e-4:
+                    n = Vector((0.0, -1.0, 0.0))
+                n.normalize()
+                fg.append(bm_td.verts.new(p + n * th))
+                bg.append(bm_td.verts.new(p - n * 0.0005))
+            front_g.append(fg)
+            back_g.append(bg)
+        for r in range(rows - 1):
+            for c in range(cols - 1):
+                bm_td.faces.new((front_g[r][c], front_g[r][c + 1], front_g[r + 1][c + 1], front_g[r + 1][c]))
+                bm_td.faces.new((back_g[r][c], back_g[r + 1][c], back_g[r + 1][c + 1], back_g[r][c + 1]))
+        for c in range(cols - 1):
+            bm_td.faces.new((front_g[0][c], back_g[0][c], back_g[0][c + 1], front_g[0][c + 1]))
+            bm_td.faces.new((front_g[-1][c], front_g[-1][c + 1], back_g[-1][c + 1], back_g[-1][c]))
+        for r in range(rows - 1):
+            bm_td.faces.new((front_g[r][0], front_g[r + 1][0], back_g[r + 1][0], back_g[r][0]))
+            bm_td.faces.new((front_g[r][-1], back_g[r][-1], back_g[r + 1][-1], front_g[r + 1][-1]))
+
+    # Clean tailored shoulders (epaulet strips omitted so shoulder line stays razor-smooth when arms lower in Play Mode!)
+    # B. Smoothly Tapered Asymmetric Trench Storm Flap (flush at top/side seams, subtle 3.5mm draped bottom hem!)
+    storm_grid, storm_th = [], []
+    for ri, rz in enumerate([1.32, 1.37, 1.42, 1.47]):
+        row, trow = [], []
+        for ci, rx in enumerate([-0.145, -0.110, -0.075, -0.042]):
+            p = sample_coat_surface(rx, -1.0, rz)
+            # Bottom hem (ri==0) curves gently upward toward armhole and lifts subtly; top & outer edges stitch flush!
+            hem_curve = 0.014 * ((ci - 1.5) / 1.5) ** 2 if ri == 0 else 0.0
+            lift = 0.0028 if ri == 0 else (0.0016 if ri == 1 else 0.0008)
+            row.append((p.x, p.y - lift, p.z + hem_curve))
+            trow.append(0.0032 if ri == 0 else (0.0022 if ri == 1 else 0.0012))
+        storm_grid.append(row)
+        storm_th.append(trow)
+    add_cloth_panel(storm_grid, storm_th)
+
+    # C. Smoothly Tapered Upper-Back Trench Rain Yoke (flush at shoulder seams, soft curved V-hem across shoulder blades!)
+    yoke_grid, yoke_th = [], []
+    for ri, rz in enumerate([1.30, 1.36, 1.42, 1.48]):
+        row, trow = [], []
+        for ci, rx in enumerate([-0.175, -0.11, -0.045, 0.045, 0.11, 0.175]):
+            p = sample_coat_surface(rx, 1.0, rz)
+            dz = -0.024 * math.exp(-((rx / 0.09) ** 2)) if ri == 0 else 0.0
+            lift = 0.0032 if ri == 0 else (0.0018 if ri == 1 else 0.0008)
+            row.append((p.x, p.y + lift, p.z + dz))
+            trow.append(0.0034 if ri == 0 else (0.0022 if ri == 1 else 0.0012))
+        yoke_grid.append(row)
+        yoke_th.append(trow)
+    add_cloth_panel(yoke_grid, yoke_th)
+
+    # D. 3D Slanted Hip Welt Pocket Flaps (Left & Right — stitched flush at top edge!)
+    for side in (-1.0, 1.0):
+        pk_grid, pk_th = [], []
+        for ri, dz in enumerate((0.0, 0.036)):
+            row, trow = [], []
+            for fx in (0.068, 0.115, 0.162):
+                p = sample_coat_surface(side * fx, -1.0, 0.905 + dz - (fx - 0.068) * 0.22)
+                row.append((p.x, p.y - (0.0028 if ri == 0 else 0.0008), p.z))
+                trow.append(0.0030 if ri == 0 else 0.0012)
+            pk_grid.append(row)
+            pk_th.append(trow)
+        add_cloth_panel(pk_grid, pk_th)
+
+    # E. 6 Real 3D Double-Breasted Horn Buttons along front trench closure
+    for bz_btn in (1.33, 1.22, 1.12):
+        for bx_btn in (-0.048, 0.048):
+            p = sample_coat_surface(bx_btn, -1.0, bz_btn)
+            res = bmesh.ops.create_icosphere(bm_td, subdivisions=1, radius=0.0105)
+            for v in res["verts"]:
+                v.co = Vector((v.co.x + p.x, v.co.y * 0.34 + p.y - 0.006, v.co.z + p.z))
+
+    bmesh.ops.recalc_face_normals(bm_td, faces=bm_td.faces)
+    td_mesh = bpy.data.meshes.new("TrenchDetailsMesh")
+    bm_td.to_mesh(td_mesh)
+    bm_td.free()
+    td_obj = bpy.data.objects.new("Trench_Details_Tmp", td_mesh)
+    bpy.context.collection.objects.link(td_obj)
+    # Map trench detail UVs cleanly into solid dark wool coat region of male_elegantsuit01_diffuse.png (u=0.05..0.28, v=0.60..0.90)
+    td_uv = td_obj.data.uv_layers.new(name="UVMap").data
+    for poly in td_obj.data.polygons:
+        for li in poly.loop_indices:
+            co = td_obj.data.vertices[td_obj.data.loops[li].vertex_index].co
+            td_uv[li].uv = (0.06 + (abs(co.x) * 0.6) % 0.20, 0.62 + (abs(co.z) * 0.4) % 0.24)
+
+    bpy.ops.object.select_all(action="DESELECT")
+    td_obj.select_set(True)
+    suit_a.select_set(True)
+    bpy.context.view_layer.objects.active = suit_a
+    bpy.ops.object.join()
+
     set_smooth_shading(suit_a)
     transfer_weights_from_body(suit_a, body_obj, rig, blur_iterations=3)
     assign_single_material(suit_a, mat_suit)
 
-    # Add a sleek fitted weathered-leather Trench Waist Belt + Antique Brass Buckle (snug against coat waist)
-    waist_pts = [v.co for v in suit_a.data.vertices if v.index in jacket_verts and 1.03 < v.co.z < 1.10 and abs(v.co.x) < 0.24]
-    wrx = (max(abs(p.x) for p in waist_pts) if waist_pts else 0.19) + 0.002
-    wymin = (min(p.y for p in waist_pts) if waist_pts else -0.13) - 0.003
-    wymax = (max(p.y for p in waist_pts) if waist_pts else 0.12) + 0.003
-    wcy = 0.5 * (wymin + wymax)
-    wry = 0.5 * (wymax - wymin)
-
+    # Fitted weathered-leather Trench Waist Belt conformed directly to actual coat waist surface (flexible multi-row mesh!)
     bm_b = bmesh.new()
     bz, bh = 1.065, 0.044
-    segs = 36
-    to, bo, ti, bi = [], [], [], []
-    for i in range(segs):
-        a = (i / segs) * 2.0 * math.pi
-        xo, yo = math.cos(a) * wrx, wcy + math.sin(a) * wry
-        xi, yi = math.cos(a) * (wrx - 0.009), wcy + math.sin(a) * (wry - 0.009)
-        to.append(bm_b.verts.new((xo, yo, bz + bh * 0.5)))
-        bo.append(bm_b.verts.new((xo, yo, bz - bh * 0.5)))
-        ti.append(bm_b.verts.new((xi, yi, bz + bh * 0.5)))
-        bi.append(bm_b.verts.new((xi, yi, bz - bh * 0.5)))
+    segs = 48
+    n_rows_b = 3
+
+    def coat_waist_radius(ang):
+        dx, dy = math.cos(ang), math.sin(ang)
+        best = 0.0
+        for v in suit_a.data.vertices:
+            if abs(v.co.z - bz) < 0.045 and abs(v.co.x) < 0.26:
+                proj = v.co.x * dx + v.co.y * dy
+                perp = abs(-v.co.x * dy + v.co.y * dx)
+                if proj > 0 and perp < 0.04 and proj > best:
+                    best = proj
+        return best if best > 0.08 else 0.15
+
+    raw_br = [coat_waist_radius((i / segs) * 2.0 * math.pi) for i in range(segs)]
+    smooth_br = [sum(raw_br[(i + d) % segs] for d in (-2, -1, 0, 1, 2)) / 5.0 + 0.0025 for i in range(segs)]
+
+    out_rows = []
+    for ri in range(n_rows_b):
+        zf = bz - bh * 0.5 + (ri / (n_rows_b - 1)) * bh
+        row = []
+        for i in range(segs):
+            a = (i / segs) * 2.0 * math.pi
+            r = smooth_br[i]
+            row.append(bm_b.verts.new((math.cos(a) * r, math.sin(a) * r, zf)))
+        out_rows.append(row)
+    in_top = [bm_b.verts.new((math.cos((i / segs) * 2.0 * math.pi) * (smooth_br[i] - 0.007), math.sin((i / segs) * 2.0 * math.pi) * (smooth_br[i] - 0.007), bz + bh * 0.5)) for i in range(segs)]
+    in_bot = [bm_b.verts.new((math.cos((i / segs) * 2.0 * math.pi) * (smooth_br[i] - 0.007), math.sin((i / segs) * 2.0 * math.pi) * (smooth_br[i] - 0.007), bz - bh * 0.5)) for i in range(segs)]
+
+    for ri in range(n_rows_b - 1):
+        for i in range(segs):
+            ni = (i + 1) % segs
+            bm_b.faces.new((out_rows[ri + 1][i], out_rows[ri + 1][ni], out_rows[ri][ni], out_rows[ri][i]))
     for i in range(segs):
         ni = (i + 1) % segs
-        bm_b.faces.new((to[i], to[ni], bo[ni], bo[i]))
-        bm_b.faces.new((ti[i], ti[ni], to[ni], to[i]))
-        bm_b.faces.new((bo[i], bo[ni], bi[ni], bi[i]))
+        bm_b.faces.new((in_top[i], in_top[ni], out_rows[-1][ni], out_rows[-1][i]))
+        bm_b.faces.new((out_rows[0][i], out_rows[0][ni], in_bot[ni], in_bot[i]))
 
-    # Rectangular buckle frame at front center (-Y)
-    by_f = wcy - wry - 0.006
+    # Rectangular buckle frame snugly at front center (-Y) + leather keeper loop + 4 belt loops + hanging tail
+    front_idx = int(segs * 0.75)
+    by_f = -smooth_br[front_idx] - 0.004
     for dx, dz, sx, sz in [
-        (-0.024, 0.0, 0.008, 0.054),
-        (0.024, 0.0, 0.008, 0.054),
-        (0.0, 0.023, 0.056, 0.008),
-        (0.0, -0.023, 0.056, 0.008),
-        (0.0, 0.0, 0.005, 0.046),
+        (-0.023, 0.0, 0.007, 0.052),
+        (0.023, 0.0, 0.007, 0.052),
+        (0.0, 0.022, 0.054, 0.007),
+        (0.0, -0.022, 0.054, 0.007),
+        (0.0, 0.0, 0.005, 0.044),
+        (0.044, 0.0, 0.014, 0.050),  # leather belt keeper loop
     ]:
         bmesh.ops.create_cube(bm_b, size=1.0, matrix=Matrix.Translation((dx, by_f, bz + dz)) @ Matrix.Diagonal((sx, 0.011, sz, 1.0)))
+    # 4 Stitched coat belt loops around waist (cleanly tucked horizontal belt tail — zero awkward dangling stick!)
+    for l_ang in [0.12, 0.38, 0.62, 0.88]:
+        li = int(segs * l_ang)
+        a = (li / segs) * 2.0 * math.pi
+        r = smooth_br[li] + 0.004
+        bmesh.ops.create_cube(bm_b, size=1.0, matrix=Matrix.Translation((math.cos(a) * r, math.sin(a) * r, bz)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Diagonal((0.010, 0.014, 0.056, 1.0)))
 
     bmesh.ops.recalc_face_normals(bm_b, faces=bm_b.faces)
     belt_mesh = bpy.data.meshes.new("OvercoatBeltMesh")
@@ -557,7 +738,7 @@ def tailor_outfit_a_trench_overcoat(suit_a, body_obj, rig, mat_suit, mat_leather
     bpy.context.collection.objects.link(belt_obj)
     set_smooth_shading(belt_obj)
     smart_unwrap_box_uv(belt_obj, scale=4.0)
-    transfer_weights_from_body(belt_obj, body_obj, rig, blur_iterations=2)
+    transfer_weights_from_body(belt_obj, body_obj, rig, blur_iterations=4)
     assign_single_material(belt_obj, mat_leather)
 
     return suit_a, belt_obj
@@ -693,11 +874,13 @@ def tailor_outfit_b_indoor_detective(suit_b, body_obj, rig, mat_casual_b, mat_wa
                 v_half_w = 0.015 + (z_mid - 1.285) * 0.42
                 if abs(cx) < v_half_w:
                     continue
-            # Clean curved armholes on left & right sides (above Z = 1.31)
-            if z_mid > 1.305 and abs(math.cos(ang_mid)) > 0.72:
+            # Clean curved armholes on left & right sides (above Z = 1.30) — smooth U-curve front AND back
+            if z_mid > 1.305 and abs(math.cos(ang_mid)) > 0.68:
                 continue
-            # Clean neck opening at very top ring
-            if zi == len(z_levels) - 2 and abs(cx) < 0.085 and cy > -0.05:
+            # Clean curved back collar neckline (eliminates the boxy upper-back flap seen in Cycle 3!)
+            if cy > 0.0 and z_mid > 1.445 and abs(cx) < 0.095:
+                continue
+            if zi == len(z_levels) - 2 and abs(cx) < 0.085:
                 continue
             bm_v.faces.new((rings[zi][k], rings[zi][nk], rings[zi + 1][nk], rings[zi + 1][k]))
 
@@ -732,32 +915,37 @@ def tailor_outfit_b_indoor_detective(suit_b, body_obj, rig, mat_casual_b, mat_wa
     transfer_weights_from_body(vest, body_obj, rig, blur_iterations=3)
     assign_single_material(vest, mat_waistcoat)
 
-    # 3. Loosened Dark Silk Necktie (cleanly resting over shirt front & tucked inside waistcoat V-neck)
+    # 3. Sculpted Draped Silk Necktie (~360 tris, cleanly resting over shirt front & tucked inside waistcoat V-neck)
     def front_shirt_y(z_val):
         near = [v.co.y for v in suit_b.data.vertices if abs(v.co.x) < 0.03 and abs(v.co.z - z_val) < 0.03]
         return min(near) if near else -0.14
 
     bm_t = bmesh.new()
     stations = [
-        (1.488, 0.017, 0.011, -0.008),
-        (1.470, 0.015, 0.013, -0.011),
-        (1.450, 0.011, 0.009, -0.009),
-        (1.400, 0.019, 0.005, -0.007),
-        (1.340, 0.026, 0.005, -0.007),
-        (1.275, 0.030, 0.005, -0.005),  # tucks cleanly into waistcoat V-neck at Z=1.28!
+        (1.492, 0.018, 0.010, -0.008),
+        (1.476, 0.016, 0.014, -0.011),
+        (1.458, 0.012, 0.010, -0.009),
+        (1.430, 0.016, 0.006, -0.008),
+        (1.395, 0.021, 0.006, -0.008),
+        (1.355, 0.025, 0.006, -0.008),
+        (1.315, 0.029, 0.006, -0.007),
+        (1.275, 0.031, 0.005, -0.005),
     ]
     t_rings = []
     for z, hw, th, ye in stations:
         cy = front_shirt_y(z) + ye
         t_rings.append([
             bm_t.verts.new((-hw, cy, z)),
+            bm_t.verts.new((-hw * 0.55, cy - th * 0.85, z)),
             bm_t.verts.new((0.0, cy - th, z)),
+            bm_t.verts.new((hw * 0.55, cy - th * 0.85, z)),
             bm_t.verts.new((hw,  cy, z)),
-            bm_t.verts.new((0.0, cy + th * 0.4, z)),
+            bm_t.verts.new((0.0, cy + th * 0.35, z)),
         ])
     for i in range(len(t_rings) - 1):
-        for k in range(4):
-            nk = (k + 1) % 4
+        n_k = len(t_rings[i])
+        for k in range(n_k):
+            nk = (k + 1) % n_k
             bm_t.faces.new((t_rings[i][k], t_rings[i][nk], t_rings[i + 1][nk], t_rings[i + 1][k]))
     bm_t.faces.new(t_rings[0][::-1])
     bm_t.faces.new(t_rings[-1])
@@ -767,21 +955,32 @@ def tailor_outfit_b_indoor_detective(suit_b, body_obj, rig, mat_casual_b, mat_wa
     bm_t.free()
     tie = bpy.data.objects.new("Arthur_Tie_Indoor", tie_mesh)
     bpy.context.collection.objects.link(tie)
+    sub_t = tie.modifiers.new("SmoothTie", "SUBSURF")
+    sub_t.levels = 1
+    sub_t.render_levels = 1
+    set_active(tie)
+    bpy.ops.object.modifier_apply(modifier=sub_t.name)
     set_smooth_shading(tie)
     smart_unwrap_box_uv(tie, scale=5.0)
     transfer_weights_from_body(tie, body_obj, rig, blur_iterations=2)
-    assign_single_material(tie, mat_leather)  # or tie material? Let's keep dedicated Tie or consolidated mat!
+    assign_single_material(tie, mat_leather)
 
-    # 4. Sleek Weathered Brown Leather Shoulder Holster Harness + 5 Waistcoat Buttons (joined cleanly)
-    def vest_surface_y(x_val, z_val, front=True):
-        near = [v.co.y for v in vest.data.vertices if abs(v.co.x - x_val) < 0.035 and abs(v.co.z - z_val) < 0.035]
-        if not near:
-            return -0.155 if front else 0.145
-        return (min(near) - 0.005) if front else (max(near) + 0.005)
+    # 4. Conformed Zero-Clipping Leather Shoulder Holster Harness + Contoured Pouches + X-Back Yoke Plate + 5 Buttons
+    def vest_and_shirt_y(x_val, z_val, front=True):
+        pts = [v.co.y for v in vest.data.vertices if abs(v.co.x - x_val) < 0.045 and abs(v.co.z - z_val) < 0.045]
+        pts += [v.co.y for v in suit_b.data.vertices if abs(v.co.x - x_val) < 0.045 and abs(v.co.z - z_val) < 0.045]
+        if not pts:
+            return -0.165 if front else 0.160
+        return (min(pts) - 0.008) if front else (max(pts) + 0.011)
+
+    def max_side_x(side_sgn, z_val, y_val):
+        pts = [side_sgn * v.co.x for v in vest.data.vertices if side_sgn * v.co.x > 0 and abs(v.co.z - z_val) < 0.045 and abs(v.co.y - y_val) < 0.06]
+        pts += [side_sgn * v.co.x for v in suit_b.data.vertices if side_sgn * v.co.x > 0 and abs(v.co.z - z_val) < 0.045 and abs(v.co.y - y_val) < 0.06 and abs(v.co.x) < 0.24]
+        return side_sgn * ((max(pts) if pts else 0.17) + 0.010)
 
     bm_h = bmesh.new()
 
-    def add_strap_tube(pts, width=0.025, thick=0.0055):
+    def add_strap_ribbon(pts, width=0.025, thick=0.0055):
         s_rings = []
         for idx, p in enumerate(pts):
             p = Vector(p)
@@ -809,26 +1008,43 @@ def tailor_outfit_b_indoor_detective(suit_b, body_obj, rig, mat_casual_b, mat_wa
                 nk = (k + 1) % 4
                 bm_h.faces.new((s_rings[i][k], s_rings[i][nk], s_rings[i + 1][nk], s_rings[i + 1][k]))
 
+    # Conformed front-over-shoulder-to-X-back straps riding cleanly OUTSIDE waistcoat & shirt (zero clipping!)
+    back_yoke_y = max(vest_and_shirt_y(0.0, 1.34, False), vest_and_shirt_y(0.04, 1.34, False)) + 0.004
     for side in (-1.0, 1.0):
         pts = [
-            (side * 0.165, vest_surface_y(side * 0.15, 1.18, True) + 0.04, 1.18),
-            (side * 0.155, vest_surface_y(side * 0.14, 1.32, True) - 0.004, 1.32),
-            (side * 0.140, vest_surface_y(side * 0.13, 1.44, True) - 0.004, 1.44),
-            (side * 0.125, -0.015, 1.545),
-            (side * 0.115, vest_surface_y(side * 0.11, 1.43, False) + 0.005, 1.43),
-            (side * 0.032, vest_surface_y(side * 0.03, 1.33, False) + 0.006, 1.33),
-            (-side * 0.115, vest_surface_y(-side * 0.11, 1.23, False) + 0.006, 1.23),
-            (-side * 0.175, 0.010, 1.18),
+            (max_side_x(side, 1.21, -0.02), -0.02, 1.21),
+            (side * 0.155, vest_and_shirt_y(side * 0.15, 1.28, True), 1.28),
+            (side * 0.145, vest_and_shirt_y(side * 0.14, 1.38, True), 1.38),
+            (side * 0.132, vest_and_shirt_y(side * 0.13, 1.48, True), 1.48),
+            (side * 0.125, -0.015, 1.552),  # shoulder crest
+            (side * 0.118, vest_and_shirt_y(side * 0.11, 1.48, False) + 0.004, 1.48),
+            (side * 0.075, vest_and_shirt_y(side * 0.07, 1.40, False) + 0.004, 1.40),
+            (side * 0.025, back_yoke_y, 1.34),  # meets central leather X-back yoke plate cleanly
+            (side * 0.075, vest_and_shirt_y(side * 0.07, 1.28, False) + 0.004, 1.28),
+            (side * 0.140, vest_and_shirt_y(side * 0.14, 1.23, False) + 0.004, 1.23),
+            (max_side_x(side, 1.20, 0.03), 0.03, 1.20),
         ]
-        add_strap_tube(pts)
+        add_strap_ribbon(pts, width=0.024, thick=0.0055)
 
-    # Underarm leather holster pouch (left side) + right mag pouch
-    bmesh.ops.create_cube(bm_h, size=1.0, matrix=Matrix.Translation((0.185, -0.020, 1.195)) @ Euler((0.20, 0.08, -0.14)).to_matrix().to_4x4() @ Matrix.Diagonal((0.036, 0.080, 0.140, 1.0)))
-    bmesh.ops.create_cube(bm_h, size=1.0, matrix=Matrix.Translation((-0.185, -0.010, 1.205)) @ Euler((0.08, -0.08, 0.12)).to_matrix().to_4x4() @ Matrix.Diagonal((0.028, 0.068, 0.100, 1.0)))
+    # Central X-Back Leather Yoke Plate + 4 Brass Rivets (clean authentic 1998 detective back silhouette!)
+    yoke_m = Matrix.Translation((0.0, back_yoke_y + 0.002, 1.34)) @ Matrix.Diagonal((0.088, 0.009, 0.082, 1.0))
+    bmesh.ops.create_cube(bm_h, size=1.0, matrix=yoke_m)
+    for rx in (-0.026, 0.026):
+        for rz in (-0.022, 0.022):
+            rv_m = Matrix.Translation((rx, back_yoke_y + 0.008, 1.34 + rz)) @ Euler((math.pi / 2.0, 0.0, 0.0)).to_matrix().to_4x4()
+            bmesh.ops.create_cone(bm_h, cap_ends=True, cap_tris=False, segments=10, radius1=0.005, radius2=0.0045, depth=0.004, matrix=rv_m)
+
+    # Contoured, beveled underarm leather holster pouch (left) & dual-mag leather pouch (right)
+    hx_l = max_side_x(1.0, 1.19, -0.02) + 0.012
+    hx_r = max_side_x(-1.0, 1.20, -0.01) - 0.010
+    ret_l = bmesh.ops.create_cube(bm_h, size=1.0, matrix=Matrix.Translation((hx_l, -0.020, 1.195)) @ Euler((0.20, 0.08, -0.14)).to_matrix().to_4x4() @ Matrix.Diagonal((0.036, 0.080, 0.142, 1.0)))
+    ret_r = bmesh.ops.create_cube(bm_h, size=1.0, matrix=Matrix.Translation((hx_r, -0.010, 1.205)) @ Euler((0.08, -0.08, 0.12)).to_matrix().to_4x4() @ Matrix.Diagonal((0.028, 0.068, 0.102, 1.0)))
+    pouch_edges = list({e for v in ret_l["verts"] + ret_r["verts"] for e in v.link_edges})
+    bmesh.ops.bevel(bm_h, geom=pouch_edges, offset=0.007, segments=2, affect="EDGES", clamp_overlap=True)
 
     # 5 Waistcoat antique buttons down center front
     for bz_btn in (1.260, 1.205, 1.150, 1.095, 1.040):
-        by_btn = vest_surface_y(0.0, bz_btn, True) - 0.003
+        by_btn = vest_and_shirt_y(0.0, bz_btn, True) + 0.002
         bt_m = Matrix.Translation((0.0, by_btn, bz_btn)) @ Euler((math.pi / 2.0, 0.0, 0.0)).to_matrix().to_4x4()
         bmesh.ops.create_cone(bm_h, cap_ends=True, cap_tris=False, segments=12, radius1=0.0075, radius2=0.007, depth=0.005, matrix=bt_m)
 
@@ -1127,8 +1343,13 @@ def main():
     # Keep teeth clean matte ivory using Mat_Char_Arthur_Eyes? Better: use dedicated Teeth mat or Eyes (7-8 slots total)
     mat_teeth = get_or_create_material("Mat_Char_Arthur_Teeth", (0.76, 0.72, 0.64, 1.0), roughness=0.38)
     assign_single_material(parts["teeth"], mat_teeth)
+    # Consolidate Eyebrows & Eyelashes into one shared UV atlas material (Mat_Char_Arthur_Brows) to cut draw calls to <= 8 on Outfit A!
+    for uv_loop in parts["brows"].data.uv_layers.active.data:
+        uv_loop.uv.x *= 0.5
+    for uv_loop in parts["lashes"].data.uv_layers.active.data:
+        uv_loop.uv.x = 0.5 + uv_loop.uv.x * 0.5
     assign_single_material(parts["brows"], mat_brows)
-    assign_single_material(parts["lashes"], mat_lashes)
+    assign_single_material(parts["lashes"], mat_brows)
     assign_single_material(parts["hair"], mat_hair)
     assign_single_material(parts["shoes"], mat_leather)
 
@@ -1150,8 +1371,27 @@ def main():
     # Export 4 original CC0 animations
     author_and_export_cc0_animations(rig)
 
-    master_blend = SOURCES_DIR / "arthur_vance_master.blend"
+    # Organize Blender scene into clean beginner-friendly Collections before saving v3_hero master!
+    def put_in_collection(col_name, objs):
+        col = bpy.data.collections.get(col_name) or bpy.data.collections.new(col_name)
+        if col.name not in bpy.context.scene.collection.children:
+            bpy.context.scene.collection.children.link(col)
+        for o in objs:
+            if o is None:
+                continue
+            for old_c in list(o.users_collection):
+                old_c.objects.unlink(o)
+            col.objects.link(o)
+
+    put_in_collection("01_Rig_And_Body", [rig, body, body_a, body_b])
+    put_in_collection("02_Head_Hair_Eyes", [parts["eyes"], parts["cornea"], parts["teeth"], parts["brows"], parts["lashes"], parts["hair"]])
+    put_in_collection("03_OutfitA_TrenchOvercoat", [coat_a, belt_a, parts["shoes"]])
+    put_in_collection("04_OutfitB_IndoorDetective", [casual_b, vest_b, tie_b, holster_b])
+
+    master_blend = SOURCES_DIR / "arthur_vance_master_v3_hero.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(master_blend))
+    # Also update active arthur_vance_master.blend (v1_baseline & v2_sprint1_backup remain untouched!)
+    bpy.ops.wm.save_as_mainfile(filepath=str(SOURCES_DIR / "arthur_vance_master.blend"))
 
     ud = LocationService.get_user_data()
     manifest = {
@@ -1165,8 +1405,8 @@ def main():
         "mpfb_source_textures": {
             "skin_diffuse": os.path.join(ud, "skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.png"),
             "eye_diffuse": os.path.join(ud, "eyes/materials/grey_eye.png"),
-            "hair_diffuse": os.path.join(ud, "hair/short02/short02_diffuse.png"),
-            "hair_normal": os.path.join(ud, "hair/short02/short02_normal.png"),
+            "hair_diffuse": os.path.join(ud, "hair/short04/short04_diffuse.png"),
+            "hair_normal": "",
             "brows_diffuse": os.path.join(ud, "eyebrows/eyebrow001/eyebrow001.png"),
             "lashes_diffuse": os.path.join(ud, "eyelashes/eyelashes01/eyelashes01.png"),
             "teeth_diffuse": os.path.join(ud, "teeth/teeth_base/teeth.png"),
