@@ -68,7 +68,17 @@ namespace VeritasMortis.Persistence
                 filmGrainEnabled = data.filmGrainEnabled,
                 fullscreen = data.fullscreen,
                 qualityLevel = data.qualityLevel,
-                resolutionIndex = data.resolutionIndex
+                resolutionIndex = data.resolutionIndex,
+                mouseSensitivity = data.mouseSensitivity,
+                invertY = data.invertY,
+                keyMoveForward = data.keyMoveForward,
+                keyMoveBackward = data.keyMoveBackward,
+                keyMoveLeft = data.keyMoveLeft,
+                keyMoveRight = data.keyMoveRight,
+                keyInteract = data.keyInteract,
+                keyInspect = data.keyInspect,
+                keyJournal = data.keyJournal,
+                keyPause = data.keyPause
             };
             payload.Sanitize();
 
@@ -81,11 +91,32 @@ namespace VeritasMortis.Persistence
                 }
 
                 var json = JsonUtility.ToJson(payload, true);
-                File.WriteAllText(resolvedPath, json);
+                var tempPath = resolvedPath + ".tmp";
+                File.WriteAllText(tempPath, json);
+                if (File.Exists(resolvedPath))
+                {
+                    File.Replace(tempPath, resolvedPath, null);
+                }
+                else
+                {
+                    File.Move(tempPath, resolvedPath);
+                }
                 return true;
             }
             catch (Exception ex)
             {
+                var tempPath = resolvedPath + ".tmp";
+                try
+                {
+                    if (File.Exists(tempPath))
+                    {
+                        File.Delete(tempPath);
+                    }
+                }
+                catch (Exception)
+                {
+                    // Best-effort cleanup of temp file.
+                }
                 Debug.LogError($"[UserSettingsService] Failed to save settings to '{resolvedPath}'. {ex.Message}");
                 return false;
             }
