@@ -63,6 +63,7 @@ Documentation/PreCaseProduction/QA/
 Documentation/ProductionMilestone/QA/
 Documentation/OvernightMission/VisualEvidence/
 Tools/AssetPipeline/NextStage/*.blend1
+Tools/AssetPipeline/Characters/*.blend
 Tools/AssetPipeline/Characters/*.blend1
 
 # Local-only character source files & non-redistributable Mixamo clips
