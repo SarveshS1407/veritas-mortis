@@ -106,7 +106,7 @@ namespace VeritasMortis.Investigation.Suspects
         }
 
         /// <summary>Evaluates a suspect's live investigative status from discovered evidence without spoiling the culprit.</summary>
-        public SuspectRuntimeSnapshot EvaluateSuspect(string suspectId, ICollection<string> discoveredClueIds)
+        public SuspectRuntimeSnapshot EvaluateSuspect(string suspectId, IEnumerable<string> discoveredClueIds)
         {
             SuspectProfileData profile = FindProfile(suspectId);
             if (profile == null) return null;
@@ -147,7 +147,7 @@ namespace VeritasMortis.Investigation.Suspects
             return new SuspectRuntimeSnapshot(profile, status, foundContradictions, linkedFound, questioned);
         }
 
-        public List<SuspectRuntimeSnapshot> EvaluateAllSuspects(ICollection<string> discoveredClueIds)
+        public List<SuspectRuntimeSnapshot> EvaluateAllSuspects(IEnumerable<string> discoveredClueIds)
         {
             var list = new List<SuspectRuntimeSnapshot>(profiles.Count);
             for (int i = 0; i < profiles.Count; i++)
@@ -159,7 +159,7 @@ namespace VeritasMortis.Investigation.Suspects
         }
 
         /// <summary>Returns timeline events that are either established baseline facts/testimony or unlocked by discovered clues.</summary>
-        public List<CaseTimelineEventRecord> GetVisibleTimelineEvents(ICollection<string> discoveredClueIds)
+        public List<CaseTimelineEventRecord> GetVisibleTimelineEvents(IEnumerable<string> discoveredClueIds)
         {
             var discoveredSet = discoveredClueIds != null
                 ? new HashSet<string>(discoveredClueIds, StringComparer.Ordinal)

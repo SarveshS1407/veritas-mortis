@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using VeritasMortis.Core;
 using VeritasMortis.Core.Input;
 using VeritasMortis.Investigation.Interaction;
+using VeritasMortis.Investigation.Suspects;
 using VeritasMortis.Persistence;
 
 namespace VeritasMortis.Investigation.Case01
@@ -63,8 +64,13 @@ namespace VeritasMortis.Investigation.Case01
         [SerializeField] private Button btnReturnArchive;
         [SerializeField] private Button btnReturnMainMenu;
 
+        [Header("Suspect List & Archival Dossier Overlay")]
+        [SerializeField] private SuspectDossierPanelController suspectDossierPanel;
+        [SerializeField] private Button btnOpenSuspectsFromJournal;
+
         private readonly LockedAnnexJournalState journal = new LockedAnnexJournalState();
         private readonly Dictionary<string, Texture2D> textureCache = new Dictionary<string, Texture2D>();
+        private SuspectInvestigationService suspectService;
 
         private bool reducedMotion;
         private string currentZoneLabel = "SUB-BASEMENT CORRIDOR  •  NIGHT DESK";
@@ -72,8 +78,11 @@ namespace VeritasMortis.Investigation.Case01
         private bool cursorLockedPreferred = true;
 
         public LockedAnnexJournalState Journal => journal;
+        public SuspectDossierPanelController SuspectDossier => suspectDossierPanel;
+        public SuspectInvestigationService SuspectService => suspectService;
         public bool IsInspectionOpen => inspectionModalRoot != null && inspectionModalRoot.activeSelf;
         public bool IsJournalOpen => journalModalRoot != null && journalModalRoot.activeSelf;
+        public bool IsSuspectsOpen => suspectDossierPanel != null && suspectDossierPanel.IsOpen;
         public bool IsPauseOpen => pauseModalRoot != null && pauseModalRoot.activeSelf;
         public string CurrentZoneLabel => currentZoneLabel;
 
@@ -92,6 +101,7 @@ namespace VeritasMortis.Investigation.Case01
 
             BindButtons();
             SubscribeInteractables();
+            InitializeSuspectSystem();
         }
 
         private void Start()
@@ -150,6 +160,10 @@ namespace VeritasMortis.Investigation.Case01
                 {
                     CloseInspection();
                 }
+                else if (IsSuspectsOpen)
+                {
+                    SetSuspectsOpen(false);
+                }
                 else if (IsJournalOpen)
                 {
                     SetJournalOpen(false);
@@ -165,6 +179,14 @@ namespace VeritasMortis.Investigation.Case01
                 return;
             }
 
+            // [U] toggles Archival Suspect List & Suspect Dossier Overlay
+            if (!IsPauseOpen && UnityEngine.Input.GetKeyDown(KeyCode.U))
+            {
+                if (IsInspectionOpen) CloseInspection();
+                SetSuspectsOpen(!IsSuspectsOpen);
+                return;
+            }
+
             // [J] or [Tab] toggles Case Journal & Deduction Board
             if (!IsPauseOpen && (input.GetActionDown(VeritasInputAction.Journal) || UnityEngine.Input.GetKeyDown(KeyCode.Tab)))
             {
@@ -174,7 +196,7 @@ namespace VeritasMortis.Investigation.Case01
             }
 
             // Left-click during gameplay interacts with focused object (or re-locks cursor if unlocked)
-            if (!IsInspectionOpen && !IsJournalOpen && !IsPauseOpen)
+            if (!IsInspectionOpen && !IsJournalOpen && !IsSuspectsOpen && !IsPauseOpen)
             {
                 if (UnityEngine.Input.GetMouseButtonDown(0))
                 {
@@ -220,11 +242,13 @@ namespace VeritasMortis.Investigation.Case01
             }
 
             if (journalModalRoot != null) journalModalRoot.SetActive(false);
+            if (suspectDossierPanel != null) suspectDossierPanel.SetOpen(false);
             if (pauseModalRoot != null) pauseModalRoot.SetActive(false);
             if (explorationHudRoot != null) explorationHudRoot.SetActive(false);
 
             SetUiContext(InputContext.Inspection);
             RefreshHudCounts();
+            if (suspectDossierPanel != null) suspectDossierPanel.RefreshView();
 
             if (newDeduction != null)
             {
@@ -253,6 +277,7 @@ namespace VeritasMortis.Investigation.Case01
             if (open)
             {
                 if (inspectionModalRoot != null) inspectionModalRoot.SetActive(false);
+                if (suspectDossierPanel != null) suspectDossierPanel.SetOpen(false);
                 if (pauseModalRoot != null) pauseModalRoot.SetActive(false);
                 if (explorationHudRoot != null) explorationHudRoot.SetActive(false);
                 if (journalModalRoot != null) journalModalRoot.SetActive(true);
@@ -264,6 +289,52 @@ namespace VeritasMortis.Investigation.Case01
             {
                 if (journalModalRoot != null) journalModalRoot.SetActive(false);
                 EnterGameplayMode();
+            }
+        }
+
+        /// <summary>Opens or closes the archival Suspect List & Individual Suspect Dossier overlay.</summary>
+        public void SetSuspectsOpen(bool open)
+        {
+            if (suspectDossierPanel == null) return;
+            if (open)
+            {
+                if (inspectionModalRoot != null) inspectionModalRoot.SetActive(false);
+                if (journalModalRoot != null) journalModalRoot.SetActive(false);
+                if (pauseModalRoot != null) pauseModalRoot.SetActive(false);
+                if (explorationHudRoot != null) explorationHudRoot.SetActive(false);
+                suspectDossierPanel.SetOpen(true);
+                SetUiContext(InputContext.UI);
+                if (audioController != null) audioController.PlayPaperInspect();
+            }
+            else
+            {
+                suspectDossierPanel.SetOpen(false);
+                EnterGameplayMode();
+            }
+        }
+
+        public void WireSuspectDossierPanel(SuspectDossierPanelController panel, Button openFromJournalBtn)
+        {
+            suspectDossierPanel = panel;
+            btnOpenSuspectsFromJournal = openFromJournalBtn;
+        }
+
+        private void InitializeSuspectSystem()
+        {
+            suspectService = SuspectInvestigationService.CreateForCase01();
+            suspectService.LoadState();
+            if (suspectDossierPanel != null)
+            {
+                suspectDossierPanel.Initialize(
+                    suspectService,
+                    () => journal.DiscoveredClueIds,
+                    () => SetSuspectsOpen(false),
+                    () => SetJournalOpen(true));
+                suspectDossierPanel.SetOpen(false);
+            }
+            if (btnOpenSuspectsFromJournal != null)
+            {
+                btnOpenSuspectsFromJournal.onClick.AddListener(() => SetSuspectsOpen(true));
             }
         }
 
@@ -555,7 +626,7 @@ namespace VeritasMortis.Investigation.Case01
             {
                 string interactKey = VeritasInputService.Instance.GetBindingDisplayName(VeritasInputAction.Interact);
                 string journalKey = VeritasInputService.Instance.GetBindingDisplayName(VeritasInputAction.Journal);
-                controlStripText.text = $"[WASD] EXPLORE  •  [MOUSE] LOOK  •  [{interactKey}/LMB] INSPECT / OPEN DOOR  •  [{journalKey}/TAB] CASE JOURNAL  •  [ESC] PAUSE / ARCHIVE";
+                controlStripText.text = $"[WASD] EXPLORE  •  [MOUSE] LOOK  •  [{interactKey}/LMB] INSPECT / OPEN DOOR  •  [{journalKey}/TAB] JOURNAL  •  [U] SUSPECTS  •  [ESC] PAUSE";
             }
         }
 

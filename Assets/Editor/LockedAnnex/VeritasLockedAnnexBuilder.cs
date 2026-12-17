@@ -9,6 +9,7 @@ using VeritasMortis.Core;
 using VeritasMortis.Investigation;
 using VeritasMortis.Investigation.Case01;
 using VeritasMortis.Investigation.Interaction;
+using VeritasMortis.Investigation.Suspects;
 
 namespace VeritasMortis.Editor.LockedAnnex
 {
@@ -620,9 +621,14 @@ namespace VeritasMortis.Editor.LockedAnnex
             var jDed = CreateLabel(jCard.transform, "JournalDeductionsText", "", bodyFont, 14, FontStyle.Normal, new Color(0.90f, 0.86f, 0.78f, 1f), TextAnchor.UpperLeft, new Vector2(0.54f, 0f), new Vector2(1f, 1f), new Vector2(12f, 114f), new Vector2(-32f, -112f));
             var jOut = CreateLabel(jCard.transform, "JournalOutcomeText", "", monoFont, 12, FontStyle.Bold, new Color(0.88f, 0.72f, 0.40f, 1f), TextAnchor.MiddleLeft, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(32f, 76f), new Vector2(-32f, 108f));
 
-            var btnFileAcc = CreateButton(jCard.transform, "BtnFileAccusation", "▸  FILE OFFICIAL ACCUSATION REPORT", monoFont, 13, new Vector2(0f, 0f), new Vector2(0.45f, 0f), new Vector2(32f, 22f), new Vector2(-8f, 68f), new Color(0.44f, 0.13f, 0.10f, 0.96f), new Color(0.98f, 0.93f, 0.84f, 1f));
-            var btnCloseJournal = CreateButton(jCard.transform, "BtnCloseJournal", "RETURN TO CRIME SCENE [J / ESC]", monoFont, 13, new Vector2(0.60f, 0f), new Vector2(1f, 0f), new Vector2(8f, 22f), new Vector2(-32f, 68f), new Color(0.14f, 0.12f, 0.11f, 0.96f), new Color(0.90f, 0.84f, 0.74f, 1f));
+            var btnFileAcc = CreateButton(jCard.transform, "BtnFileAccusation", "▸  FILE OFFICIAL ACCUSATION REPORT", monoFont, 13, new Vector2(0f, 0f), new Vector2(0.38f, 0f), new Vector2(32f, 22f), new Vector2(-8f, 68f), new Color(0.44f, 0.13f, 0.10f, 0.96f), new Color(0.98f, 0.93f, 0.84f, 1f));
+            var btnOpenSuspects = CreateButton(jCard.transform, "BtnOpenSuspects", "SUSPECT ROSTER & DOSSIERS [U]", monoFont, 13, new Vector2(0.40f, 0f), new Vector2(0.68f, 0f), new Vector2(4f, 22f), new Vector2(-4f, 68f), new Color(0.22f, 0.16f, 0.12f, 0.96f), new Color(0.94f, 0.86f, 0.68f, 1f));
+            var btnCloseJournal = CreateButton(jCard.transform, "BtnCloseJournal", "RETURN TO CRIME SCENE [J / ESC]", monoFont, 13, new Vector2(0.70f, 0f), new Vector2(1f, 0f), new Vector2(8f, 22f), new Vector2(-32f, 68f), new Color(0.14f, 0.12f, 0.11f, 0.96f), new Color(0.90f, 0.84f, 0.74f, 1f));
             journalRoot.SetActive(false);
+
+            // 5. ARCHIVAL SUSPECT LIST & SUSPECT DOSSIER OVERLAY ([U])
+            var suspectPanel = BuildSuspectDossierOverlay(canvasGo.transform, displayFont, monoFont, bodyFont);
+            ctrl.WireSuspectDossierPanel(suspectPanel, btnOpenSuspects);
 
             // 4. PAUSE OVERLAY
             var pauseRoot = CreatePanel(canvasGo.transform, "PauseOverlay", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.015f, 0.014f, 0.012f, 0.80f));
@@ -639,6 +645,85 @@ namespace VeritasMortis.Editor.LockedAnnex
                 inspectRoot, inspectImg, iCat, iTitle, iZone, iSummary, iDetail, iLead, btnCloseInspect,
                 journalRoot, jClues, jDed, jOut, btnFileAcc, btnCloseJournal,
                 pauseRoot, btnResume, btnArchive, btnMenu);
+        }
+
+        private static SuspectDossierPanelController BuildSuspectDossierOverlay(Transform canvasParent, Font displayFont, Font monoFont, Font bodyFont)
+        {
+            var root = CreatePanel(canvasParent, "SuspectDossierOverlay", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.015f, 0.014f, 0.012f, 0.88f));
+            var panelCtrl = root.AddComponent<SuspectDossierPanelController>();
+
+            var card = CreatePanel(root.transform, "SuspectCard", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-760f, -430f), new Vector2(760f, 430f), new Color(0.052f, 0.047f, 0.042f, 0.99f));
+            CreatePanel(card.transform, "TopBrassRule", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -3f), Vector2.zero, new Color(0.76f, 0.58f, 0.28f, 0.90f));
+            CreateLabel(card.transform, "SuspectsTitle", "CASE 01 — PERSONS OF INTEREST & WITNESS DOSSIERS", displayFont, 29, FontStyle.Bold, new Color(0.96f, 0.92f, 0.84f, 1f), TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(32f, -68f), new Vector2(-32f, -18f));
+
+            // Left column: Roster (3 clickable cards) + Victim summary card
+            CreateLabel(card.transform, "RosterHeading", "ACTIVE CASE ROSTER  (SELECT TO INSPECT)", monoFont, 11, FontStyle.Bold, new Color(0.84f, 0.68f, 0.38f, 1f), TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(0.32f, 1f), new Vector2(32f, -100f), new Vector2(-10f, -76f));
+            var rButtons = new Button[3];
+            var rLabels = new Text[3];
+            var rBgs = new Image[3];
+            for (int i = 0; i < 3; i++)
+            {
+                float top = -108f - i * 116f;
+                float bot = top - 104f;
+                var btn = CreateButton(card.transform, $"BtnSuspectRow_{i}", $"SUSPECT {i + 1}", bodyFont, 13, new Vector2(0f, 1f), new Vector2(0.32f, 1f), new Vector2(32f, bot), new Vector2(-10f, top), new Color(0.10f, 0.09f, 0.08f, 0.92f), new Color(0.92f, 0.88f, 0.80f, 1f));
+                var lbl = btn.GetComponentInChildren<Text>();
+                if (lbl != null)
+                {
+                    lbl.alignment = TextAnchor.MiddleLeft;
+                    lbl.rectTransform.offsetMin = new Vector2(14f, 8f);
+                    lbl.rectTransform.offsetMax = new Vector2(-14f, -8f);
+                }
+                rButtons[i] = btn;
+                rLabels[i] = lbl;
+                rBgs[i] = btn.GetComponent<Image>();
+            }
+
+            var victimBox = CreatePanel(card.transform, "VictimSummaryBox", new Vector2(0f, 0f), new Vector2(0.32f, 0f), new Vector2(32f, 92f), new Vector2(-10f, 224f), new Color(0.08f, 0.065f, 0.060f, 0.94f));
+            CreatePanel(victimBox.transform, "VictimAccent", new Vector2(0f, 0f), new Vector2(0f, 1f), Vector2.zero, new Vector2(3f, 0f), new Color(0.62f, 0.16f, 0.14f, 0.95f));
+            var victimTxt = CreateLabel(victimBox.transform, "VictimSummaryText", "", bodyFont, 12, FontStyle.Normal, new Color(0.84f, 0.78f, 0.70f, 1f), TextAnchor.UpperLeft, Vector2.zero, Vector2.one, new Vector2(14f, 10f), new Vector2(-12f, -10f));
+
+            // Right column: Portrait + Identity Header + 4 Functional Tabs + Dossier Body
+            var portraitFrame = CreatePanel(card.transform, "PortraitFrame", new Vector2(0.34f, 1f), new Vector2(0.34f, 1f), new Vector2(10f, -318f), new Vector2(204f, -78f), new Color(0.14f, 0.12f, 0.10f, 1f));
+            var pImgGo = new GameObject("SuspectPortraitImage", typeof(RectTransform), typeof(RawImage));
+            pImgGo.transform.SetParent(portraitFrame.transform, false);
+            var pImgRt = pImgGo.GetComponent<RectTransform>();
+            pImgRt.anchorMin = Vector2.zero;
+            pImgRt.anchorMax = Vector2.one;
+            pImgRt.offsetMin = new Vector2(6f, 6f);
+            pImgRt.offsetMax = new Vector2(-6f, -6f);
+            var portraitImg = pImgGo.GetComponent<RawImage>();
+
+            var nameTxt = CreateLabel(card.transform, "SuspectName", "Capt. Martin Hollis", displayFont, 34, FontStyle.Bold, new Color(0.96f, 0.92f, 0.84f, 1f), TextAnchor.MiddleLeft, new Vector2(0.34f, 1f), new Vector2(1f, 1f), new Vector2(224f, -126f), new Vector2(-32f, -76f));
+            var metaTxt = CreateLabel(card.transform, "SuspectMeta", "", monoFont, 12, FontStyle.Normal, new Color(0.80f, 0.75f, 0.66f, 1f), TextAnchor.UpperLeft, new Vector2(0.34f, 1f), new Vector2(1f, 1f), new Vector2(224f, -182f), new Vector2(-32f, -130f));
+
+            var badgeObj = CreatePanel(card.transform, "StatusBadgeBg", new Vector2(0.34f, 1f), new Vector2(0.34f, 1f), new Vector2(224f, -226f), new Vector2(540f, -190f), new Color(0.46f, 0.30f, 0.10f, 0.94f));
+            var badgeBg = badgeObj.GetComponent<Image>();
+            var badgeTxt = CreateLabel(badgeObj.transform, "StatusBadgeText", "ALIBI UNVERIFIED", monoFont, 12, FontStyle.Bold, new Color(0.98f, 0.94f, 0.86f, 1f), TextAnchor.MiddleCenter, Vector2.zero, Vector2.one, new Vector2(10f, 2f), new Vector2(-10f, -2f));
+
+            var btnQuestioned = CreateButton(card.transform, "BtnLogQuestioned", "LOG FIELD QUESTIONING", monoFont, 12, new Vector2(0.34f, 1f), new Vector2(0.34f, 1f), new Vector2(556f, -226f), new Vector2(860f, -190f), new Color(0.18f, 0.16f, 0.14f, 0.96f), new Color(0.92f, 0.86f, 0.74f, 1f));
+            var btnQuestionedTxt = btnQuestioned.GetComponentInChildren<Text>();
+
+            // 4 Functional Dossier Tabs
+            var tabProfile = CreateButton(card.transform, "BtnTabProfile", "PROFILE & ALIBI", monoFont, 11, new Vector2(0.34f, 1f), new Vector2(0.50f, 1f), new Vector2(224f, -280f), new Vector2(-4f, -242f), new Color(0.24f, 0.14f, 0.10f, 0.95f), new Color(0.96f, 0.91f, 0.82f, 1f));
+            var tabStatements = CreateButton(card.transform, "BtnTabStatements", "STATEMENTS", monoFont, 11, new Vector2(0.50f, 1f), new Vector2(0.66f, 1f), new Vector2(4f, -280f), new Vector2(-4f, -242f), new Color(0.14f, 0.12f, 0.10f, 0.95f), new Color(0.90f, 0.84f, 0.74f, 1f));
+            var tabLinks = CreateButton(card.transform, "BtnTabLinks", "EVIDENCE & LINKS", monoFont, 11, new Vector2(0.66f, 1f), new Vector2(0.83f, 1f), new Vector2(4f, -280f), new Vector2(-4f, -242f), new Color(0.14f, 0.12f, 0.10f, 0.95f), new Color(0.90f, 0.84f, 0.74f, 1f));
+            var tabTimeline = CreateButton(card.transform, "BtnTabTimeline", "TIMELINE", monoFont, 11, new Vector2(0.83f, 1f), new Vector2(1f, 1f), new Vector2(4f, -280f), new Vector2(-32f, -242f), new Color(0.14f, 0.12f, 0.10f, 0.95f), new Color(0.90f, 0.84f, 0.74f, 1f));
+
+            var bodyPanel = CreatePanel(card.transform, "DossierBodyBg", new Vector2(0.34f, 0f), new Vector2(1f, 1f), new Vector2(10f, 92f), new Vector2(-32f, -334f), new Color(0.036f, 0.033f, 0.030f, 0.94f));
+            var sectionHeading = CreateLabel(bodyPanel.transform, "SectionHeading", "PROFILE, APPEARANCE & ALIBI RECORD", monoFont, 12, FontStyle.Bold, new Color(0.86f, 0.68f, 0.36f, 1f), TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(18f, -36f), new Vector2(-18f, -8f));
+            var bodyTxt = CreateLabel(bodyPanel.transform, "DossierBodyText", "", bodyFont, 14, FontStyle.Normal, new Color(0.88f, 0.84f, 0.76f, 1f), TextAnchor.UpperLeft, Vector2.zero, Vector2.one, new Vector2(18f, 14f), new Vector2(-18f, -44f));
+
+            // Footer action buttons
+            var btnOpenJournal = CreateButton(card.transform, "BtnSuspectsToJournal", "OPEN EVIDENCE JOURNAL & DEDUCTIONS [J]", monoFont, 13, new Vector2(0f, 0f), new Vector2(0.46f, 0f), new Vector2(32f, 24f), new Vector2(-8f, 70f), new Color(0.22f, 0.16f, 0.12f, 0.96f), new Color(0.94f, 0.86f, 0.68f, 1f));
+            var btnCloseDossier = CreateButton(card.transform, "BtnCloseSuspectDossier", "RETURN TO CRIME SCENE [U / ESC]", monoFont, 13, new Vector2(0.58f, 0f), new Vector2(1f, 0f), new Vector2(8f, 24f), new Vector2(-32f, 70f), new Color(0.36f, 0.14f, 0.10f, 0.96f), new Color(0.98f, 0.93f, 0.84f, 1f));
+
+            panelCtrl.WireUiReferences(
+                root, portraitImg, nameTxt, metaTxt, badgeBg, badgeTxt, victimTxt,
+                rButtons, rLabels, rBgs, sectionHeading, bodyTxt,
+                tabProfile, tabStatements, tabLinks, tabTimeline,
+                btnQuestioned, btnQuestionedTxt, btnOpenJournal, btnCloseDossier);
+            root.SetActive(false);
+            return panelCtrl;
         }
 
         private static GameObject CreateFullRect(Transform parent, string name)
