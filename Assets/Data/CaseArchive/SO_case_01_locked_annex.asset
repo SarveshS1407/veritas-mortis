@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7b8e4bc07dda4af7ba0ee1da8cc47c7, type: 3}
+  m_Name: SO_case_01_locked_annex
+  m_EditorClassIdentifier: 
+  caseId: case_01_locked_annex
+  fileCode: CASE 01
+  caseNumber: 1
+  title: THE ROOM THAT WAS LOCKED
+  classification: "HOMICIDE \u2014 LOCKED ROOM"
+  investigator: Arthur Vance
+  location: Ashdown County
+  year: 1998
+  incidentDateTime: "NOV 14, 1998 \u2014 02:17 A.M."
+  targetSceneName: Investigation_01_LockedAnnex
+  isAvailable: 1
+  availabilityStatus: OPEN INVESTIGATION
+  defaultStatus: 1
+  unlockRequirement: "Assigned to Detective Arthur Vance \u2014 Ready for active
+    field entry."
+  drawerIndex: 0
+  isPrototypeDestination: 1
+  destinationStatusNotice: 'PLAYABLE FOUNDATION BUILD: Launches Investigation_01_LockedAnnex
+    (Milestone 2.1 interactive scene foundation).'
+  summary: Night Records Clerk Thomas Hale was found dead inside Sheriff's Records
+    Annex B-04. The heavy oak door was deadbolted from within, yet county ledgers
+    list the annex as condemned and empty since 1987.
+  circumstances: At 02:17 A.M. on November 14, 1998, patrol response answered a silent
+    vault tamper signal from Sheriff's Records Annex B-04. Entry required breaching
+    the interior mortise deadbolt. No second exit exists on county blueprints, and
+    the high frosted clerestory window remained latched from inside.
+  initialObservations:
+  - Interior oak door bolt engaged fully from inside the annex; no forced entry marks
+    on corridor hinges.
+  - County property ledger lists Annex B-04 as condemned and stripped of fixtures
+    since October 1987.
+  - Single banker's lamp left burning over unsorted 1987 transfer folios; wristwatch
+    stopped at 01:49.
+  - Faint iron-rich smear detected along the inner brass transom pull; sample awaiting
+    forensic comparison.
+  redactedNote: "SUPPLEMENTAL: [REDACTED \u2014 1987 TRANSFER AUDIT]  \u2022  CLEARANCE:
+    SPECIAL ARCHIVAL OVERSIGHT"
+  documents:
+  - pageId: c01_doc_intake
+    pageNumberLabel: PAGE 01 / 03
+    documentTitle: "HOMICIDE INTAKE REPORT \u2014 FORM AC-98-0411"
+    documentDate: "NOV 14, 1998 \u2014 03:05 A.M."
+    classificationStamp: OPEN INVESTIGATION
+    bodyText: 'VICTIM: Thomas Hale (Age 49), Night Records Clerk, Ashdown County
+      Courthouse.
+
+      SCENE: Sheriff''s Records Annex B-04, Lower East Wing.
+
+
+      Responding
+      deputies forced the corridor oak door after a 02:17 A.M. pressure-strip alert.
+      Victim was discovered seated slumped beside the central ledger table. Interior
+      deadbolt was thrown fully home. No key was recovered on the floor beneath the
+      threshold.
+
+
+      County Registrar records insist Annex B-04 was decommissioned
+      following the 1987 basement flood, contradicting fresh ink entries dated within
+      48 hours of death.'
+    marginNote: 'A.V. Note: Check why 1987 audit boxes were moved back into B-04
+      without a custody voucher.'
+    isRedacted: 0
+    textureResourceKey: tex_ca_doc_case01_p1
+  - pageId: c01_doc_structural
+    pageNumberLabel: PAGE 02 / 03
+    documentTitle: ANNEX B-04 ARCHITECTURAL & LOCK INSPECTION
+    documentDate: "NOV 14, 1998 \u2014 04:40 A.M."
+    classificationStamp: FORENSIC BRIEF
+    bodyText: 'ENTRYWAYS: Single solid-core oak door (48mm thickness) fitted with
+      Sargent brass mortise deadbolt. Frame jambs intact prior to deputy ram.
+
+      WINDOWS:
+      One barred clerestory sash at 2.65m elevation; interior thumb-latch engaged,
+      exterior rain dust undisturbed.
+
+      VENTILATION: Cast-iron floor grate bolted
+      into stone slab; interior duct aperture measures 11cm x 18cm (impassable).
+
+
+      PRELIMINARY
+      ASSESSMENT: Physical egress after deadbolt engagement appears impossible without
+      mechanical intervention or unrecorded structural access.'
+    marginNote: Inspect upper doorframe & transom molding closely upon scene arrival.
+    isRedacted: 0
+    textureResourceKey: tex_ca_doc_case01_p2
+  - pageId: c01_doc_coroner
+    pageNumberLabel: PAGE 03 / 03
+    documentTitle: "PRELIMINARY CORONER MEMORANDUM \u2014 DR. E. MARLOWE"
+    documentDate: "NOV 14, 1998 \u2014 06:15 A.M."
+    classificationStamp: "RESTRICTED \u2014 MEDICAL"
+    bodyText: "ESTIMATED TIME OF DEATH: Between 01:30 A.M. and 02:00 A.M.\nOBSERVABLE
+      TRAUMA: Focal blunt impact to left occipital ridge; minor defensive abrasions
+      across right knuckles.\nTOXICOLOGY: Pending laboratory panel.\n\nREMARKS: Impact
+      angle indicates assailant stood behind and slightly right of the seated victim.
+      Victim's spectacles were folded neatly beside the blotter rather than dislodged
+      during a struggle\u2014suggesting the victim knew whoever entered B-04."
+    marginNote: Full autopsy transcript withheld until scene evidence is catalogued.
+    isRedacted: 0
+    textureResourceKey: tex_ca_doc_case01_p3
+  photographs:
+  - photoId: c01_photo_door
+    exhibitCode: PHOTO EX-01A
+    caption: Annex B-04 interior oak door and engaged brass deadbolt prior to latch
+      removal.
+    dateTaken: "NOV 14, 1998 \u2014 02:51 A.M."
+    photographerNote: "35mm Ilford HP5 \u2014 oblique flash highlights fresh scratch
+      arcs around cylinder collar."
+    textureResourceKey: tex_ca_photo_case01_door
+    isRedacted: 0
+  - photoId: c01_photo_desk
+    exhibitCode: PHOTO EX-01B
+    caption: Condemned records desk with burning banker's lamp and open 1987 transfer
+      ledger.
+    dateTaken: "NOV 14, 1998 \u2014 02:56 A.M."
+    photographerNote: Note folded spectacles and dry coffee ring undisturbed beside
+      blood-spotted margin.
+    textureResourceKey: tex_ca_photo_case01_desk
+    isRedacted: 0
+  - photoId: c01_photo_window
+    exhibitCode: PHOTO EX-01C
+    caption: High barred clerestory window showing intact interior latch and condensation
+      streaks.
+    dateTaken: "NOV 14, 1998 \u2014 03:02 A.M."
+    photographerNote: No disturbed dust on sill; exterior rainwater runoff continuous.
+    textureResourceKey: tex_ca_photo_case01_window
+    isRedacted: 0
+  evidencePreviews:
+  - evidenceId: c01_ev_01
+    exhibitCode: EX-01
+    label: Brass Mortise Cylinder
+    category: Hardware
+    shortObservation: Micro-scoring around interior thumb-turn spindle.
+  - evidenceId: c01_ev_02
+    exhibitCode: EX-02
+    label: 1987 Annex Transfer Ledger
+    category: Document
+    shortObservation: Three pages torn cleanly from November 1987 binding.
+  - evidenceId: c01_ev_03
+    exhibitCode: EX-03
+    label: Stopped Wristwatch (01:49)
+    category: Personal Effect
+    shortObservation: Cracked crystal; mainspring jammed mid-beat.
+  - evidenceId: c01_ev_04
+    exhibitCode: EX-04
+    label: "Swab \u2014 Transom Brass Pull"
+    category: Forensic Sample
+    shortObservation: Presumptive hemoglobin positive; lab cross-match queued.

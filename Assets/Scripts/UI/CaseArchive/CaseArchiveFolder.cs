@@ -116,8 +116,8 @@ namespace VeritasMortis.UI.CaseArchive
                 ? descriptor.Photographs[Mathf.Clamp(photoIndex, 0, descriptor.Photographs.Count - 1)].textureResourceKey
                 : "tex_ca_photo_sealed";
 
-            ApplyTextureToRenderer(documentPageRenderer, ref runtimeDocMat, LoadCachedTexture(docKey), 0.14f);
-            ApplyTextureToRenderer(photoPrintRenderer, ref runtimePhotoMat, LoadCachedTexture(photoKey), 0.62f);
+            ApplyTextureToRenderer(documentPageRenderer, ref runtimeDocMat, LoadCachedTexture(docKey), 0.08f, new Color(0.84f, 0.81f, 0.76f, 1f), flipUv180: false);
+            ApplyTextureToRenderer(photoPrintRenderer, ref runtimePhotoMat, LoadCachedTexture(photoKey), 0.36f, new Color(0.88f, 0.86f, 0.82f, 1f), flipUv180: true);
 
             // Tint the embossed archival wax seal on the front cover by status
             if (frontCoverRenderer != null)
@@ -230,7 +230,7 @@ namespace VeritasMortis.UI.CaseArchive
             transform.localPosition = restDeskLocalPos + new Vector3(0f, liftY, 0f);
         }
 
-        private static void ApplyTextureToRenderer(Renderer target, ref Material matSlot, Texture2D tex, float smoothness)
+        private static void ApplyTextureToRenderer(Renderer target, ref Material matSlot, Texture2D tex, float smoothness, Color tint, bool flipUv180)
         {
             if (target == null || tex == null)
             {
@@ -248,7 +248,9 @@ namespace VeritasMortis.UI.CaseArchive
             }
 
             matSlot.mainTexture = tex;
-            matSlot.color = Color.white;
+            matSlot.color = tint;
+            matSlot.mainTextureScale = flipUv180 ? new Vector2(-1f, 1f) : Vector2.one;
+            matSlot.mainTextureOffset = flipUv180 ? new Vector2(1f, 0f) : Vector2.zero;
         }
 
         private static Color GetSealColor(CaseStatus status)

@@ -87,6 +87,27 @@ namespace VeritasMortis.UI.CaseArchive
         [SerializeField] private Button confirmLaunchButton;
         [SerializeField] private Button confirmCancelButton;
 
+        [Header("Static Action Buttons")]
+        [SerializeField] private Button btnViewRoom;
+        [SerializeField] private Button btnViewCabinet;
+        [SerializeField] private Button btnViewDrawer;
+        [SerializeField] private Button btnViewDesk;
+        [SerializeField] private Button btnReturnMenu;
+        [SerializeField] private Button btnFilter;
+        [SerializeField] private Button btnSort;
+        [SerializeField] private Button btnDocThumb;
+        [SerializeField] private Button btnPhotoThumb;
+        [SerializeField] private Button btnPrevPage;
+        [SerializeField] private Button btnInspectDoc;
+        [SerializeField] private Button btnNextPhoto;
+        [SerializeField] private Button btnInspectPhoto;
+        [SerializeField] private Button btnZoomPrevDoc;
+        [SerializeField] private Button btnZoomNextDoc;
+        [SerializeField] private Button btnZoomCloseDoc;
+        [SerializeField] private Button btnZoomPrevPhoto;
+        [SerializeField] private Button btnZoomNextPhoto;
+        [SerializeField] private Button btnZoomClosePhoto;
+
         private readonly List<CaseDescriptor> allCases = new List<CaseDescriptor>();
         private readonly List<CaseDescriptor> visibleCases = new List<CaseDescriptor>();
         private readonly List<Button> listRowButtons = new List<Button>();
@@ -124,6 +145,83 @@ namespace VeritasMortis.UI.CaseArchive
 
             LoadUserPreferences();
             LoadProgressAndCases();
+            BindStaticButtons();
+        }
+
+        private void BindStaticButtons()
+        {
+            BindBtn(btnViewRoom, () => SetViewMode(CaseArchiveViewMode.RoomOverview));
+            BindBtn(btnViewCabinet, () => SetViewMode(CaseArchiveViewMode.FilingCabinetBrowse));
+            BindBtn(btnViewDrawer, () => SetViewMode(CaseArchiveViewMode.DrawerInspect));
+            BindBtn(btnViewDesk, () => SetViewMode(CaseArchiveViewMode.DossierDeskView));
+            BindBtn(btnReturnMenu, () => ReturnToMainMenu());
+            BindBtn(btnFilter, CycleFilterMode);
+            BindBtn(btnSort, CycleSortMode);
+            BindBtn(btnDocThumb, () => OpenDocumentZoom());
+            BindBtn(btnPhotoThumb, () => OpenPhotoZoom());
+            BindBtn(btnPrevPage, () => StepDocumentPage(-1));
+            BindBtn(btnInspectDoc, () => OpenDocumentZoom());
+            BindBtn(btnNextPhoto, () => StepEvidencePhoto(1));
+            BindBtn(btnInspectPhoto, () => OpenPhotoZoom());
+            BindBtn(openDossierActionButton, () => TryOpenConfirmation());
+            BindBtn(btnZoomPrevDoc, () => StepDocumentPage(-1));
+            BindBtn(btnZoomNextDoc, () => StepDocumentPage(1));
+            BindBtn(btnZoomCloseDoc, HandleBackAction);
+            BindBtn(btnZoomPrevPhoto, () => StepEvidencePhoto(-1));
+            BindBtn(btnZoomNextPhoto, () => StepEvidencePhoto(1));
+            BindBtn(btnZoomClosePhoto, HandleBackAction);
+            BindBtn(confirmCancelButton, HandleBackAction);
+            BindBtn(confirmLaunchButton, () => ConfirmAndLaunchSelectedCase());
+        }
+
+        private static void BindBtn(Button btn, UnityEngine.Events.UnityAction action)
+        {
+            if (btn == null) return;
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(action);
+        }
+
+        /// <summary>Wires static navigation/inspection buttons from VeritasCaseArchiveBuilder.</summary>
+        public void WireStaticButtons(
+            Button viewRoom,
+            Button viewCabinet,
+            Button viewDrawer,
+            Button viewDesk,
+            Button returnMenu,
+            Button filter,
+            Button sort,
+            Button docThumb,
+            Button photoThumb,
+            Button prevPage,
+            Button inspectDoc,
+            Button nextPhoto,
+            Button inspectPhoto,
+            Button zoomPrevDoc,
+            Button zoomNextDoc,
+            Button zoomCloseDoc,
+            Button zoomPrevPhoto,
+            Button zoomNextPhoto,
+            Button zoomClosePhoto)
+        {
+            btnViewRoom = viewRoom;
+            btnViewCabinet = viewCabinet;
+            btnViewDrawer = viewDrawer;
+            btnViewDesk = viewDesk;
+            btnReturnMenu = returnMenu;
+            btnFilter = filter;
+            btnSort = sort;
+            btnDocThumb = docThumb;
+            btnPhotoThumb = photoThumb;
+            btnPrevPage = prevPage;
+            btnInspectDoc = inspectDoc;
+            btnNextPhoto = nextPhoto;
+            btnInspectPhoto = inspectPhoto;
+            btnZoomPrevDoc = zoomPrevDoc;
+            btnZoomNextDoc = zoomNextDoc;
+            btnZoomCloseDoc = zoomCloseDoc;
+            btnZoomPrevPhoto = zoomPrevPhoto;
+            btnZoomNextPhoto = zoomNextPhoto;
+            btnZoomClosePhoto = zoomClosePhoto;
         }
 
         private void Start()
@@ -519,8 +617,13 @@ namespace VeritasMortis.UI.CaseArchive
         }
 
         /// <summary>Previews the cinematic investigation transition curtain (used for QA verification without exiting scene).</summary>
-        public void SetTransitionCurtainPreview(bool visible, float alpha = 0.86f, string message = null)
+        public void SetTransitionCurtainPreview(bool visible, float alpha = 0.94f, string message = null)
         {
+            if (visible && confirmationRoot != null)
+            {
+                confirmationRoot.SetActive(false);
+            }
+
             if (transitionCurtainRoot != null)
             {
                 transitionCurtainRoot.SetActive(visible);

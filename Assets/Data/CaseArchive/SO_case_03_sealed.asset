@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7b8e4bc07dda4af7ba0ee1da8cc47c7, type: 3}
+  m_Name: SO_case_03_sealed
+  m_EditorClassIdentifier: 
+  caseId: case_03_sealed
+  fileCode: CASE 03
+  caseNumber: 3
+  title: "[FILE SEALED \u2014 PENDING ARCHIVAL CLEARANCE]"
+  classification: "SEALED \u2014 COLD HOMICIDE TRANSFER"
+  investigator: Arthur Vance
+  location: Ashdown County
+  year: 1998
+  incidentDateTime: 'STATUS: LOCKED'
+  targetSceneName: 
+  isAvailable: 0
+  availabilityStatus: LOCKED
+  defaultStatus: 0
+  unlockRequirement: "Unavailable in current archive release \u2014 unlocks in future
+    case expansion."
+  drawerIndex: 2
+  isPrototypeDestination: 0
+  destinationStatusNotice: "LOCKED RECORD \u2014 Scheduled for subsequent release."
+  summary: Archive transfer incomplete. Additional county investigations will be
+    registered here in subsequent releases.
+  circumstances: Inter-county transfer packet logged from Ashdown North Parish Belltower.
+    Physical plates remain sealed pending archive intake verification and completion
+    of earlier investigations.
+  initialObservations:
+  - Transfer manifest signed in pencil without deputy badge number.
+  - Awaiting subsequent case release and chain-of-custody clearance.
+  redactedNote: "ACCESS DENIED \u2014 UNAVAILABLE IN CURRENT BUILD"
+  documents:
+  - pageId: c03_doc_transfer
+    pageNumberLabel: PAGE 01 / 01
+    documentTitle: "INCOMPLETE ARCHIVE TRANSFER SLIP \u2014 NORTH PARISH"
+    documentDate: NOV 02, 1998
+    classificationStamp: "SEALED \u2014 LOCKED"
+    bodyText: "TRANSFER STATUS: HELD AT VAULT INTAKE.\n\nOriginal crime-scene diagrams
+      and acoustic recordings from [REDACTED \u2014 NORTH PARISH] remain sealed pending
+      departmental clearance.\n\nSelect an open dossier in Drawer 01 to begin field
+      investigation."
+    marginNote: Drawer 03 lock pin seated.
+    isRedacted: 1
+    textureResourceKey: tex_ca_doc_sealed
+  photographs:
+  - photoId: c03_photo_redacted
+    exhibitCode: PHOTO EX-03A [SEALED]
+    caption: Archival contact sheet withheld pending transfer audit.
+    dateTaken: REDACTED
+    photographerNote: Envelope unopened.
+    textureResourceKey: tex_ca_photo_sealed
+    isRedacted: 1
+  evidencePreviews:
+  - evidenceId: c03_ev_01
+    exhibitCode: EX-01 [SEALED]
+    label: Parish Transfer Carton
+    category: Sealed
+    shortObservation: Pending county verification.

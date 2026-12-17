@@ -197,7 +197,8 @@ namespace VeritasMortis.Core
                 return;
             }
 
-            var record = GetOrCreateRecord(store, caseId, CaseStatus.Available);
+            CaseStatus initial = CaseCatalog.TryGetCase(caseId, out var desc) ? desc.DefaultStatus : CaseStatus.Available;
+            var record = GetOrCreateRecord(store, caseId, initial);
             if (!record.inspectedPageIds.Contains(pageId))
             {
                 record.inspectedPageIds.Add(pageId);
@@ -215,7 +216,8 @@ namespace VeritasMortis.Core
                 return;
             }
 
-            var record = GetOrCreateRecord(store, caseId, CaseStatus.Available);
+            CaseStatus initial = CaseCatalog.TryGetCase(caseId, out var desc) ? desc.DefaultStatus : CaseStatus.Available;
+            var record = GetOrCreateRecord(store, caseId, initial);
             if (!record.inspectedPhotoIds.Contains(photoId))
             {
                 record.inspectedPhotoIds.Add(photoId);

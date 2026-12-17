@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7b8e4bc07dda4af7ba0ee1da8cc47c7, type: 3}
+  m_Name: SO_case_04_marsh_ledger_closed
+  m_EditorClassIdentifier: 
+  caseId: case_04_marsh_ledger_closed
+  fileCode: CASE 00
+  caseNumber: 4
+  title: THE MARSH LEDGER DISAPPEARANCE
+  classification: "CLOSED ARCHIVE \u2014 HISTORICAL PRECEDENT"
+  investigator: Arthur Vance
+  location: "Ashdown County \u2014 Old Mill Crossing"
+  year: 1996
+  incidentDateTime: "OCT 19, 1996 \u2014 CASE CLOSED"
+  targetSceneName: 
+  isAvailable: 0
+  availabilityStatus: COMPLETED
+  defaultStatus: 3
+  unlockRequirement: "Historical closed case \u2014 available for archival review
+    (no active field deployment)."
+  drawerIndex: 3
+  isPrototypeDestination: 0
+  destinationStatusNotice: "HISTORICAL ARCHIVED CASE \u2014 Closed in 1996; inspect
+    documents and photographs directly in the archive."
+  summary: Closed 1996 historical investigation retained in Drawer 04 for archival
+    reference. County surveyor Martin Greer vanished near Old Mill Crossing after
+    flagging discrepancies in the 1987 flood ledger.
+  circumstances: Concluded in December 1996 following recovery of Greer's waterlogged
+    satchel beneath the mill sluice gate. Retained in the active homicide vault because
+    three parcel numbers cited in Greer's notebook reappear in Case 01's 1987 Annex
+    B-04 transfer index.
+  initialObservations:
+  - "Case officially closed and archived December 08, 1996 \u2014 Detective Arthur
+    Vance."
+  - Cross-referenced to 1987 flood accounting anomalies still relevant to Annex B-04.
+  - Full historical dossier open for read-only inspection inside the Case Archive.
+  redactedNote: "ARCHIVAL CLOSURE VERIFIED  \u2022  CROSS-REFERENCE: 1987 FLOOD PARCEL
+    INDEX"
+  documents:
+  - pageId: c04_doc_closure
+    pageNumberLabel: PAGE 01 / 02
+    documentTitle: "FINAL CLOSURE SUMMARY \u2014 FILE AC-96-0208"
+    documentDate: DEC 08, 1996
+    classificationStamp: "CASE CLOSED \u2014 ARCHIVED"
+    bodyText: "INVESTIGATING OFFICER: Det. Arthur Vance.\nDISPOSITION: Closed \u2014
+      Archival Retention Required.\n\nSurveyor Martin Greer's field ledger was recovered
+      intact inside an oiled leather map tube at Old Mill Crossing. Entries documented
+      unauthorized structural work inside Sheriff's Courthouse East Wing during the
+      1987 flood repairs.\n\nAlthough the criminal prosecution concluded in late
+      1996, the missing annex blueprints referenced on folio 14 were never recovered."
+    marginNote: Retained in Drawer 04 at Vance's request.
+    isRedacted: 0
+    textureResourceKey: tex_ca_doc_case04_p1
+  - pageId: c04_doc_ledger
+    pageNumberLabel: PAGE 02 / 02
+    documentTitle: "RECOVERED SURVEYOR MARGINALIA \u2014 FOLIO 14"
+    documentDate: OCT 17, 1996
+    classificationStamp: ARCHIVED EXHIBIT
+    bodyText: 'TRANSCRIPT OF WATER-STAINED PENCIL ENTRY:
+
+
+      "Courthouse East
+      Wing sub-vault B-04 listed condemned on public roll, yet electrical draw meters
+      show steady load after midnight. County clerk refused key sign-out twice. Photographing
+      transom masonry tomorrow night."
+
+
+      Two days after this entry, Greer''s
+      vehicle was found abandoned on the Old Mill gravel turnout.'
+    marginNote: Direct historical link to Case 01.
+    isRedacted: 0
+    textureResourceKey: tex_ca_doc_case04_p2
+  photographs:
+  - photoId: c04_photo_mill
+    exhibitCode: PHOTO EX-00A
+    caption: Old Mill Crossing sluice gate where Greer's oiled leather map tube was
+      recovered.
+    dateTaken: "NOV 04, 1996 \u2014 07:12 A.M."
+    photographerNote: Overcast morning light; water level receded 1.2 meters exposing
+      iron grate.
+    textureResourceKey: tex_ca_photo_case04_mill
+    isRedacted: 0
+  evidencePreviews:
+  - evidenceId: c04_ev_01
+    exhibitCode: EX-00-1
+    label: Oiled Leather Map Tube
+    category: Personal Effect
+    shortObservation: Sealed brass cap preserved folio 14 from river silt.
+  - evidenceId: c04_ev_02
+    exhibitCode: EX-00-2
+    label: 1987 Flood Utility Stub
+    category: Document
+    shortObservation: Shows anomalous midnight power draw to East Wing Annex.
+  - evidenceId: c04_ev_03
+    exhibitCode: EX-00-3
+    label: Closure Wax Seal #96-08
+    category: Archive Record
+    shortObservation: Signed and closed by Det. Arthur Vance.
