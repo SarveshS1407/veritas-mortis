@@ -78,6 +78,22 @@ namespace VeritasMortis.Tests.PlayMode
             experience.SetJournalOpen(false);
             yield return null;
             Assert.IsFalse(experience.IsJournalOpen);
+
+            // Test live Archival Suspect List & Dossier UI + clue-driven contradiction status transition
+            Assert.IsNotNull(experience.SuspectDossier, "LockedAnnex must have a wired SuspectDossierPanelController.");
+            experience.InspectClueById("ev_carbon_punch", playAudio: false);
+            experience.CloseInspection();
+            experience.SetSuspectsOpen(true);
+            yield return null;
+            Assert.IsTrue(experience.IsSuspectsOpen, "Archival Suspect Dossier overlay must open cleanly in Play Mode.");
+            experience.SuspectDossier.SelectSuspectById("char_hollis");
+            experience.SuspectDossier.SelectTab(VeritasMortis.Investigation.Suspects.SuspectDossierPanelController.DossierTab.StatementsAndContradictions);
+            yield return null;
+            var hollisSnap = experience.SuspectService.EvaluateSuspect("char_hollis", experience.Journal.DiscoveredClueIds);
+            Assert.AreEqual(VeritasMortis.Investigation.Suspects.SuspectStatus.ContradictionFound, hollisSnap.CurrentStatus);
+            experience.SetSuspectsOpen(false);
+            yield return null;
+            Assert.IsFalse(experience.IsSuspectsOpen);
         }
 
         [UnityTest]
