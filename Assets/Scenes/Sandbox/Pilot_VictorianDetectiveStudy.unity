@@ -973,18 +973,18 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 1, g: 0.72, b: 0.4, a: 1}
-  m_Intensity: 3.85
+  m_Intensity: 4.05
   m_Range: 9.5
   m_SpotAngle: 86
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
   m_Shadows:
     m_Type: 2
-    m_Resolution: -1
+    m_Resolution: 3
     m_CustomResolution: -1
     m_Strength: 0.88
-    m_Bias: 0.02
-    m_NormalBias: 0.25
+    m_Bias: 0.015
+    m_NormalBias: 0.18
     m_NearPlane: 0.2
     m_CullingMatrixOverride:
       e00: 1
@@ -2338,18 +2338,18 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.62, g: 0.74, b: 0.94, a: 1}
-  m_Intensity: 2.35
+  m_Intensity: 2.5
   m_Range: 11.5
   m_SpotAngle: 64
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
   m_Shadows:
     m_Type: 2
-    m_Resolution: -1
+    m_Resolution: 3
     m_CustomResolution: -1
     m_Strength: 0.88
-    m_Bias: 0.02
-    m_NormalBias: 0.25
+    m_Bias: 0.015
+    m_NormalBias: 0.18
     m_NearPlane: 0.2
     m_CullingMatrixOverride:
       e00: 1
@@ -3699,7 +3699,7 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 1, g: 0.4, b: 0.12, a: 1}
-  m_Intensity: 2.55
+  m_Intensity: 2.75
   m_Range: 4.8
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
