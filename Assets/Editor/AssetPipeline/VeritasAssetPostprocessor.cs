@@ -108,7 +108,20 @@ namespace VeritasMortis.Editor.AssetPipeline
             importer.textureCompression = TextureImporterCompression.Compressed;
             if (assetPath.Replace('\\', '/').StartsWith(CharacterRootPrefix, StringComparison.OrdinalIgnoreCase))
             {
-                importer.maxTextureSize = 2048;
+                if (stem.EndsWith("_skin_albedo") || stem.EndsWith("_skin_nrm"))
+                {
+                    importer.maxTextureSize = 2048;
+                }
+                else if (stem.Contains("_eyes_") || stem.Contains("_teeth_") || stem.Contains("_brows_") || stem.Contains("_tie_")
+                         || stem.Contains("_leather_") || stem.Contains("_waistcoat_")
+                         || (!stem.Contains("_skin_") && (stem.EndsWith("_ms") || stem.EndsWith("_ao"))))
+                {
+                    importer.maxTextureSize = 512;
+                }
+                else
+                {
+                    importer.maxTextureSize = 1024;
+                }
             }
 
             if (stem.EndsWith("_nrm") || stem.EndsWith("_normal"))

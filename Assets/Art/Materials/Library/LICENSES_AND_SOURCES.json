@@ -517,6 +517,82 @@
       "license": "ProjectOriginal",
       "budget_exception": null,
       "packed_utc": "2026-12-10T10:58:58.622075+00:00"
+    },
+    "tex_other_victorian_painting": {
+      "prefix": "tex_other_victorian_painting",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_other_victorian_painting_albedo.png",
+        "normal": "tex_other_victorian_painting_nrm.png",
+        "metallic_smoothness": "tex_other_victorian_painting_ms.png"
+      },
+      "source_provider": "ProjectOriginal",
+      "source_asset_id": "veritas_romanticist_nocturne_oil_painting_01",
+      "source_url": "local://Tools/AssetPipeline/VictorianMansion/generate_victorian_painting_texture.py",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T13:39:02.924754+00:00"
+    },
+    "tex_other_persian_rug": {
+      "prefix": "tex_other_persian_rug",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_other_persian_rug_albedo.png",
+        "normal": "tex_other_persian_rug_nrm.png",
+        "metallic_smoothness": "tex_other_persian_rug_ms.png"
+      },
+      "source_provider": "ProjectOriginal",
+      "source_asset_id": "veritas_victorian_persian_study_rug_01",
+      "source_url": "local://Tools/AssetPipeline/VictorianMansion/generate_sprint2_study_textures.py",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T14:57:29.214805+00:00"
+    },
+    "tex_other_forensic_dossier": {
+      "prefix": "tex_other_forensic_dossier",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_other_forensic_dossier_albedo.png",
+        "normal": "tex_other_forensic_dossier_nrm.png",
+        "metallic_smoothness": "tex_other_forensic_dossier_ms.png"
+      },
+      "source_provider": "ProjectOriginal",
+      "source_asset_id": "veritas_1998_forensic_dossier_sheet_01",
+      "source_url": "local://Tools/AssetPipeline/VictorianMansion/generate_sprint2_study_textures.py",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T14:57:30.471737+00:00"
+    },
+    "tex_other_clock_dial": {
+      "prefix": "tex_other_clock_dial",
+      "resolution": [
+        512,
+        512
+      ],
+      "normal_input_format": "opengl",
+      "outputs": {
+        "albedo": "tex_other_clock_dial_albedo.png",
+        "normal": "tex_other_clock_dial_nrm.png",
+        "metallic_smoothness": "tex_other_clock_dial_ms.png"
+      },
+      "source_provider": "ProjectOriginal",
+      "source_asset_id": "veritas_victorian_regulator_clock_dial_01",
+      "source_url": "local://Tools/AssetPipeline/VictorianMansion/generate_sprint2_study_textures.py",
+      "license": "CC0-1.0",
+      "budget_exception": null,
+      "packed_utc": "2026-12-10T14:57:30.728762+00:00"
     }
   }
 }

@@ -1,42 +1,45 @@
 {
   "schemaVersion": "1.0",
   "assetId": "SM_VM_Prop_BooksAndPapers",
-  "displayName": "Victorian Leather Books & Detective Notes Stack",
-  "category": "small",
-  "sourceTool": "sculta",
+  "displayName": "Forensic Dossier, Reference Books, Inkwell and Magnifier",
+  "category": "prop",
+  "sourceTool": "blender",
   "environmentFamilies": [
     "VictorianMansion"
   ],
   "roomTags": [
-    "Study",
-    "Library",
-    "Bedroom"
+    "Study"
   ],
   "modelFile": "SM_VM_Prop_BooksAndPapers.glb",
-  "lodFiles": [],
+  "lodFiles": [
+    "SM_VM_Prop_BooksAndPapers_LOD1.glb",
+    "SM_VM_Prop_BooksAndPapers_LOD2.glb"
+  ],
   "colliderMode": "box",
   "colliderFile": "",
   "boundsSizeMeters": [
-    0.50758,
-    0.11,
-    0.39636
+    0.62866,
+    0.101,
+    0.38686
   ],
   "boundsMinMeters": [
-    -0.12288,
+    -0.26345,
     0.0,
-    -0.21845
+    -0.188
   ],
-  "triCountLod0": 156,
+  "triCountLod0": 1716,
   "materials": [
     "Mat_Other_AgedLeather",
     "Mat_Other_VictorianUpholstery",
-    "Mat_Wood_DarkVictorianHardwood",
-    "Mat_Arch_VictorianPlaster",
-    "Mat_Arch_InteriorCeilingPlaster"
+    "Mat_Other_AgedPorcelain",
+    "Mat_Other_ForensicDossier",
+    "Mat_Other_AntiqueGlass",
+    "Mat_Metal_WroughtIron",
+    "Mat_Metal_AntiqueBrass"
   ],
   "isStatic": true,
   "generateLightmapUv2": true,
   "licenseSource": "ProjectOriginal",
   "budgetExceptionReason": "",
-  "verifiedUtc": "2026-12-10T11:21:29.588440+00:00"
+  "verifiedUtc": "2026-12-10T14:53:13.578757+00:00"
 }

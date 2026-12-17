@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "assetId": "SM_VM_Furn_Bookshelf_Grand",
-  "displayName": "Victorian Grand Library Bookshelf (2.65m)",
+  "displayName": "Grand Victorian Carved Walnut Bookshelf",
   "category": "hero",
-  "sourceTool": "sculta",
+  "sourceTool": "blender",
   "environmentFamilies": [
     "VictorianMansion"
   ],
@@ -19,27 +19,27 @@
   "colliderMode": "box",
   "colliderFile": "",
   "boundsSizeMeters": [
-    1.48,
-    2.65,
-    0.5
+    1.46,
+    2.535,
+    0.54
   ],
   "boundsMinMeters": [
-    -0.74,
+    -0.73,
     0.0,
-    -0.22
+    -0.23
   ],
-  "triCountLod0": 2184,
+  "triCountLod0": 10936,
   "materials": [
+    "Mat_Wood_DarkVictorianHardwood",
     "Mat_Other_AgedLeather",
     "Mat_Other_VictorianUpholstery",
-    "Mat_Wood_AgedOak",
     "Mat_Wood_Mahogany",
-    "Mat_Wood_DarkVictorianHardwood",
+    "Mat_Other_AgedPorcelain",
     "Mat_Metal_AntiqueBrass"
   ],
   "isStatic": true,
   "generateLightmapUv2": true,
   "licenseSource": "ProjectOriginal",
   "budgetExceptionReason": "",
-  "verifiedUtc": "2026-12-10T11:21:28.473180+00:00"
+  "verifiedUtc": "2026-12-10T14:53:12.201038+00:00"
 }

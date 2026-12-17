@@ -79,35 +79,39 @@ namespace VeritasMortis.Editor.AssetPipeline
 
         public static readonly PbrMaterialSpec[] StandardSpecs =
         {
-            // Architecture (5)
-            new PbrMaterialSpec("Architecture", "Mat_Arch_VictorianPlaster", "tex_arch_victorian_plaster", new Color(0.86f, 0.83f, 0.77f, 1f), 0.9f, 0.85f, 0.85f, 1f, 1f),
-            new PbrMaterialSpec("Architecture", "Mat_Arch_AgedWallpaper", "tex_arch_aged_wallpaper", new Color(0.76f, 0.71f, 0.62f, 1f), 0.95f, 0.9f, 0.80f, 1f, 1f),
-            new PbrMaterialSpec("Architecture", "Mat_Arch_CellarStoneMasonry", "tex_arch_cellar_stone_masonry", new Color(0.78f, 0.76f, 0.72f, 1f), 1.15f, 0.95f, 0.85f, 1f, 1f),
-            new PbrMaterialSpec("Architecture", "Mat_Arch_DarkMarble", "tex_arch_dark_marble", new Color(0.88f, 0.88f, 0.90f, 1f), 0.55f, 0.75f, 1.0f, 1f, 1f),
-            new PbrMaterialSpec("Architecture", "Mat_Arch_InteriorCeilingPlaster", "tex_arch_interior_ceiling_plaster", new Color(0.84f, 0.81f, 0.75f, 1f), 0.95f, 0.90f, 0.80f, 1f, 1f),
+            // Architecture (5) — velvety antique matte plaster & damask wallpaper (zero plastic glare!)
+            new PbrMaterialSpec("Architecture", "Mat_Arch_VictorianPlaster", "tex_arch_victorian_plaster", new Color(0.80f, 0.76f, 0.70f, 1f), 0.95f, 0.88f, 0.30f, 1f, 1f),
+            new PbrMaterialSpec("Architecture", "Mat_Arch_AgedWallpaper", "tex_arch_aged_wallpaper", new Color(0.68f, 0.63f, 0.55f, 1f), 1.00f, 0.90f, 0.30f, 1f, 1f),
+            new PbrMaterialSpec("Architecture", "Mat_Arch_CellarStoneMasonry", "tex_arch_cellar_stone_masonry", new Color(0.74f, 0.70f, 0.66f, 1f), 1.15f, 0.95f, 0.35f, 1f, 1f),
+            new PbrMaterialSpec("Architecture", "Mat_Arch_DarkMarble", "tex_arch_dark_marble", new Color(0.84f, 0.84f, 0.86f, 1f), 0.55f, 0.75f, 0.82f, 1f, 1f),
+            new PbrMaterialSpec("Architecture", "Mat_Arch_InteriorCeilingPlaster", "tex_arch_interior_ceiling_plaster", new Color(0.78f, 0.75f, 0.69f, 1f), 0.95f, 0.90f, 0.28f, 1f, 1f),
 
-            // Wood (5)
-            new PbrMaterialSpec("Wood", "Mat_Wood_DarkVictorianHardwood", "tex_wood_dark_victorian_hardwood", new Color(0.84f, 0.78f, 0.72f, 1f), 0.90f, 0.85f, 0.95f, 1f, 1f),
-            new PbrMaterialSpec("Wood", "Mat_Wood_AgedOak", "tex_wood_aged_oak", new Color(0.82f, 0.77f, 0.71f, 1f), 0.95f, 0.85f, 0.90f, 1f, 1f),
-            new PbrMaterialSpec("Wood", "Mat_Wood_Mahogany", "tex_wood_mahogany", new Color(0.86f, 0.62f, 0.54f, 1f), 0.80f, 0.80f, 1.0f, 1f, 1f),
-            new PbrMaterialSpec("Wood", "Mat_Wood_WeatheredPainted", "tex_wood_weathered_painted", new Color(0.78f, 0.78f, 0.76f, 1f), 1.05f, 0.90f, 0.85f, 1f, 1f),
-            new PbrMaterialSpec("Wood", "Mat_Wood_HerringboneParquet", "tex_wood_herringbone_parquet", new Color(0.82f, 0.75f, 0.68f, 1f), 0.90f, 0.90f, 0.92f, 1f, 1f),
+            // Wood (5) — hand-rubbed antique satin walnut, mahogany & beeswaxed oak (eliminates harsh white floor/wall blowouts)
+            new PbrMaterialSpec("Wood", "Mat_Wood_DarkVictorianHardwood", "tex_wood_dark_victorian_hardwood", new Color(0.68f, 0.60f, 0.54f, 1f), 0.95f, 0.90f, 0.44f, 1f, 1f),
+            new PbrMaterialSpec("Wood", "Mat_Wood_AgedOak", "tex_wood_aged_oak", new Color(0.72f, 0.66f, 0.59f, 1f), 0.95f, 0.88f, 0.40f, 1f, 1f),
+            new PbrMaterialSpec("Wood", "Mat_Wood_Mahogany", "tex_wood_mahogany", new Color(0.76f, 0.52f, 0.44f, 1f), 0.88f, 0.85f, 0.48f, 1f, 1f),
+            new PbrMaterialSpec("Wood", "Mat_Wood_WeatheredPainted", "tex_wood_weathered_painted", new Color(0.70f, 0.70f, 0.68f, 1f), 1.05f, 0.90f, 0.38f, 1f, 1f),
+            new PbrMaterialSpec("Wood", "Mat_Wood_HerringboneParquet", "tex_wood_herringbone_parquet", new Color(0.68f, 0.60f, 0.52f, 1f), 0.95f, 0.90f, 0.40f, 1f, 1f),
 
             // Metal (4) — satin aged patina so metals remain readable in dim Victorian interiors
-            new PbrMaterialSpec("Metal", "Mat_Metal_AntiqueBrass", "tex_metal_antique_brass", new Color(0.92f, 0.78f, 0.48f, 1f), 0.75f, 0.85f, 0.62f, 1f, 1f),
-            new PbrMaterialSpec("Metal", "Mat_Metal_TarnishedBronze", "tex_metal_tarnished_bronze", new Color(0.84f, 0.73f, 0.58f, 1f), 1.05f, 0.90f, 0.82f, 1f, 1f),
-            new PbrMaterialSpec("Metal", "Mat_Metal_WroughtIron", "tex_metal_wrought_iron", new Color(0.78f, 0.80f, 0.84f, 1f), 1.0f, 0.90f, 0.82f, 1f, 1f),
-            new PbrMaterialSpec("Metal", "Mat_Metal_AgedFixture", "tex_metal_aged_fixture", new Color(0.84f, 0.80f, 0.76f, 1f), 1.05f, 0.92f, 0.65f, 1f, 1f),
+            new PbrMaterialSpec("Metal", "Mat_Metal_AntiqueBrass", "tex_metal_antique_brass", new Color(0.90f, 0.75f, 0.44f, 1f), 0.78f, 0.85f, 0.68f, 1f, 1f),
+            new PbrMaterialSpec("Metal", "Mat_Metal_TarnishedBronze", "tex_metal_tarnished_bronze", new Color(0.82f, 0.70f, 0.54f, 1f), 1.05f, 0.90f, 0.68f, 1f, 1f),
+            new PbrMaterialSpec("Metal", "Mat_Metal_WroughtIron", "tex_metal_wrought_iron", new Color(0.70f, 0.72f, 0.76f, 1f), 1.05f, 0.92f, 0.58f, 1f, 1f),
+            new PbrMaterialSpec("Metal", "Mat_Metal_AgedFixture", "tex_metal_aged_fixture", new Color(0.80f, 0.76f, 0.72f, 1f), 1.05f, 0.92f, 0.55f, 1f, 1f),
 
-            // Other (4 opaque CC0 + 1 transparent glass built separately)
-            new PbrMaterialSpec("Other", "Mat_Other_VictorianUpholstery", "tex_other_victorian_upholstery", new Color(0.72f, 0.44f, 0.44f, 1f), 0.95f, 0.90f, 0.75f, 2f, 2f),
-            new PbrMaterialSpec("Other", "Mat_Other_AgedLeather", "tex_other_aged_leather", new Color(0.82f, 0.74f, 0.68f, 1f), 0.90f, 0.85f, 0.92f, 1f, 1f),
-            new PbrMaterialSpec("Other", "Mat_Other_AgedPorcelain", "tex_other_aged_porcelain", new Color(0.88f, 0.86f, 0.82f, 1f), 0.50f, 0.75f, 1.0f, 1f, 1f),
-            new PbrMaterialSpec("Other", "Mat_Other_DustyWeatheredSurface", "tex_other_dusty_weathered_surface", new Color(0.76f, 0.74f, 0.70f, 1f), 1.0f, 0.90f, 0.80f, 1f, 1f),
+            // Other (8 opaque CC0 + 1 transparent glass built separately)
+            new PbrMaterialSpec("Other", "Mat_Other_VictorianUpholstery", "tex_other_victorian_upholstery", new Color(0.64f, 0.36f, 0.36f, 1f), 1.00f, 0.90f, 0.34f, 2f, 2f),
+            new PbrMaterialSpec("Other", "Mat_Other_AgedLeather", "tex_other_aged_leather", new Color(0.64f, 0.52f, 0.44f, 1f), 0.98f, 0.88f, 0.52f, 1f, 1f),
+            new PbrMaterialSpec("Other", "Mat_Other_AgedPorcelain", "tex_other_aged_porcelain", new Color(0.86f, 0.83f, 0.78f, 1f), 0.50f, 0.75f, 0.78f, 1f, 1f),
+            new PbrMaterialSpec("Other", "Mat_Other_DustyWeatheredSurface", "tex_other_dusty_weathered_surface", new Color(0.72f, 0.70f, 0.66f, 1f), 1.00f, 0.90f, 0.35f, 1f, 1f),
+            new PbrMaterialSpec("Other", "Mat_Other_VictorianPainting", "tex_other_victorian_painting", new Color(0.96f, 0.94f, 0.90f, 1f), 0.72f, 0.85f, 0.56f, 1f, 1f),
+            new PbrMaterialSpec("Other", "Mat_Other_PersianRug", "tex_other_persian_rug", new Color(0.90f, 0.86f, 0.82f, 1f), 1.15f, 0.92f, 0.25f, 1f, 1f),
+            new PbrMaterialSpec("Other", "Mat_Other_ForensicDossier", "tex_other_forensic_dossier", new Color(0.96f, 0.94f, 0.90f, 1f), 0.85f, 0.85f, 0.22f, 1f, 1f),
+            new PbrMaterialSpec("Other", "Mat_Other_ClockDial", "tex_other_clock_dial", new Color(0.96f, 0.94f, 0.90f, 1f), 0.45f, 0.80f, 0.62f, 1f, 1f),
 
-            // Trim Sheets (2 3D-baked Blender sheets)
-            new PbrMaterialSpec("TrimSheets", "Mat_Trim_VictorianWoodwork", "tex_trim_victorian_woodwork", new Color(0.95f, 0.92f, 0.88f, 1f), 1.25f, 0.95f, 0.92f, 1f, 1f),
-            new PbrMaterialSpec("TrimSheets", "Mat_Trim_VictorianPlasterBrass", "tex_trim_victorian_plaster_brass", new Color(0.76f, 0.73f, 0.68f, 1f), 1.25f, 0.95f, 0.82f, 1f, 1f),
+            // Trim Sheets (2 3D-baked Blender sheets) — restrained antique wood & plaster sheen
+            new PbrMaterialSpec("TrimSheets", "Mat_Trim_VictorianWoodwork", "tex_trim_victorian_woodwork", new Color(0.84f, 0.78f, 0.72f, 1f), 1.20f, 0.95f, 0.44f, 1f, 1f),
+            new PbrMaterialSpec("TrimSheets", "Mat_Trim_VictorianPlasterBrass", "tex_trim_victorian_plaster_brass", new Color(0.74f, 0.71f, 0.66f, 1f), 1.20f, 0.95f, 0.38f, 1f, 1f),
         };
 
         public static readonly DecalMaterialSpec[] DecalSpecs =
