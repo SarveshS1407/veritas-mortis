@@ -18,6 +18,7 @@ namespace VeritasMortis.Investigation.Case01
         public int DiscoveredCount => discoveredClueIds.Count;
         public int InspectedCount => inspectedClueIds.Count;
         public int DeductionCount => unlockedDeductionIds.Count;
+        public IReadOnlyCollection<string> DiscoveredClueIds => discoveredClueIds;
 
         public event Action<AnnexEvidenceRecord> OnClueDiscovered;
         public event Action<AnnexDeductionRule> OnDeductionUnlocked;
