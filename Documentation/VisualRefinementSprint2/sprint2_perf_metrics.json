@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "unityVersion": "2022.3.62f2",
+  "colorSpace": "Gamma",
+  "renderPipeline": "Built-in",
+  "deviceModel": "MacBookAir10,1",
+  "graphicsDeviceName": "Apple M1",
+  "measurementMethod": "30 steady-state 1920x1080 4xMSAA cam.Render() + GL.Flush() frames (plus Play Mode memory snapshot)",
+  "studyWithArthurCohesion": {
+    "scene": "Pilot_VictorianDetectiveStudy",
+    "frames": 30,
+    "avgRenderMs": 3.21,
+    "p95RenderMs": 5.52,
+    "allocatedMb": 469.6,
+    "gfxDriverMb": 305.2
+  },
+  "characterBenchmark": {
+    "scene": "Benchmark_CharacterProduction",
+    "frames": 30,
+    "avgRenderMs": 0.97,
+    "p95RenderMs": 2.31,
+    "allocatedMb": 423.6,
+    "gfxDriverMb": 282.7
+  }
+}

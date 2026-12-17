@@ -1,0 +1,29 @@
+{
+    "completed": true,
+    "unityVersion": "2022.3.62f2",
+    "colorSpace": "Gamma",
+    "renderPipeline": "Built-in",
+    "deviceModel": "MacBookAir10,1",
+    "graphicsDeviceName": "Apple M1",
+    "studyPilot": {
+        "sceneName": "Pilot_VictorianDetectiveStudy",
+        "measuredFrames": 45,
+        "avgFrameTimeMs": 7.479693412780762,
+        "avgFps": 133.6953125,
+        "p95FrameTimeMs": 8.906582832336426,
+        "allocatedMemoryMb": 413.0251159667969,
+        "reservedMemoryMb": 825.7071533203125,
+        "gfxDriverMemoryMb": 277.0873107910156
+    },
+    "characterBenchmark": {
+        "sceneName": "Benchmark_CharacterProduction",
+        "measuredFrames": 45,
+        "avgFrameTimeMs": 6.419225215911865,
+        "avgFps": 155.78204345703126,
+        "p95FrameTimeMs": 8.006667137145996,
+        "allocatedMemoryMb": 444.94293212890627,
+        "reservedMemoryMb": 854.5972290039063,
+        "gfxDriverMemoryMb": 289.9788513183594
+    },
+    "capturedUtc": "2026-12-10T13:39:48.0669540Z"
+}
