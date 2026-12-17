@@ -23,9 +23,21 @@ namespace VeritasMortis.UI
         private GUIStyle classificationStyle, titleStyle, subtitleStyle, sectionHeaderStyle, bodyStyle, documentBodyStyle, smallStyle, buttonStyle, primaryButtonStyle, lockedButtonStyle, stampStyle;
         private Texture2D buttonNormal, buttonHover, buttonActive, primaryNormal, primaryHover, paperBgTexture, redactionTexture;
 
+        private bool externalPresentationActive;
+
         public IReadOnlyList<CaseDescriptor> Cases => cases;
         public int SelectedIndex => selectedIndex;
         public CaseDescriptor SelectedCase => selectedIndex >= 0 && selectedIndex < cases.Count ? cases[selectedIndex] : null;
+        public bool IsExternalPresentationActive => externalPresentationActive;
+
+        /// <summary>
+        /// Suppresses the legacy Milestone 2.1 OnGUI fallback when the Stage 4 3D Case Archive
+        /// experience controller is driving presentation cleanly.
+        /// </summary>
+        public void SetExternalPresentationActive(bool active)
+        {
+            externalPresentationActive = active;
+        }
 
         private void Awake()
         {
@@ -123,6 +135,11 @@ namespace VeritasMortis.UI
 
         private void Update()
         {
+            if (externalPresentationActive)
+            {
+                return;
+            }
+
             if (Application.isPlaying && Input.GetKeyDown(KeyCode.Escape))
             {
                 ReturnToMainMenu();
@@ -131,6 +148,10 @@ namespace VeritasMortis.UI
 
         private void OnGUI()
         {
+            if (externalPresentationActive)
+            {
+                return;
+            }
             if (cases.Count == 0)
             {
                 LoadCases();
