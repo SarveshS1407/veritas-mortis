@@ -31,7 +31,13 @@ namespace VeritasMortis.Tests.EditMode
             "PF_SJ_ReelToReelTapeDeck",
             "PF_SJ_HydrotherapyTub",
             "PF_SJ_GurneyCart",
-            "PF_SJ_PatientChartClipboards"
+            "PF_SJ_PatientChartClipboards",
+            "PF_SJ_VintageWheelchair",
+            "PF_SJ_ClinicalExamLamp",
+            "PF_SJ_HangingCageLamp",
+            "PF_SJ_WardChartBoard",
+            "PF_SJ_EnamelWashBasin",
+            "PF_SJ_ArchiveRecordCrate"
         };
 
         [Test]

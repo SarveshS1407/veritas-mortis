@@ -32,6 +32,12 @@ class TestNextStageStJudeAssets(unittest.TestCase):
         "HeroAssets/SM_SJ_HydrotherapyTub.glb",
         "HeroAssets/SM_SJ_GurneyCart.glb",
         "HeroAssets/SM_SJ_PatientChartClipboards.glb",
+        "Props/SM_SJ_VintageWheelchair.glb",
+        "Props/SM_SJ_ClinicalExamLamp.glb",
+        "Props/SM_SJ_HangingCageLamp.glb",
+        "Props/SM_SJ_WardChartBoard.glb",
+        "Props/SM_SJ_EnamelWashBasin.glb",
+        "Props/SM_SJ_ArchiveRecordCrate.glb",
     ]
 
     EXPECTED_TEXTURES = [
