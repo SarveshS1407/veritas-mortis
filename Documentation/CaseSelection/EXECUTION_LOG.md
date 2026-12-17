@@ -6,16 +6,18 @@
 - **Render Pipeline / Color Space:** Built-in Render Pipeline (`currentRenderPipeline == null`), `ColorSpace.Gamma`
 - **Toolchain Verified:** Sculta `0.4.6`, Hullyeah `0.4.0`, gltfpack `1.3`, Blender `4.5.17 LTS` (ARM64), Python `3.13.5` (`.venv`), `95 GiB` free SSD
 - **Git Baseline:** `main` == `origin/main` == `cf6a3bab0cbbf78d6ab3ac966a590cf47dc9afc1`; verified author `S.Sarvesh <sarveshs1407@gmail.com>`
-- **Existing Scene Audit:**
-  - `Assets/Scenes/CaseSelection.unity`: Milestone 2.1 placeholder (`3` GameObjects, `0` MeshRenderers, `0` Canvases, legacy `OnGUI()`).
-  - `Assets/Scenes/Investigation_01_LockedAnnex.unity`: Milestone 2.1 2D foundation prototype (`85` GameObjects, `0` MeshRenderers) — must be labeled honestly in Case 01's dossier and confirmation overlay.
-- **Test Baseline:** `55/55` Unity EditMode tests PASS, `20/20` Python tests PASS.
 
-## Execution Packages
-1. **Package 1 — Ledger, Git Ignore & Stage 4 Art Direction:** Initialized `GITHUB_CONTRIBUTION_LEDGER.md`, `CASE_ARCHIVE_ART_DIRECTION.md`, `EXECUTION_LOG.md`, and `.gitignore` exclusion for `Documentation/CaseSelection/QA/`.
-2. **Package 2 — Data-Driven Case Status, Dossier Schema & Progress Persistence:** Planned next.
-3. **Package 3 — Bespoke 3D Case Archive GLBs & PBR/Document/Photo Textures:** Planned next.
-4. **Package 4 — Interactive Archive Controllers, Camera Rig, Procedural Audio & uGUI:** Planned next.
-5. **Package 5 — `CaseSelection.unity` Builder & 3 Visual Iterations (`15` 1080p Captures):** Planned next.
-6. **Package 6 — Automated EditMode Regression Suite (`CaseArchiveTests.cs`):** Planned next.
-7. **Package 7 — Complete 10-Document CaseSelection Knowledge Base & Visual Showcase:** Planned next.
+## Completed Packages & Verified Commits on `origin/main`
+1. **Package 1 (`f53fc2a`):** Initialized `GITHUB_CONTRIBUTION_LEDGER.md`, `CASE_ARCHIVE_ART_DIRECTION.md`, `EXECUTION_LOG.md`, and `.gitignore` rule for `Documentation/CaseSelection/QA/`.
+2. **Package 2 (`8317d73`):** Implemented `CaseDossierModels.cs`, extended `CaseDescriptor.cs` & `CaseArchiveEntry.cs` (4 richly authored cases across all 4 `CaseStatus` states), and added atomic `CaseProgressService.cs` (`55/55` EditMode tests PASS).
+3. **Package 3A (`3585c73`):** Built `build_case_archive_3d_assets.py` and generated 7 multi-material grounded `.glb` assets in headless Blender (`SM_CA_RoomShell` through `SM_CA_PhysicalCaseFolder`).
+4. **Package 3B (`d258000`):** Built `render_crime_scene_photos.py` (Cycles 3D forensic photo plates) and `build_case_archive_textures.py` (512×512 PBR pairs, 1K SIL OFL archival documents, 1K silver-gelatin crime-scene plates).
+5. **Package 4 (`78a3f9e`):** Implemented `CaseArchiveDrawer.cs`, `CaseArchiveFolder.cs`, `CaseArchiveCameraController.cs`, `CaseArchiveAudioController.cs`, `CaseArchiveExperienceController.cs`, and non-destructive `CaseSelectionController.cs` bridge (`55/55` EditMode tests PASS).
+6. **Package 5A (`b83b89d`):** Implemented `VeritasCaseArchiveBuilder.cs`, `VeritasCaseArchiveCapture.cs`, 4 authored `CaseArchiveEntry` ScriptableObjects (`Assets/Data/CaseArchive/`), and Iteration 2–3 visual fixes.
+7. **Package 5B (`20b23af`):** Rebuilt `Assets/Scenes/CaseSelection.unity` (`38,328` tris, `2` shadow lights, `4` interactive drawers) and 23 calibrated PBR materials; completed 3 full 15-shot `1920×1080` QA iterations (`ca_iter1`, `ca_iter2`, `ca_iter3` — 45 captures total).
+8. **Package 6 (`845684b`):** Added `Assets/Tests/EditMode/CaseArchiveTests.cs` (`9` new tests); verified **`64/64` Unity EditMode tests PASS** (`5.10 s`) and **`20/20` Python tests PASS** (`1.92 s`) with `0` Console errors.
+9. **Package 7 (Current):** Completed all 10 required `Documentation/CaseSelection/` reports, updated `GITHUB_CONTRIBUTION_LEDGER.md`, and generated visual showcase artifact `case_archive_stage4_showcase.md`.
+
+## Status
+- **STAGE 4 — THE CASE ARCHIVE: COMPLETE & READY FOR OWNER APPROVAL GATE.**
+- Stopped cleanly before beginning full Case 01 investigation environment/gameplay/character-roster production.
