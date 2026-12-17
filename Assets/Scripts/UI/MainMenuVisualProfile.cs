@@ -3,7 +3,10 @@ using VeritasMortis.Persistence;
 
 namespace VeritasMortis.UI
 {
-    /// <summary>Palette and motion evaluation values for the main menu and archive UI accessibility settings.</summary>
+    /// <summary>
+    /// Palette and motion evaluation values for the Veritas Mortis Blood-Soaked Detective Horror
+    /// main menu and archive UI accessibility settings (strict High-Contrast luminance separation preserved).
+    /// </summary>
     public readonly struct MainMenuVisualProfile
     {
         public readonly Color BackdropColor;
@@ -62,39 +65,39 @@ namespace VeritasMortis.UI
             if (contrastMode == UserSettingsData.ContrastHigh)
             {
                 return new MainMenuVisualProfile(
-                    backdropColor: new Color(0.016f, 0.012f, 0.013f, 1f),
-                    atmosphereGlowColor: new Color(0.50f, 0.06f, 0.09f, 0.18f),
-                    panelColor: new Color(0.025f, 0.020f, 0.022f, 0.98f),
-                    borderColor: new Color(0.84f, 0.21f, 0.27f, 1f),
-                    titleColor: new Color(0.97f, 0.94f, 0.89f, 1f),
-                    subtitleColor: new Color(0.88f, 0.30f, 0.36f, 1f),
-                    bodyColor: new Color(0.92f, 0.88f, 0.84f, 1f),
-                    smallColor: new Color(0.80f, 0.75f, 0.71f, 1f),
-                    buttonNormalColor: new Color(0.075f, 0.055f, 0.060f, 1f),
-                    buttonHoverColor: new Color(0.443f, 0.059f, 0.110f, 1f),
-                    buttonTextColor: new Color(0.98f, 0.95f, 0.90f, 1f),
-                    buttonActiveColor: new Color(0.647f, 0.157f, 0.208f, 1f),
-                    lampPoolColor: new Color(0.75f, 0.62f, 0.44f, 0.06f),
-                    badgeBackgroundColor: new Color(0.030f, 0.024f, 0.026f, 0.98f),
-                    mutedRuleColor: new Color(0.502f, 0.388f, 0.247f, 0.55f));
+                    backdropColor: new Color(0.012f, 0.008f, 0.008f, 1f),
+                    atmosphereGlowColor: new Color(0.58f, 0.10f, 0.10f, 0.22f),
+                    panelColor: new Color(0.016f, 0.012f, 0.012f, 0.98f),
+                    borderColor: new Color(0.86f, 0.20f, 0.18f, 1f),
+                    titleColor: new Color(0.985f, 0.958f, 0.920f, 1f),
+                    subtitleColor: new Color(0.92f, 0.28f, 0.24f, 1f),
+                    bodyColor: new Color(0.960f, 0.928f, 0.884f, 1f),
+                    smallColor: new Color(0.835f, 0.775f, 0.720f, 1f),
+                    buttonNormalColor: new Color(0.064f, 0.044f, 0.044f, 1f),
+                    buttonHoverColor: new Color(0.48f, 0.10f, 0.095f, 1f),
+                    buttonTextColor: new Color(0.985f, 0.958f, 0.920f, 1f),
+                    buttonActiveColor: new Color(0.68f, 0.14f, 0.12f, 1f),
+                    lampPoolColor: new Color(0.66f, 0.22f, 0.18f, 0.09f),
+                    badgeBackgroundColor: new Color(0.020f, 0.014f, 0.014f, 0.98f),
+                    mutedRuleColor: new Color(0.76f, 0.22f, 0.20f, 0.78f));
             }
 
             return new MainMenuVisualProfile(
-                backdropColor: new Color(0.035f, 0.027f, 0.027f, 1f),       // Obsidian black #090707
-                atmosphereGlowColor: new Color(0.443f, 0.059f, 0.110f, 0.18f), // Dried blood #710F1C
-                panelColor: new Color(0.082f, 0.067f, 0.071f, 0.94f),       // Charcoal #151112
-                borderColor: new Color(0.443f, 0.059f, 0.110f, 1f),         // Dried blood #710F1C
-                titleColor: new Color(0.847f, 0.784f, 0.678f, 1f),          // Aged parchment #D8C8AD
-                subtitleColor: new Color(0.647f, 0.157f, 0.208f, 1f),       // Fresh dark crimson #A52835
-                bodyColor: new Color(0.776f, 0.733f, 0.663f, 1f),           // Dirty ivory #C6BBA9
-                smallColor: new Color(0.502f, 0.388f, 0.247f, 1f),          // Tarnished brass #80633F
-                buttonNormalColor: new Color(0.129f, 0.035f, 0.051f, 1f),   // Deep oxblood #21090D
-                buttonHoverColor: new Color(0.443f, 0.059f, 0.110f, 1f),    // Dried blood #710F1C
-                buttonTextColor: new Color(0.847f, 0.784f, 0.678f, 1f),     // Aged parchment #D8C8AD
-                buttonActiveColor: new Color(0.647f, 0.157f, 0.208f, 1f),   // Fresh dark crimson #A52835
-                lampPoolColor: new Color(0.502f, 0.388f, 0.247f, 0.06f),    // Tarnished brass #80633F
-                badgeBackgroundColor: new Color(0.035f, 0.027f, 0.027f, 0.95f),
-                mutedRuleColor: new Color(0.384f, 0.361f, 0.349f, 0.55f));  // Muted concrete grey #625C59
+                backdropColor: new Color(0.026f, 0.018f, 0.018f, 1f),        // Oppressive dried-blood obsidian
+                atmosphereGlowColor: new Color(0.54f, 0.085f, 0.085f, 0.18f),// Dark venous crimson haze
+                panelColor: new Color(0.048f, 0.034f, 0.034f, 0.94f),        // Stained forensic archive charcoal
+                borderColor: new Color(0.64f, 0.115f, 0.105f, 0.98f),        // Deep arterial oxblood
+                titleColor: new Color(0.935f, 0.895f, 0.840f, 1f),           // Weathered bone-ash parchment
+                subtitleColor: new Color(0.78f, 0.19f, 0.16f, 0.98f),        // Forensic homicide blood-red stamp
+                bodyColor: new Color(0.855f, 0.805f, 0.742f, 1f),            // Cold archival bone ivory
+                smallColor: new Color(0.635f, 0.562f, 0.515f, 0.94f),        // Damp ash metadata
+                buttonNormalColor: new Color(0.078f, 0.052f, 0.052f, 1f),
+                buttonHoverColor: new Color(0.38f, 0.075f, 0.072f, 1f),      // Restrained blood-red focus wash
+                buttonTextColor: new Color(0.895f, 0.848f, 0.785f, 1f),
+                buttonActiveColor: new Color(0.58f, 0.11f, 0.10f, 1f),
+                lampPoolColor: new Color(0.58f, 0.18f, 0.14f, 0.08f),
+                badgeBackgroundColor: new Color(0.028f, 0.018f, 0.018f, 0.96f),
+                mutedRuleColor: new Color(0.48f, 0.14f, 0.13f, 0.62f));      // Oxidized blood-red divider
         }
 
         /// <summary>Computes the lower atmosphere glow alpha, held constant when reduced motion is enabled.</summary>

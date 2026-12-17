@@ -25,12 +25,13 @@ namespace VeritasMortis.UI
         [SerializeField] private Text labelText;
         [SerializeField] private Text statusTagText;
         [SerializeField] private Text indicatorGlyph;
+        [SerializeField] private Text caseTagText;
         [SerializeField] private BloodboundDripGraphic reactiveDripGraphic;
 
         [Header("Behavior")]
-        [SerializeField] private float hoverIndentPixels = 8f;
-        [SerializeField] private float transitionSpeed = 9.5f;
-        [SerializeField] private float hoverTrackingBonus = 2.8f;
+        [SerializeField] private float hoverIndentPixels = 12f;
+        [SerializeField] private float transitionSpeed = 12.5f;
+        [SerializeField] private float hoverTrackingBonus = 1.9f;
 
         private bool isHovered;
         private bool isSelected;
@@ -129,20 +130,13 @@ namespace VeritasMortis.UI
             bool dirty = false;
             if (!Mathf.Approximately(currentHighlightFactor, targetFactor))
             {
-                currentHighlightFactor = Mathf.MoveTowards(currentHighlightFactor, targetFactor, dt * transitionSpeed);
-                dirty = true;
-            }
-
-            // Rare, subtle electrical interference micro-flicker while sustained hover/focus is active
-            if ((isHovered || isSelected) && IsRowInteractable())
-            {
-                if (glitchTimer <= 0f && Time.unscaledTime >= nextHoverGlitchTime)
+                float damp = 1f - Mathf.Exp(-Mathf.Min(dt, 0.1f) * transitionSpeed);
+                currentHighlightFactor = Mathf.Lerp(currentHighlightFactor, targetFactor, damp);
+                if (Mathf.Abs(currentHighlightFactor - targetFactor) < 0.002f)
                 {
-                    glitchTimer = 0.085f;
-                    nextHoverGlitchTime = Time.unscaledTime + 11.5f + Mathf.Abs(Mathf.Sin(Time.unscaledTime * 2.1f)) * 5.5f;
-                    if (audioController != null) audioController.PlayStaticGlitch();
-                    dirty = true;
+                    currentHighlightFactor = targetFactor;
                 }
+                dirty = true;
             }
 
             if (glitchTimer > 0f)
@@ -202,10 +196,13 @@ namespace VeritasMortis.UI
                 focusEnteredCallback?.Invoke(focusContextKey, focusDescription);
                 return;
             }
+            if (!isHovered && !reducedMotion && Time.unscaledTime >= nextHoverGlitchTime)
+            {
+                glitchTimer = 0.11f;
+                nextHoverGlitchTime = Time.unscaledTime + 0.35f;
+            }
             isHovered = true;
-            nextHoverGlitchTime = Time.unscaledTime + 6.5f;
             if (audioController != null) audioController.PlayHover();
-            TriggerReactiveBloodBead(0.03f, 22f);
             focusEnteredCallback?.Invoke(focusContextKey, focusDescription);
             if (reducedMotion) ApplyInstantState();
         }
@@ -226,9 +223,8 @@ namespace VeritasMortis.UI
         {
             if (!IsRowInteractable()) return;
             isPressed = true;
-            if (!reducedMotion) glitchTimer = 0.075f;
+            if (!reducedMotion) glitchTimer = 0.14f;
             if (audioController != null) audioController.PlaySelect();
-            TriggerReactiveBloodBead(0.06f, 32f);
             if (reducedMotion) ApplyInstantState();
         }
 
@@ -241,10 +237,16 @@ namespace VeritasMortis.UI
         public void OnSelect(BaseEventData eventData)
         {
             if (!IsRowInteractable()) return;
-            if (!isSelected && audioController != null) audioController.PlayHover();
+            if (!isSelected)
+            {
+                if (audioController != null) audioController.PlayHover();
+                if (!reducedMotion && Time.unscaledTime >= nextHoverGlitchTime)
+                {
+                    glitchTimer = 0.11f;
+                    nextHoverGlitchTime = Time.unscaledTime + 0.35f;
+                }
+            }
             isSelected = true;
-            nextHoverGlitchTime = Time.unscaledTime + 8.5f;
-            TriggerReactiveBloodBead(0.03f, 22f);
             focusEnteredCallback?.Invoke(focusContextKey, focusDescription);
             if (reducedMotion) ApplyInstantState();
         }
@@ -321,40 +323,40 @@ namespace VeritasMortis.UI
             bool interactable = IsRowInteractable();
             float rawNorm = Mathf.Clamp01(currentHighlightFactor);
             float eased = rawNorm * rawNorm * (3f - 2f * rawNorm);
-            bool pressed = currentHighlightFactor > 1.05f;
-            float glitchEnv = (!reducedMotion && glitchTimer > 0f) ? Mathf.Sin((glitchTimer / 0.085f) * Mathf.PI) : 0f;
-            float glitchJitterX = glitchEnv * Mathf.Sin(Time.unscaledTime * 190f) * 1.6f;
+            bool pressed = currentHighlightFactor > 1.04f;
+            float pressPulse = (!reducedMotion && glitchTimer > 0f) ? Mathf.Sin((glitchTimer / 0.14f) * Mathf.PI) : 0f;
 
             if (highlightWash != null)
             {
                 Color wash = highlightWash.sprite != null
-                    ? new Color(0.85f, 0.14f, 0.18f, 1f)
-                    : (highContrast ? new Color(0.24f, 0.04f, 0.05f, 1f) : new Color(0.36f, 0.03f, 0.06f, 1f));
+                    ? (highContrast ? new Color(0.92f, 0.24f, 0.22f, 1f) : new Color(0.96f, 0.84f, 0.82f, 1f))
+                    : (highContrast ? new Color(0.38f, 0.08f, 0.075f, 1f) : new Color(0.34f, 0.07f, 0.065f, 1f));
                 float maxAlpha = highlightWash.sprite != null
-                    ? (highContrast ? 0.88f : 0.70f)
-                    : (highContrast ? 0.72f : 0.34f);
-                if (pressed) maxAlpha = Mathf.Min(0.95f, maxAlpha + 0.18f);
-                wash.a = interactable ? (eased * maxAlpha * (1f - 0.25f * glitchEnv)) : 0f;
+                    ? (highContrast ? 0.80f : 0.62f)
+                    : (highContrast ? 0.68f : 0.40f);
+                if (pressed || pressPulse > 0.05f) maxAlpha = Mathf.Min(0.92f, maxAlpha + 0.16f + pressPulse * 0.14f);
+                wash.a = interactable ? (eased * maxAlpha) : 0f;
                 highlightWash.color = wash;
             }
 
             if (focusRail != null)
             {
+                // Visceral dark arterial crimson rail flaring cleanly on disturbance/press
                 Color rail = pressed
-                    ? new Color(0.82f, 0.12f, 0.17f, 1f)
-                    : new Color(0.58f, 0.06f, 0.10f, 1f);
+                    ? new Color(0.92f, 0.20f, 0.18f, 1f)
+                    : Color.Lerp(activeProfile.BorderColor, new Color(0.84f, 0.16f, 0.14f, 1f), 0.55f + pressPulse * 0.45f);
                 rail.a = interactable ? eased : 0f;
                 focusRail.color = rail;
                 var rt = focusRail.rectTransform;
-                rt.localScale = new Vector3(1f, Mathf.Lerp(0.35f, 1f, eased), 1f);
+                rt.localScale = new Vector3(1f, Mathf.Lerp(0.24f, 1f, eased), 1f);
             }
 
             if (hoverHairline != null)
             {
                 Color line = highContrast
-                    ? new Color(0.86f, 0.20f, 0.26f, 1f)
-                    : new Color(0.56f, 0.07f, 0.11f, 1f);
-                line.a = interactable ? (eased * (highContrast ? 0.95f : 0.72f)) : 0f;
+                    ? new Color(0.94f, 0.24f, 0.20f, 1f)
+                    : new Color(0.82f, 0.16f, 0.14f, 1f);
+                line.a = interactable ? (eased * (highContrast ? 0.96f : 0.84f)) : 0f;
                 hoverHairline.color = line;
                 var hrt = hoverHairline.rectTransform;
                 hrt.pivot = new Vector2(0f, 0.5f);
@@ -363,8 +365,18 @@ namespace VeritasMortis.UI
 
             if (indicatorGlyph != null)
             {
-                Color gc = new Color(0.76f, 0.14f, 0.19f, interactable ? eased : 0f);
+                Color gc = new Color(0.88f, 0.18f, 0.16f, 1f);
+                gc.a = interactable ? eased : 0f;
                 indicatorGlyph.color = gc;
+            }
+
+            if (caseTagText != null)
+            {
+                Color tc = highContrast
+                    ? new Color(0.94f, 0.34f, 0.30f, 1f)
+                    : new Color(0.82f, 0.22f, 0.19f, 1f);
+                tc.a = interactable ? (eased * (highContrast ? 0.95f : 0.86f)) : 0f;
+                caseTagText.color = tc;
             }
 
             if (indexText != null)
@@ -380,7 +392,7 @@ namespace VeritasMortis.UI
                     Color defaultIndex = highContrast
                         ? new Color(activeProfile.BodyColor.r, activeProfile.BodyColor.g, activeProfile.BodyColor.b, 0.78f)
                         : activeProfile.SmallColor;
-                    Color hoverIndex = new Color(0.84f, 0.18f, 0.23f, 1f);
+                    Color hoverIndex = pressed ? activeProfile.TitleColor : activeProfile.SubtitleColor;
                     indexText.color = Color.Lerp(defaultIndex, hoverIndex, eased);
                 }
             }
@@ -390,26 +402,24 @@ namespace VeritasMortis.UI
                 if (!interactable)
                 {
                     Color disabledLabel = activeProfile.SmallColor;
-                    disabledLabel.a = 0.68f;
+                    disabledLabel.a = 0.62f;
                     labelText.color = disabledLabel;
                 }
                 else
                 {
                     Color baseLabel = isPrimaryRow
-                        ? Color.Lerp(activeProfile.BodyColor, activeProfile.TitleColor, 0.55f)
+                        ? Color.Lerp(activeProfile.BodyColor, activeProfile.TitleColor, 0.48f)
                         : activeProfile.BodyColor;
-                    if (isExitRow) baseLabel.a = highContrast ? 0.86f : 0.76f;
+                    if (isExitRow) baseLabel.a = highContrast ? 0.86f : 0.72f;
 
-                    Color sinisterGlow = pressed
-                        ? new Color(0.98f, 0.82f, 0.78f, 1f)
-                        : Color.Lerp(activeProfile.TitleColor, new Color(0.95f, 0.72f, 0.68f, 1f), 0.35f);
-                    Color finalCol = Color.Lerp(baseLabel, sinisterGlow, eased);
-                    finalCol.a *= (1f - 0.22f * glitchEnv);
-                    labelText.color = finalCol;
+                    Color focusIvory = pressed
+                        ? new Color(0.99f, 0.96f, 0.90f, 1f)
+                        : activeProfile.TitleColor;
+                    labelText.color = Color.Lerp(baseLabel, focusIvory, eased);
                 }
             }
 
-            // Smooth letter-spacing expansion on hover
+            // Smooth optical letter-spacing expansion on hover
             if (labelTracking != null && baseTrackingCached)
             {
                 float targetTrack = (reducedMotion || !interactable)
@@ -421,14 +431,19 @@ namespace VeritasMortis.UI
             if (statusTagText != null && statusTagText.gameObject.activeSelf)
             {
                 Color tagColor = highContrast ? activeProfile.BodyColor : activeProfile.SmallColor;
-                tagColor.a = highContrast ? 0.85f : 0.72f;
+                tagColor.a = highContrast ? 0.82f : 0.66f;
                 statusTagText.color = tagColor;
             }
 
             if (contentShiftTarget != null && baseContentCached)
             {
-                float shiftX = (reducedMotion || !interactable) ? 0f : (eased * hoverIndentPixels + glitchJitterX);
-                contentShiftTarget.anchoredPosition = baseContentAnchoredPos + new Vector2(shiftX, 0f);
+                float disturbJitter = (!reducedMotion && glitchTimer > 0f)
+                    ? (Mathf.Sin(glitchTimer * 185f) * 1.9f * Mathf.Clamp01(glitchTimer / 0.11f))
+                    : 0f;
+                float pressSettle = (pressed && !reducedMotion) ? -2.0f : 0f;
+                float shiftX = (reducedMotion || !interactable) ? 0f : (eased * hoverIndentPixels + pressSettle + disturbJitter);
+                float liftY = (reducedMotion || !interactable) ? 0f : (eased * 1.6f);
+                contentShiftTarget.anchoredPosition = baseContentAnchoredPos + new Vector2(shiftX, liftY);
             }
         }
     }

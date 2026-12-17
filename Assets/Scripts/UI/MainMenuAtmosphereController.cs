@@ -67,6 +67,7 @@ namespace VeritasMortis.UI
         [Header("Phase 1C Bloodbound UI Animations")]
         [SerializeField] private BloodboundTitleMotion titleMotionEffect;
         [SerializeField] private BloodboundDripGraphic[] bloodDripLayers;
+        [SerializeField] private WorldBloodDripController worldBloodDrips;
         [SerializeField] private UnityEngine.Playables.PlayableDirector introTimelineDirector;
 
         private Vector3 baseCameraPosition;
@@ -314,6 +315,11 @@ namespace VeritasMortis.UI
                 if (cs != null) coffeeSteamParticles = cs.GetComponent<ParticleSystem>();
             }
 
+            if (worldBloodDrips == null)
+            {
+                worldBloodDrips = FindObjectOfType<WorldBloodDripController>(true);
+            }
+
             if (audioController == null && Application.isPlaying)
             {
                 audioController = FindObjectOfType<MainMenuAudioController>();
@@ -418,6 +424,16 @@ namespace VeritasMortis.UI
                 titleMotionEffect.SetReducedMotion(reducedMotion);
             }
 
+            if (worldBloodDrips == null)
+            {
+                worldBloodDrips = FindObjectOfType<WorldBloodDripController>(true);
+            }
+
+            if (worldBloodDrips != null)
+            {
+                worldBloodDrips.SetReducedMotion(reducedMotion);
+            }
+
             if (bloodDripLayers != null)
             {
                 for (int i = 0; i < bloodDripLayers.Length; i++)
@@ -478,7 +494,7 @@ namespace VeritasMortis.UI
             if (bloodSeepageOverlay != null)
             {
                 var c = bloodSeepageOverlay.color;
-                c.a = 0.14f;
+                c.a = 0.03f;
                 bloodSeepageOverlay.color = c;
             }
         }

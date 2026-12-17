@@ -49,27 +49,11 @@ namespace VeritasMortis.UI
 
         private void Update()
         {
-            if (!Application.isPlaying || reducedMotion || revealProgress < 0.999f)
-            {
-                return;
-            }
-
-            float t = Time.unscaledTime;
-            float dt = Time.unscaledDeltaTime;
-
-            if (glitchRemaining <= 0f && t >= nextGlitchTime)
-            {
-                glitchRemaining = 0.14f;
-                nextGlitchTime = t + 11.5f + Mathf.Abs(Mathf.Sin(t * 1.7f)) * 7.5f;
-                glitchGlyphA = (Mathf.FloorToInt(t * 3f) % 6);
-                glitchGlyphB = 7 + (Mathf.FloorToInt(t * 5f) % 6);
-                glitchPhase = t * 47f;
-            }
-
+            // Keep smooth staggered emergence during intro reveal; disable jarring random glitch jitter
+            // once the monumental engraved title has settled.
             if (glitchRemaining > 0f)
             {
-                glitchRemaining = Mathf.Max(0f, glitchRemaining - dt);
-                glitchPhase += dt * 78f;
+                glitchRemaining = 0f;
                 if (graphic != null) graphic.SetVerticesDirty();
             }
         }

@@ -345,10 +345,10 @@ namespace VeritasMortis.UI
                 float t = i / (float)SampleRate;
                 float u = i / (float)count;
                 float env = Mathf.Pow(1f - u, 3.6f) * Mathf.Clamp01(u * 22f);
-                // Crisp archival index-card / light mechanical click
-                float click = Mathf.Sin(2f * Mathf.PI * (340f - 110f * u) * t) * 0.42f;
-                lp = lp * 0.72f + (float)(rng.NextDouble() * 2.0 - 1.0) * 0.28f;
-                samples[i] = (click + lp * 0.58f) * env * 0.48f;
+                // Restrained tactile index-card brush & muted brass micro-click
+                float click = Mathf.Sin(2f * Mathf.PI * (260f - 70f * u) * t) * 0.30f;
+                lp = lp * 0.80f + (float)(rng.NextDouble() * 2.0 - 1.0) * 0.20f;
+                samples[i] = (click + lp * 0.42f) * env * 0.38f;
             }
             var clip = AudioClip.Create("ProceduralArchivalHover", count, 1, SampleRate, false);
             clip.SetData(samples, 0);
@@ -366,10 +366,10 @@ namespace VeritasMortis.UI
                 float t = i / (float)SampleRate;
                 float u = i / (float)count;
                 float env = Mathf.Pow(1f - u, 2.3f) * Mathf.Clamp01(u * 32f);
-                float thump = Mathf.Sin(2f * Mathf.PI * (108f - 48f * u) * t) * 0.70f;
-                float latch = (u < 0.14f) ? Mathf.Sin(2f * Mathf.PI * 820f * t) * (1f - u / 0.14f) * 0.22f : 0f;
-                lp = lp * 0.84f + (float)(rng.NextDouble() * 2.0 - 1.0) * 0.16f;
-                samples[i] = (thump + latch + lp * 0.30f) * env * 0.72f;
+                float thump = Mathf.Sin(2f * Mathf.PI * (96f - 42f * u) * t) * 0.72f;
+                float latch = (u < 0.12f) ? Mathf.Sin(2f * Mathf.PI * 640f * t) * (1f - u / 0.12f) * 0.18f : 0f;
+                lp = lp * 0.86f + (float)(rng.NextDouble() * 2.0 - 1.0) * 0.14f;
+                samples[i] = (thump + latch + lp * 0.26f) * env * 0.64f;
             }
             var clip = AudioClip.Create("ProceduralArchivalSelect", count, 1, SampleRate, false);
             clip.SetData(samples, 0);

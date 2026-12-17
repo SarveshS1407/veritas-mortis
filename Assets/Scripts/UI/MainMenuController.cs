@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using VeritasMortis.Core;
+using VeritasMortis.Core.Input;
 using VeritasMortis.Persistence;
 
 namespace VeritasMortis.UI
@@ -97,6 +98,20 @@ namespace VeritasMortis.UI
         [SerializeField] private Button filmGrainButton;
         [SerializeField] private Text filmGrainButtonLabel;
 
+        [Header("Controls Settings (Pre-Case Production)")]
+        [SerializeField] private Button mouseSensitivityButton;
+        [SerializeField] private Text mouseSensitivityButtonLabel;
+        [SerializeField] private Button invertYButton;
+        [SerializeField] private Text invertYButtonLabel;
+        [SerializeField] private Button rebindInteractButton;
+        [SerializeField] private Text rebindInteractButtonLabel;
+        [SerializeField] private Button rebindInspectButton;
+        [SerializeField] private Text rebindInspectButtonLabel;
+        [SerializeField] private Button rebindJournalButton;
+        [SerializeField] private Text rebindJournalButtonLabel;
+        [SerializeField] private Button resetControlsButton;
+        [SerializeField] private Text resetControlsButtonLabel;
+
         [Header("Phase 1B Contextual & Transition Polish")]
         [SerializeField] private Text contextHintText;
         [SerializeField] private CanvasGroup contextHintCanvasGroup;
@@ -117,6 +132,9 @@ namespace VeritasMortis.UI
         private bool fullscreen = true;
         private int qualityLevel = -1;
         private int resolutionIndex = -1;
+        private VeritasInputService inputService;
+        private VeritasInputAction? pendingRebindAction;
+        private static readonly float[] SensitivityPresets = { 0.6f, 0.9f, 1.2f, 1.6f, 2.2f, 3.0f };
         private static readonly Vector2Int[] ResolutionPresets =
         {
             new Vector2Int(1280, 720),
@@ -137,6 +155,19 @@ namespace VeritasMortis.UI
         public int ContrastMode => contrastMode;
         public bool HasValidSave => hasValidSave;
         public string ContinueCaseId => continueCaseId;
+        public VeritasInputService InputService => EnsureInputService();
+        public bool IsAwaitingRebind => pendingRebindAction.HasValue;
+
+        private VeritasInputService EnsureInputService()
+        {
+            if (inputService == null)
+            {
+                inputService = string.IsNullOrEmpty(settingsPathOverride)
+                    ? VeritasInputService.Instance
+                    : new VeritasInputService(settingsPathOverride);
+            }
+            return inputService;
+        }
 
         private void Awake()
         {
@@ -159,6 +190,23 @@ namespace VeritasMortis.UI
         {
             if (!Application.isPlaying)
             {
+                return;
+            }
+
+            if (pendingRebindAction.HasValue)
+            {
+                if (VeritasInputService.TryCaptureAnyRebindKey(out KeyCode captured))
+                {
+                    VeritasInputAction target = pendingRebindAction.Value;
+                    pendingRebindAction = null;
+                    EnsureInputService().SetContext(InputContext.UI);
+                    if (captured != KeyCode.Escape)
+                    {
+                        EnsureInputService().TryRebind(target, captured, persist: true);
+                        SaveSettings();
+                    }
+                    RefreshSettingsControls();
+                }
                 return;
             }
 
@@ -201,6 +249,7 @@ namespace VeritasMortis.UI
         public void ConfigureSettingsPath(string path)
         {
             settingsPathOverride = path;
+            inputService = new VeritasInputService(path);
             LoadSettings();
             RefreshUiState();
         }
@@ -247,10 +296,59 @@ namespace VeritasMortis.UI
             fullscreen = data.fullscreen;
             qualityLevel = data.qualityLevel >= 0 ? Mathf.Clamp(data.qualityLevel, 0, Mathf.Max(0, QualitySettings.names.Length - 1)) : QualitySettings.GetQualityLevel();
             resolutionIndex = data.resolutionIndex >= 0 ? data.resolutionIndex % ResolutionPresets.Length : 0;
+            EnsureInputService().ReloadFromSettings(settingsPathOverride);
             ApplyActiveProfile();
             SyncAtmosphere();
             SyncAudio();
             RefreshUiState();
+        }
+
+        /// <summary>Cycles camera look sensitivity through curated presets and persists immediately.</summary>
+        public void CycleMouseSensitivity()
+        {
+            var svc = EnsureInputService();
+            float current = svc.MouseSensitivity;
+            float next = SensitivityPresets[0];
+            for (int i = 0; i < SensitivityPresets.Length; i++)
+            {
+                if (SensitivityPresets[i] > current + 0.05f)
+                {
+                    next = SensitivityPresets[i];
+                    break;
+                }
+            }
+            svc.SetMouseSensitivity(next, persist: true);
+            SaveSettings();
+            RefreshSettingsControls();
+        }
+
+        /// <summary>Toggles Invert-Y camera pitch and persists immediately.</summary>
+        public void ToggleInvertY()
+        {
+            var svc = EnsureInputService();
+            svc.SetInvertY(!svc.InvertY, persist: true);
+            SaveSettings();
+            RefreshSettingsControls();
+        }
+
+        /// <summary>Begins interactive single-key capture for the requested logical action.</summary>
+        public void BeginRebindAction(VeritasInputAction action)
+        {
+            if (!VeritasInputService.IsRebindable(action)) return;
+            pendingRebindAction = action;
+            EnsureInputService().SetContext(InputContext.Rebinding);
+            RefreshSettingsControls();
+        }
+
+        /// <summary>Resets all configurable controls, sensitivity, and Invert-Y to defaults.</summary>
+        public void ResetControlsToDefault()
+        {
+            pendingRebindAction = null;
+            var svc = EnsureInputService();
+            svc.SetContext(InputContext.UI);
+            svc.ResetControlsToDefaults(persist: true);
+            SaveSettings();
+            RefreshSettingsControls();
         }
 
         public void CycleMasterVolume()
@@ -471,6 +569,12 @@ namespace VeritasMortis.UI
             if (displayModeButton != null) displayModeButton.onClick.AddListener(ToggleDisplayMode);
             if (graphicsQualityButton != null) graphicsQualityButton.onClick.AddListener(CycleGraphicsQuality);
             if (filmGrainButton != null) filmGrainButton.onClick.AddListener(ToggleFilmGrain);
+            if (mouseSensitivityButton != null) mouseSensitivityButton.onClick.AddListener(CycleMouseSensitivity);
+            if (invertYButton != null) invertYButton.onClick.AddListener(ToggleInvertY);
+            if (rebindInteractButton != null) rebindInteractButton.onClick.AddListener(() => BeginRebindAction(VeritasInputAction.Interact));
+            if (rebindInspectButton != null) rebindInspectButton.onClick.AddListener(() => BeginRebindAction(VeritasInputAction.Inspect));
+            if (rebindJournalButton != null) rebindJournalButton.onClick.AddListener(() => BeginRebindAction(VeritasInputAction.Journal));
+            if (resetControlsButton != null) resetControlsButton.onClick.AddListener(ResetControlsToDefault);
 
             uiListenersBound = true;
         }
@@ -482,6 +586,7 @@ namespace VeritasMortis.UI
 
         private void SaveSettings()
         {
+            var svc = EnsureInputService();
             UserSettingsService.Save(
                 new UserSettingsData
                 {
@@ -494,7 +599,17 @@ namespace VeritasMortis.UI
                     filmGrainEnabled = filmGrainEnabled,
                     fullscreen = fullscreen,
                     qualityLevel = qualityLevel,
-                    resolutionIndex = resolutionIndex
+                    resolutionIndex = resolutionIndex,
+                    mouseSensitivity = svc.MouseSensitivity,
+                    invertY = svc.InvertY,
+                    keyMoveForward = (int)svc.GetBinding(VeritasInputAction.MoveForward),
+                    keyMoveBackward = (int)svc.GetBinding(VeritasInputAction.MoveBackward),
+                    keyMoveLeft = (int)svc.GetBinding(VeritasInputAction.MoveLeft),
+                    keyMoveRight = (int)svc.GetBinding(VeritasInputAction.MoveRight),
+                    keyInteract = (int)svc.GetBinding(VeritasInputAction.Interact),
+                    keyInspect = (int)svc.GetBinding(VeritasInputAction.Inspect),
+                    keyJournal = (int)svc.GetBinding(VeritasInputAction.Journal),
+                    keyPause = (int)svc.GetBinding(VeritasInputAction.Pause)
                 },
                 settingsPathOverride);
         }
@@ -552,7 +667,7 @@ namespace VeritasMortis.UI
             if (settingsPageRoot != null) settingsPageRoot.SetActive(currentScreen == MenuPage.Settings);
             if (creditsPageRoot != null) creditsPageRoot.SetActive(currentScreen == MenuPage.Credits);
             if (subpageBacking != null) subpageBacking.gameObject.SetActive(!onMainMenu);
-            if (centerScrimObject != null) centerScrimObject.SetActive(onMainMenu);
+            if (centerScrimObject != null) centerScrimObject.SetActive(true);
             if (contextHintText != null) contextHintText.gameObject.SetActive(onMainMenu);
             if (footerText != null)
             {
@@ -635,6 +750,38 @@ namespace VeritasMortis.UI
             {
                 filmGrainButtonLabel.text = "FILM GRAIN & SEEPAGE: " + (filmGrainEnabled ? "ON" : "OFF");
             }
+
+            var svc = EnsureInputService();
+            if (mouseSensitivityButtonLabel != null)
+            {
+                mouseSensitivityButtonLabel.text = $"LOOK SENSITIVITY: {svc.MouseSensitivity:F1}x";
+            }
+            if (invertYButtonLabel != null)
+            {
+                invertYButtonLabel.text = "INVERT LOOK Y: " + (svc.InvertY ? "ON" : "OFF");
+            }
+            if (rebindInteractButtonLabel != null)
+            {
+                rebindInteractButtonLabel.text = pendingRebindAction == VeritasInputAction.Interact
+                    ? "INTERACT KEY: [PRESS ANY KEY / ESC CANCEL]"
+                    : $"INTERACT KEY: [{svc.GetBindingDisplayName(VeritasInputAction.Interact)}]";
+            }
+            if (rebindInspectButtonLabel != null)
+            {
+                rebindInspectButtonLabel.text = pendingRebindAction == VeritasInputAction.Inspect
+                    ? "INSPECT KEY: [PRESS ANY KEY / ESC CANCEL]"
+                    : $"INSPECT KEY: [{svc.GetBindingDisplayName(VeritasInputAction.Inspect)}]";
+            }
+            if (rebindJournalButtonLabel != null)
+            {
+                rebindJournalButtonLabel.text = pendingRebindAction == VeritasInputAction.Journal
+                    ? "JOURNAL KEY: [PRESS ANY KEY / ESC CANCEL]"
+                    : $"JOURNAL KEY: [{svc.GetBindingDisplayName(VeritasInputAction.Journal)}]";
+            }
+            if (resetControlsButtonLabel != null)
+            {
+                resetControlsButtonLabel.text = "RESET CONTROLS TO DEFAULT";
+            }
         }
 
         private void ApplyProfileToUgUI()
@@ -651,9 +798,16 @@ namespace VeritasMortis.UI
 
             if (subpageBacking != null)
             {
-                var sb = activeProfile.PanelColor;
-                sb.a = highContrast ? 0.96f : 0.92f;
-                subpageBacking.color = sb;
+                if (subpageBacking.sprite != null)
+                {
+                    subpageBacking.color = new Color(1f, 1f, 1f, highContrast ? 0.98f : 0.95f);
+                }
+                else
+                {
+                    var sb = activeProfile.PanelColor;
+                    sb.a = highContrast ? 0.96f : 0.92f;
+                    subpageBacking.color = sb;
+                }
             }
 
             Color separatorColor = new Color(
@@ -728,6 +882,12 @@ namespace VeritasMortis.UI
             StyleButton(displayModeButton, false, false, false);
             StyleButton(graphicsQualityButton, false, false, false);
             StyleButton(filmGrainButton, false, false, false);
+            StyleButton(mouseSensitivityButton, false, false, false);
+            StyleButton(invertYButton, false, false, false);
+            StyleButton(rebindInteractButton, false, false, false);
+            StyleButton(rebindInspectButton, false, false, false);
+            StyleButton(rebindJournalButton, false, false, false);
+            StyleButton(resetControlsButton, false, false, false);
             StyleButton(settingsBackButton, false, false, false);
             StyleButton(creditsBackButton, false, false, false);
         }
@@ -863,7 +1023,7 @@ namespace VeritasMortis.UI
             AddIfValid(caseChain, caseFileBackButton);
             WireVerticalChain(caseChain);
 
-            var settingsChain = new List<Selectable>(10);
+            var settingsChain = new List<Selectable>(16);
             AddIfValid(settingsChain, masterVolumeButton);
             AddIfValid(settingsChain, musicVolumeButton);
             AddIfValid(settingsChain, sfxVolumeButton);
@@ -871,6 +1031,12 @@ namespace VeritasMortis.UI
             AddIfValid(settingsChain, displayModeButton);
             AddIfValid(settingsChain, graphicsQualityButton);
             AddIfValid(settingsChain, filmGrainButton);
+            AddIfValid(settingsChain, mouseSensitivityButton);
+            AddIfValid(settingsChain, invertYButton);
+            AddIfValid(settingsChain, rebindInteractButton);
+            AddIfValid(settingsChain, rebindInspectButton);
+            AddIfValid(settingsChain, rebindJournalButton);
+            AddIfValid(settingsChain, resetControlsButton);
             AddIfValid(settingsChain, reducedMotionToggle);
             AddIfValid(settingsChain, contrastModeButton);
             AddIfValid(settingsChain, settingsBackButton);
@@ -966,6 +1132,12 @@ namespace VeritasMortis.UI
                     AddIfActiveAndInteractable(pageFocusBuffer, displayModeButton);
                     AddIfActiveAndInteractable(pageFocusBuffer, graphicsQualityButton);
                     AddIfActiveAndInteractable(pageFocusBuffer, filmGrainButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, mouseSensitivityButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, invertYButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, rebindInteractButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, rebindInspectButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, rebindJournalButton);
+                    AddIfActiveAndInteractable(pageFocusBuffer, resetControlsButton);
                     AddIfActiveAndInteractable(pageFocusBuffer, reducedMotionToggle);
                     AddIfActiveAndInteractable(pageFocusBuffer, contrastModeButton);
                     AddIfActiveAndInteractable(pageFocusBuffer, settingsBackButton);

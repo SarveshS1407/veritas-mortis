@@ -26,7 +26,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: d4b4e457d6dec4aed8341d85381bc2e6, type: 3}
+        m_Texture: {fileID: 2800000, guid: bf723827c90cd430b90ca58dcf969821, type: 3}
         m_Scale: {x: 3.5, y: 2}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -46,11 +46,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: c5b2c249c52b940ef9fb0e35cc2086b6, type: 3}
+        m_Texture: {fileID: 2800000, guid: ee6926b6c2613433b87d76ab28aba174, type: 3}
         m_Scale: {x: 3.5, y: 2}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: 808fc2601f23c46d9862d6a6517b8f86, type: 3}
+        m_Texture: {fileID: 2800000, guid: 151af574ddc3f4db38df3eb6b603e370, type: 3}
         m_Scale: {x: 3.5, y: 2}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
@@ -63,12 +63,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BumpScale: 0.65
+    - _BumpScale: 1.4
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
-    - _GlossMapScale: 1
-    - _Glossiness: 0.5
+    - _GlossMapScale: 0.62
+    - _Glossiness: 0.14
     - _GlossyReflections: 1
     - _Metallic: 0
     - _Mode: 0
@@ -80,6 +80,6 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _Color: {r: 0.32, g: 0.29, b: 0.27, a: 1}
+    - _Color: {r: 0.8, g: 0.76, b: 0.71, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
