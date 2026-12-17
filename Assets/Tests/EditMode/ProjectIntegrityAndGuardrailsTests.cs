@@ -32,6 +32,8 @@ namespace VeritasMortis.Tests.EditMode
         private static readonly string[] ShadowBudgetedScenes =
         {
             "Assets/Scenes/MainMenu.unity",
+            "Assets/Scenes/CaseSelection.unity",
+            "Assets/Scenes/Investigation_01_LockedAnnex.unity",
             "Assets/Scenes/Sandbox/Pilot_VictorianDetectiveStudy.unity",
             "Assets/Scenes/Sandbox/Benchmark_CharacterProduction.unity"
         };
