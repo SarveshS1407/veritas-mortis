@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6b36ac117c4145d49baabc9fab0d5ca, type: 3}
+  m_Name: SO_Suspect_EvelynWard
+  m_EditorClassIdentifier: 
+  profile:
+    suspectId: char_ward
+    caseId: case_01_locked_annex
+    fullName: Dr. Evelyn Ward
+    age: 41
+    occupation: Assistant County Coroner, Ashdown Medical Examiner
+    relationshipToVictim: Examining forensic physician assigned to Thomas Hale's
+      scene
+    narrativeRole: Skeptical Witness / Forensic Ally under departmental pressure
+    physicalDescription: Composed, sharp-featured (1.71m), dark espresso hair secured
+      in a low chignon, dark tortoiseshell spectacles.
+    distinctiveAppearance: Wears silver-cased stopwatch on lanyard; ink stains on
+      left index finger from field autopsy notes.
+    clothing: Crisp off-white clinical lab coat over dark charcoal turtleneck, tailored
+      wool slacks, oxblood leather field satchel.
+    personalityTraits: Methodical, skeptical of theories lacking physical proof,
+      quietly frustrated by political interference from County Administration.
+    relevantBackground: Transferred from state forensic pathology lab three years
+      ago. Relies strictly on measurable trauma angles and clock-stopped evidence.
+    knownWhereabouts: Dispatched to Courthouse Sub-Basement at 02:55 A.M. following
+      deputy breach of Annex B-04.
+    alibiClaim: Arrived on scene post-breach with Sheriff's patrol escort at 02:55
+      A.M. (corroborated by dispatch log).
+    alibiTimeWindow: 02:55 A.M. Arrival (Corroborated)
+    motiveInformation: "NONE ESTABLISHED \u2014 Departmental pressure exists to rule
+      accidental death quickly, creating procedural friction rather than criminal
+      motive."
+    opportunityInformation: No pre-breach access to Ashdown Courthouse sub-basement.
+    initialStatus: 1
+    portraitResourceKey: Suspects/tex_suspect_ward
+    characterModelAssetPath: Assets/Art/Characters/Suspects/SK_Suspect_EvelynWard.glb
+    linkedEvidenceIds:
+    - ev_cracked_watch
+    - ev_stamp_weight
+    - ev_deadbolt_dust
+    - rh_suicidal_note
+    statements:
+    - statementId: stmt_ward_prelim
+      speakerId: char_ward
+      claimText: Without a weapon or time-of-death discrepancy, the Sheriff's office
+        wants me to sign this off as an accidental fall inside a locked room.
+      timeReference: 04:15 A.M.
+      confidence: 2
+      contradictingClueIds: []
+      corroboratingClueIds:
+      - ev_cracked_watch
+      - ev_stamp_weight
+    contradictions: []
+    relationships:
+    - targetCharacterId: char_victim
+      targetName: Thomas Hale
+      relationType: Examining Pathologist
+      description: "Noted Hale's spectacles were neatly folded beside the blotter\u2014inconsistent
+        with a sudden fall."
+      confidence: 0
+    - targetCharacterId: char_hollis
+      targetName: Capt. Martin Hollis
+      relationType: Tense Official Contact
+      description: Hollis pressed Dr. Ward to finalize the accidental death certificate
+        before sunrise.
+      confidence: 2

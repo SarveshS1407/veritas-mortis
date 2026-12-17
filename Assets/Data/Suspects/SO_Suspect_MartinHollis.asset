@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6b36ac117c4145d49baabc9fab0d5ca, type: 3}
+  m_Name: SO_Suspect_MartinHollis
+  m_EditorClassIdentifier: 
+  profile:
+    suspectId: char_hollis
+    caseId: case_01_locked_annex
+    fullName: Capt. Martin Hollis
+    age: 52
+    occupation: Night Watch Supervisor, Ashdown County Sheriff's Dept.
+    relationshipToVictim: Direct overnight building supervisor for Thomas Hale
+    narrativeRole: "Primary Person of Interest \u2014 Senior Watch Commander on duty"
+    physicalDescription: Broad-shouldered build (1.84m), weathered square jaw, close-cropped
+      iron-grey hair with receding temples, heavy knuckles.
+    distinctiveAppearance: Faint scar above left eyebrow; wears heavy sheriff's academy
+      signet ring on right hand.
+    clothing: Dark navy wool county duty jacket, tarnished brass supervisor badge
+      (#04), charcoal uniform trousers, heavy lug-sole patrol boots.
+    personalityTraits: Authoritative, guarded, procedural, defensive when questioned
+      about pre-1990 county archival custody.
+    relevantBackground: Twenty-two-year Ashdown County Sheriff's veteran. Served
+      as junior watch officer during the 1987 juvenile ward arson records transfer.
+    knownWhereabouts: Assigned to Main Floor Security Watch; descended to Sub-Basement
+      after 02:17 A.M. alert per his own intake report.
+    alibiClaim: Claims he remained upstairs at the Main Lobby post from 00:45 A.M.
+      until Clara Finch summoned him at 02:17 A.M., and insists Annex B-04 has been
+      sealed empty since 1987.
+    alibiTimeWindow: "00:45 A.M. \u2014 02:17 A.M."
+    motiveInformation: "UNVERIFIED THEORY \u2014 Routine supervisory oversight unless
+      archival records link Hollis directly to Hale's 08:00 A.M. state audit."
+    opportunityInformation: Holds master watch ring and badge #04 access to basement
+      stairwell and night supervisor desk.
+    initialStatus: 2
+    portraitResourceKey: Suspects/tex_suspect_hollis
+    characterModelAssetPath: Assets/Art/Characters/Suspects/SK_Suspect_MartinHollis.glb
+    linkedEvidenceIds:
+    - ev_carbon_punch
+    - ev_desk_log
+    - ev_hinge_oil
+    - ev_1987_ledger
+    - ev_stamp_weight
+    - ev_transom_fibers
+    statements:
+    - statementId: stmt_hollis_alibi
+      speakerId: char_hollis
+      claimText: I never stepped down those basement stairs until Clara called me
+        at 02:17 A.M. Check the desk log.
+      timeReference: "00:45 \u2013 02:17 A.M."
+      confidence: 1
+      contradictingClueIds:
+      - ev_carbon_punch
+      - ev_desk_log
+      corroboratingClueIds: []
+    - statementId: stmt_hollis_condemned
+      speakerId: char_hollis
+      claimText: Annex B-04 has been condemned and dead empty for eleven years. Nobody
+        keeps active county records down there.
+      timeReference: "1987 \u2013 1998"
+      confidence: 1
+      contradictingClueIds:
+      - ev_hinge_oil
+      - ev_1987_ledger
+      corroboratingClueIds: []
+    - statementId: stmt_hollis_locked
+      speakerId: char_hollis
+      claimText: The oak bolt was thrown from the inside. Hale must have locked himself
+        in and slipped against the steel stacks.
+      timeReference: 02:17 A.M.
+      confidence: 1
+      contradictingClueIds:
+      - ev_transom_fibers
+      - ev_deadbolt_dust
+      - ev_stamp_weight
+      corroboratingClueIds: []
+    contradictions:
+    - contradictionId: con_hollis_punch
+      statementId: stmt_hollis_alibi
+      triggerClueId: ev_carbon_punch
+      summaryText: "Badge #04 punched basement wing entry at 01:32 A.M.\u201445 minutes
+        before Hollis claimed to descend."
+      epistemicSource: 3
+    - contradictionId: con_hollis_log
+      statementId: stmt_hollis_alibi
+      triggerClueId: ev_desk_log
+      summaryText: Night Desk log's 02:17 ink is still wet over an indented 01:40
+        carbon transfer line.
+      epistemicSource: 3
+    - contradictionId: con_hollis_ledger
+      statementId: stmt_hollis_condemned
+      triggerClueId: ev_1987_ledger
+      summaryText: 1987 Transfer Ledger bearing M. Hollis's signature was hidden
+        behind B-04's warm steam radiator.
+      epistemicSource: 3
+    - contradictionId: con_hollis_transom
+      statementId: stmt_hollis_locked
+      triggerClueId: ev_transom_fibers
+      summaryText: Snagged nylon surveyor twine on the corridor transom grate shows
+        the interior bolt could be thrown from outside.
+      epistemicSource: 3
+    relationships:
+    - targetCharacterId: char_victim
+      targetName: Thomas Hale
+      relationType: Night Shift Supervisor
+      description: Oversaw Hale's late-night archival shift; tense exchange overheard
+        earlier in the week.
+      confidence: 0
+    - targetCharacterId: char_clara
+      targetName: Clara Finch
+      relationType: Watch Commander
+      description: Clara reported the 02:17 A.M. dripping sound to Hollis at the
+        top of the stairwell.
+      confidence: 2
+    - targetCharacterId: char_ward
+      targetName: Dr. Evelyn Ward
+      relationType: Department Liaison
+      description: Hollis urged swift administrative closure as an accidental fall.
+      confidence: 2

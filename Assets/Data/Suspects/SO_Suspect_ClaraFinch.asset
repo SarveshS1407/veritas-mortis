@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6b36ac117c4145d49baabc9fab0d5ca, type: 3}
+  m_Name: SO_Suspect_ClaraFinch
+  m_EditorClassIdentifier: 
+  profile:
+    suspectId: char_clara
+    caseId: case_01_locked_annex
+    fullName: Clara Finch
+    age: 58
+    occupation: Night Custodian, Ashdown County Facilities
+    relationshipToVictim: Co-worker on overnight shift; first to hear disturbance
+      outside B-04
+    narrativeRole: "Witness / Person of Interest \u2014 First Responder to Annex
+      Corridor"
+    physicalDescription: Wiry frame (1.64m), slightly stooped shoulders, lined earnest
+      face, silver-streaked dark hair pinned in a tight bun.
+    distinctiveAppearance: Chapped work-worn hands; carries a rattling brass custodial
+      keyring clipped to her cardigan pocket.
+    clothing: Faded charcoal wool cardigan over pale county custodian blouse, dark
+      canvas work apron, sensible rubber-soled shoes.
+    personalityTraits: Nervous around uniforms, observant of routines, protective
+      of her county pension, evasive about supply inventory.
+    relevantBackground: Nine years cleaning Courthouse halls and sub-basement corridors.
+      Knows every squeaking hinge and leaking steam pipe in the building.
+    knownWhereabouts: Emptying ground-floor wastebins until 02:15 A.M. per initial
+      intake statement; descended to Service Alcove at 02:17 A.M.
+    alibiClaim: Claims she remained on the ground floor until 02:15 A.M. before hearing
+      water dripping near the Service Alcove and Annex B-04.
+    alibiTimeWindow: "01:15 A.M. \u2014 02:17 A.M."
+    motiveInformation: "UNVERIFIED THEORY \u2014 Missing industrial bleach on her
+      rolling cart raises cleanup questions, though petty supply pilfering is also
+      plausible."
+    opportunityInformation: Works unsupervised across the sub-basement corridor and
+      Service Alcove; possesses custodial keys (excluding B-04 mortise deadbolt).
+    initialStatus: 0
+    portraitResourceKey: Suspects/tex_suspect_clara
+    characterModelAssetPath: Assets/Art/Characters/Suspects/SK_Suspect_ClaraFinch.glb
+    linkedEvidenceIds:
+    - rh_bleach_bottle
+    - ev_stamp_weight
+    - ev_hinge_oil
+    statements:
+    - statementId: stmt_clara_floor
+      speakerId: char_clara
+      claimText: I stayed upstairs on the ground floor until 02:15. I only came down
+        when I heard water running past the alcove.
+      timeReference: "01:15 \u2013 02:17 A.M."
+      confidence: 2
+      contradictingClueIds:
+      - rh_bleach_bottle
+      corroboratingClueIds: []
+    - statementId: stmt_clara_flashlight
+      speakerId: char_clara
+      claimText: Well... around 01:25 I did see a patrol flashlight beam dipping
+        down the basement stairwell, though Captain Hollis said he never went down.
+      timeReference: 01:25 A.M.
+      confidence: 2
+      contradictingClueIds: []
+      corroboratingClueIds:
+      - ev_carbon_punch
+    contradictions:
+    - contradictionId: con_clara_bleach
+      statementId: stmt_clara_floor
+      triggerClueId: rh_bleach_bottle
+      summaryText: "Missing industrial bleach cup on Clara's cart points to unexplained
+        custodial activity\u2014requires checking whether it was cleanup or petty
+        theft."
+      epistemicSource: 3
+    relationships:
+    - targetCharacterId: char_victim
+      targetName: Thomas Hale
+      relationType: Friendly Acquaintance
+      description: Hale often shared thermos coffee with Clara during overnight archive
+        shifts.
+      confidence: 2
+    - targetCharacterId: char_hollis
+      targetName: Capt. Martin Hollis
+      relationType: Intimidated Subordinate
+      description: Hesitant to openly contradict Hollis's watch log out of fear of
+        losing her shift.
+      confidence: 2

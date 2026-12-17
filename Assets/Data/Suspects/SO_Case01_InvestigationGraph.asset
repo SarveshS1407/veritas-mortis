@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c7b91352cd0142a6965172f0de2909d, type: 3}
+  m_Name: SO_Case01_InvestigationGraph
+  m_EditorClassIdentifier: 
+  caseId: case_01_locked_annex
+  caseTitle: "FILE 01 \u2014 THE ROOM THAT WAS LOCKED"
+  victim:
+    characterId: char_victim
+    fullName: Thomas Hale
+    age: 34
+    occupation: Night Records Clerk, Ashdown County Courthouse
+    causeOfDeathPreliminary: Focal blunt trauma to left occipital ridge; preliminary
+      ruling contested.
+    estimatedTimeWindow: "Nov 14, 1998 \u2014 Between 01:30 A.M. and 02:17 A.M."
+    backgroundSummary: Hired three months prior to reorganize county basement archives.
+      Assigned late-night inventory audits ahead of the 08:00 A.M. state records
+      inspection.
+  suspects:
+  - {fileID: 11400000, guid: af19e1fad02f74f21bba79a1fe410a30, type: 2}
+  - {fileID: 11400000, guid: 765db6e1448d34c73943c03c42fa9121, type: 2}
+  - {fileID: 11400000, guid: 97e07a29fd1fc4247a1b594a1bf24fd0, type: 2}
+  locations:
+  - locationId: loc_corridor_desk
+    displayName: Sub-Basement Corridor & Night Desk
+    architecturalNotes: Single stairwell entry, mechanical wall punch clock, night
+      supervisor desk, and overhead transom vent above Annex B-04.
+    associatedEvidenceIds:
+    - ev_desk_log
+    - ev_carbon_punch
+    - ev_transom_fibers
+  - locationId: loc_service_alcove
+    displayName: Service Alcove & Utility Sink
+    architecturalNotes: Tiled custodial recess housing porcelain drain sink, rolling
+      mop cart, and active steam risers feeding B-04.
+    associatedEvidenceIds:
+    - ev_stamp_weight
+    - rh_bleach_bottle
+  - locationId: loc_annex_b04
+    displayName: Records Annex B-04 (Sealed Crime Scene)
+    architecturalNotes: Officially condemned since 1987; single 48mm oak door with
+      interior Sargent mortise deadbolt and high barred clerestory sash.
+    associatedEvidenceIds:
+    - ev_deadbolt_dust
+    - ev_hinge_oil
+    - ev_1987_ledger
+    - ev_cracked_watch
+    - rh_suicidal_note
+  timelineEvents:
+  - eventId: tl_01
+    timeLabel: 01:10 A.M.
+    summary: Thomas Hale signs into sub-basement records wing to audit 1987 boxes.
+    locationId: loc_corridor_desk
+    involvedCharacterIds:
+    - char_victim
+    sourceEvidenceId: ev_desk_log
+    confidence: 0
+  - eventId: tl_02
+    timeLabel: 01:25 A.M.
+    summary: Clara Finch notices a patrol flashlight beam near the basement stairwell.
+    locationId: loc_corridor_desk
+    involvedCharacterIds:
+    - char_clara
+    - char_hollis
+    sourceEvidenceId: 
+    confidence: 2
+  - eventId: tl_03
+    timeLabel: 01:32 A.M.
+    summary: Badge #04 punches mechanical sub-basement wing entry on West Wall clock.
+    locationId: loc_corridor_desk
+    involvedCharacterIds:
+    - char_hollis
+    sourceEvidenceId: ev_carbon_punch
+    confidence: 3
+  - eventId: tl_04
+    timeLabel: "01:48\u201301:51 A.M."
+    summary: Assault inside Annex B-04; Hale's wristwatch crystal shatters and stops
+      at 01:51.
+    locationId: loc_annex_b04
+    involvedCharacterIds:
+    - char_victim
+    sourceEvidenceId: ev_cracked_watch
+    confidence: 3
+  - eventId: tl_05
+    timeLabel: ~01:54 A.M.
+    summary: Annex B-04 oak deadbolt pulled shut via corridor transom grate using
+      nylon twine.
+    locationId: loc_annex_b04
+    involvedCharacterIds:
+    - char_victim
+    sourceEvidenceId: ev_transom_fibers
+    confidence: 4
+  - eventId: tl_06
+    timeLabel: ~02:02 A.M.
+    summary: Heavy steel county stamp weight wiped and dropped into Service Alcove
+      sink drain; Night Desk log overwritten.
+    locationId: loc_service_alcove
+    involvedCharacterIds:
+    - char_hollis
+    sourceEvidenceId: ev_stamp_weight
+    confidence: 3
+  - eventId: tl_07
+    timeLabel: 02:17 A.M.
+    summary: Clara Finch hears water dripping outside sealed Annex B-04 and alerts
+      Hollis upstairs.
+    locationId: loc_corridor_desk
+    involvedCharacterIds:
+    - char_clara
+    - char_hollis
+    sourceEvidenceId: 
+    confidence: 0
