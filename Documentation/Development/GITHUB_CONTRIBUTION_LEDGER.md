@@ -134,4 +134,32 @@
 | 114 | 2026-12-18 | `test(overnight-qa)` | `d6f5196` | Yes | `VeritasOvernightVisualCapture.cs` 1080p PlayMode harness + expanded 19-asset St. Jude Unity & Python tests (`73/73` EditMode, `2/2` PlayMode, `23/23` Python PASS) |
 | 115 | 2026-12-18 | `docs(overnight-core)` | `f5da892` | Yes | Core Overnight Mission reports (`INVESTIGATION_RECONSTRUCTION`, `NEXT_ENVIRONMENT_DESIGN`, `BLENDER_PRODUCTION`, `CHARACTER_REFINEMENT`, `SUSPECT_SYSTEM_DESIGN`) |
 | 116 | 2026-12-18 | `docs(overnight-qa)` | `17e2a91` | Yes | QA & executive reports (`LEVEL_REFINEMENT`, `UNITY_INTEGRATION`, `VISUAL_QA`, `PERFORMANCE`, `OVERNIGHT_IMPLEMENTATION`) |
-| 117 | 2026-12-18 | `docs(dev)` | *(This commit)* | Pending immediate push | Finalized Overnight Mission GitHub Contribution Ledger (`117` verified commits on `origin/main`) |
+| 117 | 2026-12-18 | `docs(dev)` | `74345c0` | Yes | Finalized Overnight Mission GitHub Contribution Ledger (`117` verified commits on `origin/main`) |
+
+---
+
+## 7. Master Three-Case Game Production Verified Commit Ledger (`#118` -> `#133`)
+
+- **Baseline Commits Prior to Three-Case Production (`74345c0`):** `117` verified commits on `origin/main`
+- **New Genuine Commits Created & Verified in Three-Case Production:** `15` already pushed (`a71e263..16f5166`) + `1` final ledger sync commit (`#133`, pushed immediately upon save) = **`16` new genuine commits**
+- **Total Verified Commits on Default Branch `main` (`origin/main`):** **`133` commits** (well past `100+` programme target)
+- **GitHub Profile Contribution Graph Status:** **`Unverified externally`** — owner must confirm on `github.com/SarveshS1407` after GitHub indexes the pushed commits for `sarveshs1407@gmail.com`.
+
+| Repo # | Date (Local) | Package Scope | Commit SHA | Verified on `origin/main` | Summary & Verification |
+|---:|---|---|---|---|---|
+| 118 | 2026-12-19 | `docs(three-case-audit)` | `a71e263` | Yes | Package A forensic 20-domain `PROJECT_AUDIT.md`, `TOOL_AND_PLUGIN_AUDIT.md`, and narrow `.gitignore` rules |
+| 119 | 2026-12-19 | `docs(three-case-design)` | `ac49190` | Yes | `CASE_DESIGN_BIBLE.md` (3 distinct cases / 9 procedural variants) and `CASE_03_ENVIRONMENT_DESIGN.md` |
+| 120 | 2026-12-19 | `feat(procedural)` | `9270130` | Yes | Offline `ProceduralMysteryGenerator`, `ProceduralMysteryValidator`, and 3 case-specific 9-variant templates |
+| 121 | 2026-12-19 | `feat(gameplay)` | `112f476` | Yes | Isolated per-case `CaseSaveService`, `InterrogationSessionService`, `ConclusionEvaluationService`, `CaseLaunchContext`, and EditMode tests (`76/76` PASS) |
+| 122 | 2026-12-19 | `feat(case03-blender)` | `dca041f` | Yes | Headless Blender 4.5.17 generator, `north_parish_belfry_v01..v03.blend`, and 14 North Parish Belltower GLBs |
+| 123 | 2026-12-19 | `feat(case03-textures)` | `f93b56a` | Yes | 12 calibrated `512x512` Case 03 PBR textures + 8 archival typed documents & real-render 35mm crime photos for Cases 02 & 03 |
+| 124 | 2026-12-19 | `feat(suspects-cast)` | `0d0cee2` | Yes | 6 new MPFB2 anatomical Case 02/03 3D suspect GLBs (`SK_Suspect_*`) + 6 archival 35mm portraits (9 total distinct suspects) |
+| 125 | 2026-12-19 | `feat(interrogation-ui)` | `427286f` | Yes | Reusable `InterrogationAndConclusionOverlay`, `CaseAtmosphereAudioController`, `ThreeCaseInvestigationController`, and Case 01 interrogation/conclusion wiring |
+| 126 | 2026-12-19 | `feat(three-case-scenes)` | `87a4db6` | Yes | `VeritasThreeCaseSceneBuilder`, 14 Case 03 prefabs + 4 Built-in PBR mats, playable `Investigation_02_StJudeWardC.unity` & `Investigation_03_NorthParishBelfry.unity` |
+| 127 | 2026-12-19 | `feat(case-archive)` | `f4b6a68` | Yes | Unsealed Cases 02 & 03 in `CaseDescriptor`/`CaseArchiveEntry`/`GameScenes` and registered all 5 production scenes in Build Settings |
+| 128 | 2026-12-19 | `polish(three-case-visuals)` | `18a76c4` | Yes | Fixed Case 02 prefab directory (`217` renderers), re-exported Case 03 GLBs with `gltfpack -noq -kv`, fixed NormalMap import & unobstructed gothic arches |
+| 129 | 2026-12-19 | `test(three-case-qa)` | `54a5cd7` | Yes | Added `ThreeCasePlayModeTests` (`5/5` PlayMode PASS), `ThreeCaseScenesGuardrailTests` (`79/79` EditMode PASS), and 12-shot 1080p capture harness |
+| 130 | 2026-12-19 | `docs(three-case-reports)` | `02e756a` | Yes | Case 01/02/03 production reports, `PROCEDURAL_STORY_GENERATION.md`, and `SUSPECT_SYSTEM.md` |
+| 131 | 2026-12-19 | `docs(three-case-systems)` | `0ec3fdf` | Yes | `INVESTIGATION_SYSTEM.md`, `INTERROGATION_SYSTEM.md`, `CONCLUSION_SYSTEM.md`, `CHARACTER_PRODUCTION.md`, and `BLENDER_ASSET_REPORT.md` |
+| 132 | 2026-12-19 | `docs(three-case-final)` | `16f5166` | Yes | `MAIN_MENU_INTEGRATION.md`, `SAVE_SYSTEM.md`, `VISUAL_QA_REPORT.md`, `PERFORMANCE_REPORT.md`, `TEST_REPORT.md`, and `FINAL_IMPLEMENTATION_REPORT.md` |
+| 133 | 2026-12-19 | `docs(dev)` | *(This commit)* | Pending immediate push | Finalized Master Three-Case Production GitHub Contribution Ledger (`133` verified commits on `origin/main`) |
