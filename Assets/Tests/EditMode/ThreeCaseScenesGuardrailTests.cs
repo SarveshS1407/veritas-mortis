@@ -6,6 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using VeritasMortis.Core;
+using VeritasMortis.Investigation;
 using VeritasMortis.Investigation.Interaction;
 using VeritasMortis.Investigation.Procedural;
 
@@ -41,7 +42,19 @@ namespace VeritasMortis.Tests.EditMode
         public void Case03PrefabsAndNineSuspectCharacters_ExistAndLoadCleanly()
         {
             string[] prefabGuids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/Case03_NorthParishBelfry" });
-            Assert.AreEqual(14, prefabGuids.Length, "Expected all 14 validated Case 03 North Parish prefabs.");
+            Assert.GreaterOrEqual(prefabGuids.Length, 21, "Expected all 21 validated Case 03 North Parish prefabs (14 base + 7 Refinement_v05).");
+
+            string[] case02V04Prefabs =
+            {
+                "PF_SJ_PartitionWall_Observation", "PF_SJ_SteelCellDoor_Hatch", "PF_SJ_CeilingPipeConduit",
+                "PF_SJ_InstitutionalWallClock", "PF_SJ_ClinicalIVStand", "PF_SJ_BedsideNightstand",
+                "PF_SJ_NurseSwivelChair", "PF_SJ_PrivacyCurtainTrack"
+            };
+            foreach (string pf in case02V04Prefabs)
+            {
+                string pfPath = $"Assets/Prefabs/Environments/NextStage_StJudeWardC/{pf}.prefab";
+                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>(pfPath), $"Missing Case 02 v04 refinement prefab: {pfPath}");
+            }
 
             string[] suspectGlbs =
             {
@@ -110,6 +123,9 @@ namespace VeritasMortis.Tests.EditMode
 
             var interactables = UnityEngine.Object.FindObjectsOfType<InteractableProp>();
             Assert.GreaterOrEqual(interactables.Length, expectedClueCount, $"{scenePath} must have >= {expectedClueCount} physical interactable evidence props.");
+
+            var animator = UnityEngine.Object.FindObjectOfType<CaseAmbientAtmosphereAnimator>();
+            Assert.IsNotNull(animator, $"{scenePath} missing CaseAmbientAtmosphereAnimator for ambient light atmosphere.");
         }
     }
 }
