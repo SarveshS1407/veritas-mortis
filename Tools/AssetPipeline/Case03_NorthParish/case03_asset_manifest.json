@@ -1,0 +1,89 @@
+{
+  "asset_count": 14,
+  "assets": [
+    {
+      "name": "SM_NP_StoneWallBay_4m",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Architecture/SM_NP_StoneWallBay_4m.glb",
+      "tris": 600,
+      "verts": 320
+    },
+    {
+      "name": "SM_NP_GothicArchRib",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Architecture/SM_NP_GothicArchRib.glb",
+      "tris": 588,
+      "verts": 360
+    },
+    {
+      "name": "SM_NP_FlagstoneFloor_4m",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Architecture/SM_NP_FlagstoneFloor_4m.glb",
+      "tris": 972,
+      "verts": 520
+    },
+    {
+      "name": "SM_NP_TimberBelfryCeiling",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Architecture/SM_NP_TimberBelfryCeiling.glb",
+      "tris": 356,
+      "verts": 196
+    },
+    {
+      "name": "SM_NP_LancetWindow_Gothic",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Architecture/SM_NP_LancetWindow_Gothic.glb",
+      "tris": 608,
+      "verts": 332
+    },
+    {
+      "name": "SM_NP_SpiralStoneStairs",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Architecture/SM_NP_SpiralStoneStairs.glb",
+      "tris": 616,
+      "verts": 360
+    },
+    {
+      "name": "SM_NP_OakChoirStall",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Furniture/SM_NP_OakChoirStall.glb",
+      "tris": 468,
+      "verts": 256
+    },
+    {
+      "name": "SM_NP_ConfessionLattice",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Furniture/SM_NP_ConfessionLattice.glb",
+      "tris": 552,
+      "verts": 320
+    },
+    {
+      "name": "SM_NP_VestrySacristyDesk",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Furniture/SM_NP_VestrySacristyDesk.glb",
+      "tris": 908,
+      "verts": 500
+    },
+    {
+      "name": "SM_NP_IronCandelabra",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Furniture/SM_NP_IronCandelabra.glb",
+      "tris": 728,
+      "verts": 400
+    },
+    {
+      "name": "SM_NP_BronzeTenorBell",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Props/SM_NP_BronzeTenorBell.glb",
+      "tris": 764,
+      "verts": 408
+    },
+    {
+      "name": "SM_NP_MicrocassetteDeck",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Props/SM_NP_MicrocassetteDeck.glb",
+      "tris": 536,
+      "verts": 288
+    },
+    {
+      "name": "SM_NP_BrassCenserLantern",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Props/SM_NP_BrassCenserLantern.glb",
+      "tris": 380,
+      "verts": 212
+    },
+    {
+      "name": "SM_NP_VestryLedgerAndDeed",
+      "path": "Assets/Art/Environments/Case03_NorthParishBelfry/Props/SM_NP_VestryLedgerAndDeed.glb",
+      "tris": 396,
+      "verts": 212
+    }
+  ]
+}
