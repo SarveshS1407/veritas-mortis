@@ -51,15 +51,21 @@ namespace VeritasMortis.Tests.EditMode
         }
 
         [Test]
-        public void CaseCatalog_RepresentsAvailableLockedAndCompletedStates()
+        public void CaseCatalog_RepresentsAllThreePlayableAvailableCasesAndHistoricalCompletedCase()
         {
             Assert.IsTrue(CaseCatalog.TryGetCase(CaseCatalog.Case01Id, out var c01));
             Assert.IsTrue(CaseCatalog.TryGetCase(CaseCatalog.Case02Id, out var c02));
+            Assert.IsTrue(CaseCatalog.TryGetCase(CaseCatalog.Case03Id, out var c03));
             Assert.IsTrue(CaseCatalog.TryGetCase(CaseCatalog.Case04Id, out var c04));
 
             Assert.AreEqual(CaseStatus.Available, c01.DefaultStatus);
-            Assert.AreEqual(CaseStatus.Locked, c02.DefaultStatus);
+            Assert.AreEqual(CaseStatus.Available, c02.DefaultStatus);
+            Assert.AreEqual(CaseStatus.Available, c03.DefaultStatus);
             Assert.AreEqual(CaseStatus.Completed, c04.DefaultStatus);
+
+            Assert.AreEqual(GameScenes.Investigation01LockedAnnex, c01.TargetSceneName);
+            Assert.AreEqual(GameScenes.Investigation02StJudeWardC, c02.TargetSceneName);
+            Assert.AreEqual(GameScenes.Investigation03NorthParishBelfry, c03.TargetSceneName);
         }
 
         [Test]
@@ -143,22 +149,30 @@ namespace VeritasMortis.Tests.EditMode
 
                 Assert.AreEqual(4, ctrl.VisibleCases.Count);
 
-                // Filter Locked -> Cases 02 and 03
-                ctrl.SetFilterMode(CaseFilterMode.Locked);
-                Assert.AreEqual(2, ctrl.VisibleCases.Count);
-                Assert.IsFalse(ctrl.TryOpenConfirmation(instant: true), "Locked case confirmation must be rejected.");
+                // Filter Available -> Cases 01, 02, and 03 are all independently selectable!
+                ctrl.SetFilterMode(CaseFilterMode.Available);
+                Assert.AreEqual(3, ctrl.VisibleCases.Count);
 
-                // Filter Completed -> Case 04
+                // Filter Completed -> Case 04 (historical closed case cannot be launched as active field deployment)
                 ctrl.SetFilterMode(CaseFilterMode.Completed);
                 Assert.AreEqual(1, ctrl.VisibleCases.Count);
                 Assert.AreEqual(CaseCatalog.Case04Id, ctrl.ActiveCase.CaseId);
+                Assert.IsFalse(ctrl.TryOpenConfirmation(instant: true), "Historical closed case without target scene must reject field launch.");
 
                 // Sort by Classification & restore All
                 ctrl.SetFilterMode(CaseFilterMode.All);
                 ctrl.SetSortMode(CaseSortMode.Classification);
                 Assert.AreEqual(4, ctrl.VisibleCases.Count);
 
-                // Select Case 01 -> confirmation allowed
+                // Select Case 01, Case 02, and Case 03 -> confirmation allowed for all three!
+                Assert.IsTrue(ctrl.SelectCaseById(CaseCatalog.Case02Id, openDrawer: true, playAudio: false));
+                Assert.IsTrue(ctrl.TryOpenConfirmation(instant: true), "Available Case 02 confirmation must succeed.");
+                ctrl.HandleBackAction();
+
+                Assert.IsTrue(ctrl.SelectCaseById(CaseCatalog.Case03Id, openDrawer: true, playAudio: false));
+                Assert.IsTrue(ctrl.TryOpenConfirmation(instant: true), "Available Case 03 confirmation must succeed.");
+                ctrl.HandleBackAction();
+
                 Assert.IsTrue(ctrl.SelectCaseById(CaseCatalog.Case01Id, openDrawer: true, playAudio: false));
                 Assert.IsTrue(ctrl.TryOpenConfirmation(instant: true), "Available Case 01 confirmation must succeed.");
 

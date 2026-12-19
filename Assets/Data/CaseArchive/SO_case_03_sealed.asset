@@ -15,54 +15,114 @@ MonoBehaviour:
   caseId: case_03_sealed
   fileCode: CASE 03
   caseNumber: 3
-  title: "[FILE SEALED \u2014 PENDING ARCHIVAL CLEARANCE]"
-  classification: "SEALED \u2014 COLD HOMICIDE TRANSFER"
+  title: THE BELFRY OF NORTH PARISH
+  classification: "HOMICIDE \u2014 STAGED ACCIDENT"
   investigator: Arthur Vance
-  location: Ashdown County
+  location: Ashdown North Parish Belltower & Vestry
   year: 1998
-  incidentDateTime: 'STATUS: LOCKED'
-  targetSceneName: 
-  isAvailable: 0
-  availabilityStatus: LOCKED
-  defaultStatus: 0
-  unlockRequirement: "Unavailable in current archive release \u2014 unlocks in future
-    case expansion."
+  incidentDateTime: "NOV 02, 1998 \u2014 09:18 P.M."
+  targetSceneName: Investigation_03_NorthParishBelfry
+  isAvailable: 1
+  availabilityStatus: OPEN INVESTIGATION
+  defaultStatus: 1
+  unlockRequirement: "Assigned to Detective Arthur Vance \u2014 Independently selectable
+    for field entry."
   drawerIndex: 2
   isPrototypeDestination: 0
-  destinationStatusNotice: "LOCKED RECORD \u2014 Scheduled for subsequent release."
-  summary: Archive transfer incomplete. Additional county investigations will be
-    registered here in subsequent releases.
-  circumstances: Inter-county transfer packet logged from Ashdown North Parish Belltower.
-    Physical plates remain sealed pending archive intake verification and completion
-    of earlier investigations.
+  destinationStatusNotice: 'PLAYABLE 3D CRIME SCENE: Launches Investigation_03_NorthParishBelfry
+    (14 Blender prefabs, 8 clues, 3 MPFB2 suspects, interrogation & endings).'
+  summary: "Parish Archivist Father Julian Mercer was found dead beneath the suspended
+    bronze tenor bell during All Souls' Eve choir practice. Every parishioner swore
+    the bell rang nonstop until 09:18\u2014unmask the acoustic alibi and the 1987
+    parish endowment secret."
+  circumstances: Inter-county homicide transfer #98-209 from Ashdown North Parish
+    Belltower. Although initial responders logged a hemp counterweight accident,
+    the rope was sliced at a clean 45-degree bevel, a heavy brass censer bears fresh
+    blood, and a microcassette chime loop sat concealed on the vestry desk.
   initialObservations:
-  - Transfer manifest signed in pencil without deputy badge number.
-  - Awaiting subsequent case release and chain-of-custody clearance.
-  redactedNote: "ACCESS DENIED \u2014 UNAVAILABLE IN CURRENT BUILD"
+  - '3 Suspects: Deacon Nathaniel Cross (Sacristan), Beatrice Thorne (Organist),
+    Silas Vane (Stonemason).'
+  - Hemp bell-pull rope severed cleanly with a blade rather than frayed under weight.
+  - Dented brass liturgical censer matches cranial trauma; votive glass shattered
+    inward from vestry.
+  - 1987 Parish Flood Endowment Deed links directly to Annex B-04 and St. Jude Ward
+    C.
+  redactedNote: "TRANSFER #98-209 OPEN  \u2022  3 SUSPECTS  \u2022  BLENDER-BUILT
+    GOTHIC BELFRY & INTERROGATION READY"
   documents:
   - pageId: c03_doc_transfer
-    pageNumberLabel: PAGE 01 / 01
-    documentTitle: "INCOMPLETE ARCHIVE TRANSFER SLIP \u2014 NORTH PARISH"
+    pageNumberLabel: PAGE 01 / 02
+    documentTitle: "HOMICIDE TRANSFER #98-209 \u2014 NORTH PARISH"
     documentDate: NOV 02, 1998
-    classificationStamp: "SEALED \u2014 LOCKED"
-    bodyText: "TRANSFER STATUS: HELD AT VAULT INTAKE.\n\nOriginal crime-scene diagrams
-      and acoustic recordings from [REDACTED \u2014 NORTH PARISH] remain sealed pending
-      departmental clearance.\n\nSelect an open dossier in Drawer 01 to begin field
-      investigation."
-    marginNote: Drawer 03 lock pin seated.
-    isRedacted: 1
-    textureResourceKey: tex_ca_doc_sealed
+    classificationStamp: OPEN INVESTIGATION
+    bodyText: 'VICTIM: Father Julian Mercer (Age 54), Parish Archivist & Choirmaster.
+
+      SCENE:
+      Ashdown North Parish Belltower, Vestry & Stone Choir.
+
+
+      Parishioners
+      reported hearing the bronze tenor bell toll uninterrupted until 21:18 P.M.
+      Forensic inspection contradicts an accidental fall: the hemp rope shows a sharp
+      bevel cut and a blood-stained brass censer was recovered beside the rope pit.'
+    marginNote: 'A.V. Note: Check the spiral belfry landing and vestry microcassette
+      recorder.'
+    isRedacted: 0
+    textureResourceKey: tex_ca_doc_case03_p1
+  - pageId: c03_doc_cast
+    pageNumberLabel: PAGE 02 / 02
+    documentTitle: "ACOUSTIC & PARISH CAST BRIEF \u2014 NOV 02"
+    documentDate: NOV 03, 1998
+    classificationStamp: FORENSIC BRIEF
+    bodyText: 'PERSONS PRESENT AT ALL SOULS'' EVE REHEARSAL:
+
+      - Deacon Nathaniel
+      Cross (Parish Sacristan & Bellringer)
+
+      - Beatrice Thorne (Choir Organist
+      & Endowment Trustee)
+
+      - Silas Vane (Restoration Stonemason & Verger)
+
+
+      Compare
+      choir attendance ink against the 1987 Flood Endowment Deed hidden near the
+      confession lattice.'
+    marginNote: All three suspects hold keys to distinct belfry zones.
+    isRedacted: 0
+    textureResourceKey: tex_ca_doc_case03_p2
   photographs:
-  - photoId: c03_photo_redacted
-    exhibitCode: PHOTO EX-03A [SEALED]
-    caption: Archival contact sheet withheld pending transfer audit.
-    dateTaken: REDACTED
-    photographerNote: Envelope unopened.
-    textureResourceKey: tex_ca_photo_sealed
-    isRedacted: 1
+  - photoId: c03_photo_belfry
+    exhibitCode: PHOTO EX-03A
+    caption: North Parish stone nave, suspended bronze tenor bell, choir stalls,
+      and confession lattice.
+    dateTaken: "NOV 03, 1998 \u2014 12:14 A.M."
+    photographerNote: Oblique moonbeam from West lancet window illuminates fallen
+      censer in central rope pit.
+    textureResourceKey: tex_ca_photo_case03_belfry
+    isRedacted: 0
+  - photoId: c03_photo_vestry
+    exhibitCode: PHOTO EX-03B
+    caption: East Vestry Sacristy desk holding choir attendance ledger, wax-sealed
+      deed, and microcassette deck.
+    dateTaken: "NOV 03, 1998 \u2014 12:26 A.M."
+    photographerNote: Portable brushed-steel recorder cued to a 14-minute spliced
+      bell chime loop.
+    textureResourceKey: tex_ca_photo_case03_vestry
+    isRedacted: 0
   evidencePreviews:
   - evidenceId: c03_ev_01
-    exhibitCode: EX-01 [SEALED]
-    label: Parish Transfer Carton
-    category: Sealed
-    shortObservation: Pending county verification.
+    exhibitCode: EX-03-1
+    label: Microcassette Chime Loop
+    category: Forensic
+    shortObservation: 14-minute acoustic alibi recording cued in vestry.
+  - evidenceId: c03_ev_02
+    exhibitCode: EX-03-2
+    label: Leather Clapper Mute Wedge
+    category: Physical
+    shortObservation: Silenced the real overhead bronze tenor bell.
+  - evidenceId: c03_ev_03
+    exhibitCode: EX-03-3
+    label: Dented Brass Censer
+    category: Physical
+    shortObservation: Matches cranial impact; disproves accidental fall.

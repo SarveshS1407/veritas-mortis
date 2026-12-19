@@ -601,9 +601,11 @@ namespace VeritasMortis.UI.CaseArchive
                     progressStore,
                     current.CaseId,
                     CaseStatus.InProgress,
-                    "Field investigation active — entered Sheriff's Records Annex B-04.");
+                    $"Field investigation active — entered {current.Location}.");
                 CaseProgressService.Save(progressStore, progressPathOverride);
             }
+
+            CaseLaunchContext.RequestContinueOrStart(current.CaseId);
 
             if (audioController != null) audioController.PlayStampConfirm();
 
@@ -1308,6 +1310,10 @@ namespace VeritasMortis.UI.CaseArchive
                     openDossierActionButtonLabel.text = status == CaseStatus.InProgress
                         ? "▸  RESUME INVESTIGATION"
                         : "▸  SELECT & START INVESTIGATION";
+                }
+                else if (status == CaseStatus.Completed && launchable)
+                {
+                    openDossierActionButtonLabel.text = "▸  REPLAY CASE (NEW OR SAVED SEED)";
                 }
                 else if (status == CaseStatus.Completed)
                 {

@@ -15,64 +15,112 @@ MonoBehaviour:
   caseId: case_02_sealed
   fileCode: CASE 02
   caseNumber: 2
-  title: "[FILE SEALED \u2014 PENDING ARCHIVAL CLEARANCE]"
-  classification: "SEALED \u2014 INSTITUTIONAL FATALITY"
+  title: SILENCE ON WARD C
+  classification: "HOMICIDE \u2014 INSTITUTIONAL COVER-UP"
   investigator: Arthur Vance
-  location: Ashdown County
+  location: "St. Jude Sanatorium \u2014 Ward C Annex"
   year: 1998
-  incidentDateTime: 'STATUS: LOCKED'
-  targetSceneName: 
-  isAvailable: 0
-  availabilityStatus: LOCKED
-  defaultStatus: 0
-  unlockRequirement: Complete Case 01 (The Room That Was Locked) to authorize unsealing.
+  incidentDateTime: "OCT 29, 1998 \u2014 11:42 P.M."
+  targetSceneName: Investigation_02_StJudeWardC
+  isAvailable: 1
+  availabilityStatus: OPEN INVESTIGATION
+  defaultStatus: 1
+  unlockRequirement: "Assigned to Detective Arthur Vance \u2014 Independently selectable
+    for field entry."
   drawerIndex: 1
   isPrototypeDestination: 0
-  destinationStatusNotice: "LOCKED RECORD \u2014 Not playable in current release."
-  summary: This case dossier has not yet been released from the county records vault.
-    Complete Case 01 or await future archive declassification.
-  circumstances: Sealed under Ashdown County Judicial Order #98-114. Incident pertains
-    to Ward C of the decommissioned St. Jude Sanatorium annex. Physical file remains
-    locked inside Drawer 02 pending completion of prior active oversight.
+  destinationStatusNotice: 'PLAYABLE 3D CRIME SCENE: Launches Investigation_02_StJudeWardC
+    (19 validated prefabs, 8 clues, 3 MPFB2 suspects, interrogation & endings).'
+  summary: "Three weeks before Thomas Hale's death, 'Patient #44' died inside the
+    sealed Ward C wing of St. Jude Sanatorium. Judicial Order #98-114 has been lifted\u2014uncover
+    her true identity, the spliced nurse tape, and who sabotaged the hydrotherapy
+    manifold."
+  circumstances: Unsealed by Special Homicide Oversight Warrant. Incident occurred
+    inside decommissioned Ward C of St. Jude Sanatorium on October 29, 1998. Victim
+    was committed without second-physician counter-signature, sedated with unlogged
+    chloral hydrate, and killed in scalding hydrotherapy while 22 seconds were cut
+    from the nurse-station audio reel.
   initialObservations:
-  - Custody seal unbroken since October 1998.
-  - "Clearance requires active closure of Case 01 \u2014 The Room That Was Locked."
-  redactedNote: "ACCESS DENIED \u2014 UNAVAILABLE IN CURRENT BUILD"
+  - '3 Suspects: Dr. Henrik Lindholm (Director), Nurse Agnes Morrow, Orderly Victor
+    Krell.'
+  - Reel-to-reel nurse station tape exhibits a fresh 22-second razor splice at 23:18.
+  - Hydrotherapy brass mixing valve scald-limiter pin removed deliberately.
+  - Scratched 1987 flood ledger code inside Observation Cell C-02 links directly
+    to Case 01.
+  redactedNote: "DOCKET #98-114 UNSEALED  \u2022  3 SUSPECTS  \u2022  PROCEDURAL
+    SEED & INTERROGATION READY"
   documents:
   - pageId: c02_doc_seal
     pageNumberLabel: PAGE 01 / 02
-    documentTitle: "JUDICIAL SEALING ORDER \u2014 DOCKET #98-114"
+    documentTitle: "UNSEALED DOCKET #98-114 \u2014 WARD C INTAKE"
     documentDate: OCT 29, 1998
-    classificationStamp: "SEALED \u2014 LOCKED"
-    bodyText: "BY ORDER OF ASHDOWN COUNTY CIRCUIT ARCHIVE:\n\nAll investigative narratives,
-      witness depositions, and patient intake logs regarding [REDACTED \u2014 WARD
-      C WING] are restricted from field deployment until Oversight Case 01 is resolved.\n\nUnauthorized
-      removal of original plates from Drawer 02 constitutes a custody violation."
-    marginNote: Wax seal intact. Brass drawer latch engaged.
-    isRedacted: 1
-    textureResourceKey: tex_ca_doc_sealed
+    classificationStamp: OPEN INVESTIGATION
+    bodyText: 'JUDICIAL SEALING ORDER #98-114 OVERTURNED BY SPECIAL HOMICIDE WARRANT.
+
+
+      Victim
+      logged as ''Patient #44'' died inside St. Jude Sanatorium Ward C at 23:42.
+      Commitment papers lack a second physician witness, and a 22-second razor splice
+      was discovered on the nurse-station magnetic audio tape.
+
+
+      Cross-reference
+      marks inside Cell C-02 link directly to the 1987 Ashdown flood parcel index.'
+    marginNote: 'A.V. Note: Inspect Nurse Desk tape deck, Cell C-02 hatch, and South
+      Hydrotherapy valve.'
+    isRedacted: 0
+    textureResourceKey: tex_ca_doc_case02_p1
   - pageId: c02_doc_manifest
     pageNumberLabel: PAGE 02 / 02
-    documentTitle: "REDACTED EVIDENCE MANIFEST \u2014 WARD C"
+    documentTitle: "PHARMACY & NIGHT STAFF BRIEF \u2014 WARD C"
     documentDate: OCT 30, 1998
-    classificationStamp: ACCESS DENIED
-    bodyText: "ITEM 01: [REDACTED]\nITEM 02: Reel-to-reel nurse station tape (corrupted
-      magnetic oxide).\nITEM 03: [REDACTED \u2014 CHAIN OF CUSTODY HELD BY COUNTY
-      CORONER]\n\nFull dossier unlocks upon future release milestone."
-    marginNote: Pending declassification.
-    isRedacted: 1
-    textureResourceKey: tex_ca_doc_sealed
+    classificationStamp: FORENSIC BRIEF
+    bodyText: 'NIGHT STAFF ON PREMISES:
+
+      - Dr. Henrik Lindholm (Chief Psychiatric
+      Director)
+
+      - Nurse Agnes Morrow (Night Shift Head Nurse)
+
+      - Orderly
+      Victor Krell (Boiler & Hydrotherapy Maintenance)
+
+
+      TOXICOLOGY NOTE: Double-dose
+      chloral hydrate ampoule missing from locked Ward C glass medical cabinet.'
+    marginNote: Interrogate all three staff members using physical exhibits.
+    isRedacted: 0
+    textureResourceKey: tex_ca_doc_case02_p2
   photographs:
-  - photoId: c02_photo_redacted
-    exhibitCode: PHOTO EX-02A [SEALED]
-    caption: Negative held in restricted cold-storage envelope pending archival clearance.
-    dateTaken: "OCT 1998 \u2014 REDACTED"
-    photographerNote: Access restricted under Order #98-114.
-    textureResourceKey: tex_ca_photo_sealed
-    isRedacted: 1
+  - photoId: c02_photo_corridor
+    exhibitCode: PHOTO EX-02A
+    caption: Ward C tiled corridor bathed in skylight rainlight with overturned transport
+      gurney.
+    dateTaken: "OCT 30, 1998 \u2014 01:15 A.M."
+    photographerNote: "35mm Ilford HP5 \u2014 wet terrazzo tracks lead directly from
+      South Hydrotherapy."
+    textureResourceKey: tex_ca_photo_case02_corridor
+    isRedacted: 0
+  - photoId: c02_photo_hydro
+    exhibitCode: PHOTO EX-02B
+    caption: Ward C nurse intake desk, shift roster board, and vintage wheelchair.
+    dateTaken: "OCT 30, 1998 \u2014 01:28 A.M."
+    photographerNote: Reel-to-reel oxide ribbon spooled beside Docket #98-114 clipboards.
+    textureResourceKey: tex_ca_photo_case02_hydro
+    isRedacted: 0
   evidencePreviews:
   - evidenceId: c02_ev_01
-    exhibitCode: EX-01 [SEALED]
-    label: Restricted Custody Envelope
-    category: Sealed
-    shortObservation: Requires Case 01 completion and vault release.
+    exhibitCode: EX-02-1
+    label: Spliced Reel-to-Reel Tape
+    category: Forensic
+    shortObservation: 22-second diagonal razor cut at 23:18.
+  - evidenceId: c02_ev_02
+    exhibitCode: EX-02-2
+    label: Forged Patient #44 Sheet
+    category: Document
+    shortObservation: Hidden county auditor badge carbon underneath.
+  - evidenceId: c02_ev_03
+    exhibitCode: EX-02-3
+    label: Tampered Brass Manifold
+    category: Physical
+    shortObservation: Scald-limiter pin deliberately removed.

@@ -14,4 +14,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Investigation_01_LockedAnnex.unity
     guid: 721f97c9d04c842c98d089521f85158f
+  - enabled: 1
+    path: Assets/Scenes/Investigation_02_StJudeWardC.unity
+    guid: 9f89bb337b34b41ef85cbc534e985b0d
+  - enabled: 1
+    path: Assets/Scenes/Investigation_03_NorthParishBelfry.unity
+    guid: a2d82def768af489397624d78ef4d983
   m_configObjects: {}

@@ -240,120 +240,154 @@ namespace VeritasMortis.Core
                 caseId: Case02Id,
                 fileCode: "CASE 02",
                 caseNumber: 2,
-                title: "[FILE SEALED — PENDING ARCHIVAL CLEARANCE]",
-                classification: "SEALED — INSTITUTIONAL FATALITY",
+                title: "SILENCE ON WARD C",
+                classification: "HOMICIDE — INSTITUTIONAL COVER-UP",
                 investigator: "Arthur Vance",
-                location: "Ashdown County",
+                location: "St. Jude Sanatorium — Ward C Annex",
                 year: "1998",
-                incidentDateTime: "STATUS: LOCKED",
-                targetSceneName: string.Empty,
-                summary: "This case dossier has not yet been released from the county records vault. Complete Case 01 or await future archive declassification.",
-                circumstances: "Sealed under Ashdown County Judicial Order #98-114. Incident pertains to Ward C of the decommissioned St. Jude Sanatorium annex. Physical file remains locked inside Drawer 02 pending completion of prior active oversight.",
+                incidentDateTime: "OCT 29, 1998 — 11:42 P.M.",
+                targetSceneName: GameScenes.Investigation02StJudeWardC,
+                summary: "Three weeks before Thomas Hale's death, 'Patient #44' died inside the sealed Ward C wing of St. Jude Sanatorium. Judicial Order #98-114 has been lifted—uncover her true identity, the spliced nurse tape, and who sabotaged the hydrotherapy manifold.",
+                circumstances: "Unsealed by Special Homicide Oversight Warrant. Incident occurred inside decommissioned Ward C of St. Jude Sanatorium on October 29, 1998. Victim was committed without second-physician counter-signature, sedated with unlogged chloral hydrate, and killed in scalding hydrotherapy while 22 seconds were cut from the nurse-station audio reel.",
                 initialObservations: new[]
                 {
-                    "Custody seal unbroken since October 1998.",
-                    "Clearance requires active closure of Case 01 — The Room That Was Locked."
+                    "3 Suspects: Dr. Henrik Lindholm (Director), Nurse Agnes Morrow, Orderly Victor Krell.",
+                    "Reel-to-reel nurse station tape exhibits a fresh 22-second razor splice at 23:18.",
+                    "Hydrotherapy brass mixing valve scald-limiter pin removed deliberately.",
+                    "Scratched 1987 flood ledger code inside Observation Cell C-02 links directly to Case 01."
                 },
-                redactedNote: "ACCESS DENIED — UNAVAILABLE IN CURRENT BUILD",
-                isAvailable: false,
-                availabilityStatus: "LOCKED",
-                defaultStatus: CaseStatus.Locked,
-                unlockRequirement: "Complete Case 01 (The Room That Was Locked) to authorize unsealing.",
+                redactedNote: "DOCKET #98-114 UNSEALED  •  3 SUSPECTS  •  PROCEDURAL SEED & INTERROGATION READY",
+                isAvailable: true,
+                availabilityStatus: "OPEN INVESTIGATION",
+                defaultStatus: CaseStatus.Available,
+                unlockRequirement: "Assigned to Detective Arthur Vance — Independently selectable for field entry.",
                 drawerIndex: 1,
                 isPrototypeDestination: false,
-                destinationStatusNotice: "LOCKED RECORD — Not playable in current release.",
+                destinationStatusNotice: "PLAYABLE 3D CRIME SCENE: Launches Investigation_02_StJudeWardC (19 validated prefabs, 8 clues, 3 MPFB2 suspects, interrogation & endings).",
                 documents: new[]
                 {
                     new CaseDocumentPage(
                         pageId: "c02_doc_seal",
                         pageNumberLabel: "PAGE 01 / 02",
-                        documentTitle: "JUDICIAL SEALING ORDER — DOCKET #98-114",
+                        documentTitle: "UNSEALED DOCKET #98-114 — WARD C INTAKE",
                         documentDate: "OCT 29, 1998",
-                        classificationStamp: "SEALED — LOCKED",
-                        bodyText: "BY ORDER OF ASHDOWN COUNTY CIRCUIT ARCHIVE:\n\nAll investigative narratives, witness depositions, and patient intake logs regarding [REDACTED — WARD C WING] are restricted from field deployment until Oversight Case 01 is resolved.\n\nUnauthorized removal of original plates from Drawer 02 constitutes a custody violation.",
-                        marginNote: "Wax seal intact. Brass drawer latch engaged.",
-                        isRedacted: true,
-                        textureResourceKey: "tex_ca_doc_sealed"),
+                        classificationStamp: "OPEN INVESTIGATION",
+                        bodyText: "JUDICIAL SEALING ORDER #98-114 OVERTURNED BY SPECIAL HOMICIDE WARRANT.\n\nVictim logged as 'Patient #44' died inside St. Jude Sanatorium Ward C at 23:42. Commitment papers lack a second physician witness, and a 22-second razor splice was discovered on the nurse-station magnetic audio tape.\n\nCross-reference marks inside Cell C-02 link directly to the 1987 Ashdown flood parcel index.",
+                        marginNote: "A.V. Note: Inspect Nurse Desk tape deck, Cell C-02 hatch, and South Hydrotherapy valve.",
+                        isRedacted: false,
+                        textureResourceKey: "tex_ca_doc_case02_p1"),
                     new CaseDocumentPage(
                         pageId: "c02_doc_manifest",
                         pageNumberLabel: "PAGE 02 / 02",
-                        documentTitle: "REDACTED EVIDENCE MANIFEST — WARD C",
+                        documentTitle: "PHARMACY & NIGHT STAFF BRIEF — WARD C",
                         documentDate: "OCT 30, 1998",
-                        classificationStamp: "ACCESS DENIED",
-                        bodyText: "ITEM 01: [REDACTED]\nITEM 02: Reel-to-reel nurse station tape (corrupted magnetic oxide).\nITEM 03: [REDACTED — CHAIN OF CUSTODY HELD BY COUNTY CORONER]\n\nFull dossier unlocks upon future release milestone.",
-                        marginNote: "Pending declassification.",
-                        isRedacted: true,
-                        textureResourceKey: "tex_ca_doc_sealed")
+                        classificationStamp: "FORENSIC BRIEF",
+                        bodyText: "NIGHT STAFF ON PREMISES:\n- Dr. Henrik Lindholm (Chief Psychiatric Director)\n- Nurse Agnes Morrow (Night Shift Head Nurse)\n- Orderly Victor Krell (Boiler & Hydrotherapy Maintenance)\n\nTOXICOLOGY NOTE: Double-dose chloral hydrate ampoule missing from locked Ward C glass medical cabinet.",
+                        marginNote: "Interrogate all three staff members using physical exhibits.",
+                        isRedacted: false,
+                        textureResourceKey: "tex_ca_doc_case02_p2")
                 },
                 photographs: new[]
                 {
                     new CaseEvidencePhoto(
-                        photoId: "c02_photo_redacted",
-                        exhibitCode: "PHOTO EX-02A [SEALED]",
-                        caption: "Negative held in restricted cold-storage envelope pending archival clearance.",
-                        dateTaken: "OCT 1998 — REDACTED",
-                        photographerNote: "Access restricted under Order #98-114.",
-                        textureResourceKey: "tex_ca_photo_sealed",
-                        isRedacted: true)
+                        photoId: "c02_photo_corridor",
+                        exhibitCode: "PHOTO EX-02A",
+                        caption: "Ward C tiled corridor bathed in skylight rainlight with overturned transport gurney.",
+                        dateTaken: "OCT 30, 1998 — 01:15 A.M.",
+                        photographerNote: "35mm Ilford HP5 — wet terrazzo tracks lead directly from South Hydrotherapy.",
+                        textureResourceKey: "tex_ca_photo_case02_corridor",
+                        isRedacted: false),
+                    new CaseEvidencePhoto(
+                        photoId: "c02_photo_hydro",
+                        exhibitCode: "PHOTO EX-02B",
+                        caption: "Ward C nurse intake desk, shift roster board, and vintage wheelchair.",
+                        dateTaken: "OCT 30, 1998 — 01:28 A.M.",
+                        photographerNote: "Reel-to-reel oxide ribbon spooled beside Docket #98-114 clipboards.",
+                        textureResourceKey: "tex_ca_photo_case02_hydro",
+                        isRedacted: false)
                 },
                 evidencePreviews: new[]
                 {
-                    new CaseEvidencePreview("c02_ev_01", "EX-01 [SEALED]", "Restricted Custody Envelope", "Sealed", "Requires Case 01 completion and vault release.")
+                    new CaseEvidencePreview("c02_ev_01", "EX-02-1", "Spliced Reel-to-Reel Tape", "Forensic", "22-second diagonal razor cut at 23:18."),
+                    new CaseEvidencePreview("c02_ev_02", "EX-02-2", "Forged Patient #44 Sheet", "Document", "Hidden county auditor badge carbon underneath."),
+                    new CaseEvidencePreview("c02_ev_03", "EX-02-3", "Tampered Brass Manifold", "Physical", "Scald-limiter pin deliberately removed.")
                 }),
 
             new CaseDescriptor(
                 caseId: Case03Id,
                 fileCode: "CASE 03",
                 caseNumber: 3,
-                title: "[FILE SEALED — PENDING ARCHIVAL CLEARANCE]",
-                classification: "SEALED — COLD HOMICIDE TRANSFER",
+                title: "THE BELFRY OF NORTH PARISH",
+                classification: "HOMICIDE — STAGED ACCIDENT",
                 investigator: "Arthur Vance",
-                location: "Ashdown County",
+                location: "Ashdown North Parish Belltower & Vestry",
                 year: "1998",
-                incidentDateTime: "STATUS: LOCKED",
-                targetSceneName: string.Empty,
-                summary: "Archive transfer incomplete. Additional county investigations will be registered here in subsequent releases.",
-                circumstances: "Inter-county transfer packet logged from Ashdown North Parish Belltower. Physical plates remain sealed pending archive intake verification and completion of earlier investigations.",
+                incidentDateTime: "NOV 02, 1998 — 09:18 P.M.",
+                targetSceneName: GameScenes.Investigation03NorthParishBelfry,
+                summary: "Parish Archivist Father Julian Mercer was found dead beneath the suspended bronze tenor bell during All Souls' Eve choir practice. Every parishioner swore the bell rang nonstop until 09:18—unmask the acoustic alibi and the 1987 parish endowment secret.",
+                circumstances: "Inter-county homicide transfer #98-209 from Ashdown North Parish Belltower. Although initial responders logged a hemp counterweight accident, the rope was sliced at a clean 45-degree bevel, a heavy brass censer bears fresh blood, and a microcassette chime loop sat concealed on the vestry desk.",
                 initialObservations: new[]
                 {
-                    "Transfer manifest signed in pencil without deputy badge number.",
-                    "Awaiting subsequent case release and chain-of-custody clearance."
+                    "3 Suspects: Deacon Nathaniel Cross (Sacristan), Beatrice Thorne (Organist), Silas Vane (Stonemason).",
+                    "Hemp bell-pull rope severed cleanly with a blade rather than frayed under weight.",
+                    "Dented brass liturgical censer matches cranial trauma; votive glass shattered inward from vestry.",
+                    "1987 Parish Flood Endowment Deed links directly to Annex B-04 and St. Jude Ward C."
                 },
-                redactedNote: "ACCESS DENIED — UNAVAILABLE IN CURRENT BUILD",
-                isAvailable: false,
-                availabilityStatus: "LOCKED",
-                defaultStatus: CaseStatus.Locked,
-                unlockRequirement: "Unavailable in current archive release — unlocks in future case expansion.",
+                redactedNote: "TRANSFER #98-209 OPEN  •  3 SUSPECTS  •  BLENDER-BUILT GOTHIC BELFRY & INTERROGATION READY",
+                isAvailable: true,
+                availabilityStatus: "OPEN INVESTIGATION",
+                defaultStatus: CaseStatus.Available,
+                unlockRequirement: "Assigned to Detective Arthur Vance — Independently selectable for field entry.",
                 drawerIndex: 2,
                 isPrototypeDestination: false,
-                destinationStatusNotice: "LOCKED RECORD — Scheduled for subsequent release.",
+                destinationStatusNotice: "PLAYABLE 3D CRIME SCENE: Launches Investigation_03_NorthParishBelfry (14 Blender prefabs, 8 clues, 3 MPFB2 suspects, interrogation & endings).",
                 documents: new[]
                 {
                     new CaseDocumentPage(
                         pageId: "c03_doc_transfer",
-                        pageNumberLabel: "PAGE 01 / 01",
-                        documentTitle: "INCOMPLETE ARCHIVE TRANSFER SLIP — NORTH PARISH",
+                        pageNumberLabel: "PAGE 01 / 02",
+                        documentTitle: "HOMICIDE TRANSFER #98-209 — NORTH PARISH",
                         documentDate: "NOV 02, 1998",
-                        classificationStamp: "SEALED — LOCKED",
-                        bodyText: "TRANSFER STATUS: HELD AT VAULT INTAKE.\n\nOriginal crime-scene diagrams and acoustic recordings from [REDACTED — NORTH PARISH] remain sealed pending departmental clearance.\n\nSelect an open dossier in Drawer 01 to begin field investigation.",
-                        marginNote: "Drawer 03 lock pin seated.",
-                        isRedacted: true,
-                        textureResourceKey: "tex_ca_doc_sealed")
+                        classificationStamp: "OPEN INVESTIGATION",
+                        bodyText: "VICTIM: Father Julian Mercer (Age 54), Parish Archivist & Choirmaster.\nSCENE: Ashdown North Parish Belltower, Vestry & Stone Choir.\n\nParishioners reported hearing the bronze tenor bell toll uninterrupted until 21:18 P.M. Forensic inspection contradicts an accidental fall: the hemp rope shows a sharp bevel cut and a blood-stained brass censer was recovered beside the rope pit.",
+                        marginNote: "A.V. Note: Check the spiral belfry landing and vestry microcassette recorder.",
+                        isRedacted: false,
+                        textureResourceKey: "tex_ca_doc_case03_p1"),
+                    new CaseDocumentPage(
+                        pageId: "c03_doc_cast",
+                        pageNumberLabel: "PAGE 02 / 02",
+                        documentTitle: "ACOUSTIC & PARISH CAST BRIEF — NOV 02",
+                        documentDate: "NOV 03, 1998",
+                        classificationStamp: "FORENSIC BRIEF",
+                        bodyText: "PERSONS PRESENT AT ALL SOULS' EVE REHEARSAL:\n- Deacon Nathaniel Cross (Parish Sacristan & Bellringer)\n- Beatrice Thorne (Choir Organist & Endowment Trustee)\n- Silas Vane (Restoration Stonemason & Verger)\n\nCompare choir attendance ink against the 1987 Flood Endowment Deed hidden near the confession lattice.",
+                        marginNote: "All three suspects hold keys to distinct belfry zones.",
+                        isRedacted: false,
+                        textureResourceKey: "tex_ca_doc_case03_p2")
                 },
                 photographs: new[]
                 {
                     new CaseEvidencePhoto(
-                        photoId: "c03_photo_redacted",
-                        exhibitCode: "PHOTO EX-03A [SEALED]",
-                        caption: "Archival contact sheet withheld pending transfer audit.",
-                        dateTaken: "REDACTED",
-                        photographerNote: "Envelope unopened.",
-                        textureResourceKey: "tex_ca_photo_sealed",
-                        isRedacted: true)
+                        photoId: "c03_photo_belfry",
+                        exhibitCode: "PHOTO EX-03A",
+                        caption: "North Parish stone nave, suspended bronze tenor bell, choir stalls, and confession lattice.",
+                        dateTaken: "NOV 03, 1998 — 12:14 A.M.",
+                        photographerNote: "Oblique moonbeam from West lancet window illuminates fallen censer in central rope pit.",
+                        textureResourceKey: "tex_ca_photo_case03_belfry",
+                        isRedacted: false),
+                    new CaseEvidencePhoto(
+                        photoId: "c03_photo_vestry",
+                        exhibitCode: "PHOTO EX-03B",
+                        caption: "East Vestry Sacristy desk holding choir attendance ledger, wax-sealed deed, and microcassette deck.",
+                        dateTaken: "NOV 03, 1998 — 12:26 A.M.",
+                        photographerNote: "Portable brushed-steel recorder cued to a 14-minute spliced bell chime loop.",
+                        textureResourceKey: "tex_ca_photo_case03_vestry",
+                        isRedacted: false)
                 },
                 evidencePreviews: new[]
                 {
-                    new CaseEvidencePreview("c03_ev_01", "EX-01 [SEALED]", "Parish Transfer Carton", "Sealed", "Pending county verification.")
+                    new CaseEvidencePreview("c03_ev_01", "EX-03-1", "Microcassette Chime Loop", "Forensic", "14-minute acoustic alibi recording cued in vestry."),
+                    new CaseEvidencePreview("c03_ev_02", "EX-03-2", "Leather Clapper Mute Wedge", "Physical", "Silenced the real overhead bronze tenor bell."),
+                    new CaseEvidencePreview("c03_ev_03", "EX-03-3", "Dented Brass Censer", "Physical", "Matches cranial impact; disproves accidental fall.")
                 }),
 
             new CaseDescriptor(

@@ -14,6 +14,8 @@ namespace VeritasMortis.Core
         public const string MainMenu = "MainMenu";
         public const string CaseSelection = "CaseSelection";
         public const string Investigation01LockedAnnex = "Investigation_01_LockedAnnex";
+        public const string Investigation02StJudeWardC = "Investigation_02_StJudeWardC";
+        public const string Investigation03NorthParishBelfry = "Investigation_03_NorthParishBelfry";
 
         /// <summary>Maps a scene name to its corresponding high-level flow state.</summary>
         public static GameFlowState ResolveFlowState(string sceneName)
@@ -23,7 +25,9 @@ namespace VeritasMortis.Core
                 return GameFlowState.CaseSelection;
             }
 
-            if (sceneName == Investigation01LockedAnnex)
+            if (sceneName == Investigation01LockedAnnex
+                || sceneName == Investigation02StJudeWardC
+                || sceneName == Investigation03NorthParishBelfry)
             {
                 return GameFlowState.Investigation;
             }
