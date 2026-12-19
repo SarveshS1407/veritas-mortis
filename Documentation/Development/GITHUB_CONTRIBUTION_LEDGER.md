@@ -164,4 +164,10 @@
 | 132 | 2026-12-19 | `docs(three-case-final)` | `16f5166` | Yes | `MAIN_MENU_INTEGRATION.md`, `SAVE_SYSTEM.md`, `VISUAL_QA_REPORT.md`, `PERFORMANCE_REPORT.md`, `TEST_REPORT.md`, and `FINAL_IMPLEMENTATION_REPORT.md` |
 | 133 | 2026-12-19 | `docs(dev)` | `a08ea51` | Yes | Finalized Master Three-Case Production GitHub Contribution Ledger (`133` verified commits on `origin/main`) |
 | 134 | 2026-12-19 | `chore(case03-blender)` | `5d139d4` | Yes | Synced Case 03 `v01–v03` `.blend` archives with final `gltfpack -noq` export pass |
-| 135 | 2026-12-19 | `feat(blender-gui)` | *(This commit)* | Pending immediate push | Verified live visible Blender 4.5.17 LTS GUI modelling workflow (`north_parish_belfry_v04_gui_refinement.blend`, `Belfry_RopeCleat_Pedestal` with Edit Mode extrusion/inset/bevel & `GothicChamferBevel` modifier, `BLENDER_GUI_WORKFLOW_PROOF.md`) |
+| 135 | 2026-12-19 | `feat(blender-gui)` | `67921f0` | Yes | Verified live visible Blender 4.5.17 LTS GUI modelling workflow (`north_parish_belfry_v04_gui_refinement.blend`, `Belfry_RopeCleat_Pedestal`, `BLENDER_GUI_WORKFLOW_PROOF.md`) |
+| 136 | 2026-12-19 | `docs(env-audit)` | `b9b7d09` | Yes | Complete Case 01 benchmark audit & Case 02/03 environmental refinement specification (`ENVIRONMENTAL_FIDELITY_AUDIT.md`) |
+| 137 | 2026-12-19 | `art(case02)` | `89e8786` | Yes | Live Blender 4.5.17 GUI `v04` refinement: 8 Ward C architectural/clinical GLBs (`gltfpack -noq -kv`) & prefabs |
+| 138 | 2026-12-19 | `art(case03)` | `e6156ba` | Yes | Live Blender 4.5.17 GUI `v05` refinement: 7 North Parish gothic sanctuary GLBs (`gltfpack -noq -kv`) & prefabs |
+| 139 | 2026-12-19 | `art(materials)` | `320c603` | Yes | Rebuilt Case 03 oak/limestone PBR, antique damask crimson carpet, feathered organic floor decals, moonlit exteriors & volumetric beams |
+| 140 | 2026-12-19 | `feat(scenes)` | `b156b5c` | Yes | Integrated Case 02 `v04` & Case 03 `v05` environments, `CaseAmbientAtmosphereAnimator`, dust motes, moonlight shafts & updated tests (`79/79` EditMode, `5/5` PlayMode, `23/23` Python) |
+| 141 | 2026-12-19 | `docs(env-refinement)` | *(This commit)* | Pending immediate push | Final `ENVIRONMENTAL_REFINEMENT_REPORT.md` & updated GitHub Contribution Ledger (`141` verified commits on `origin/main`) |
