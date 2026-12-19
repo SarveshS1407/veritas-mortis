@@ -42,7 +42,7 @@ namespace VeritasMortis.Tests.EditMode
         }
 
         [Test]
-        public void CaseSelectionController_LoadsCasesAndRejectsLockedLaunch()
+        public void CaseSelectionController_LoadsAllThreePlayableCasesAndRejectsArchivedCaseLaunch()
         {
             var host = new GameObject("TestCaseSelection");
             try
@@ -50,11 +50,17 @@ namespace VeritasMortis.Tests.EditMode
                 var controller = host.AddComponent<CaseSelectionController>();
                 controller.LoadCases();
 
-                Assert.GreaterOrEqual(controller.Cases.Count, 2);
+                Assert.GreaterOrEqual(controller.Cases.Count, 4);
                 Assert.AreEqual(CaseCatalog.Case01Id, controller.SelectedCase.CaseId);
                 Assert.IsTrue(controller.SelectedCase.IsAvailable);
 
-                Assert.IsTrue(controller.SelectCaseById("case_02_sealed"));
+                Assert.IsTrue(controller.SelectCaseById(CaseCatalog.Case02Id));
+                Assert.IsTrue(controller.SelectedCase.IsAvailable);
+
+                Assert.IsTrue(controller.SelectCaseById(CaseCatalog.Case03Id));
+                Assert.IsTrue(controller.SelectedCase.IsAvailable);
+
+                Assert.IsTrue(controller.SelectCaseById(CaseCatalog.Case04Id));
                 Assert.IsFalse(controller.SelectedCase.IsAvailable);
                 Assert.IsFalse(controller.BeginSelectedInvestigation());
             }

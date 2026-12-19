@@ -1,0 +1,115 @@
+using System;
+using System.IO;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using VeritasMortis.Core;
+using VeritasMortis.Investigation.Interaction;
+using VeritasMortis.Investigation.Procedural;
+
+namespace VeritasMortis.Tests.EditMode
+{
+    /// <summary>
+    /// Structural, lighting, asset, and Build Settings guardrails for the Three-Case playable release.
+    /// Verifies Built-in RP, ColorSpace.Gamma, all 5 scenes in Build Settings, <= 2 shadow lights in
+    /// Case 02 & Case 03, all 14 Case 03 North Parish prefabs, and all 9 MPFB2 suspect GLBs & portraits.
+    /// </summary>
+    public sealed class ThreeCaseScenesGuardrailTests
+    {
+        [Test]
+        public void BuildSettings_ContainsAllFiveAuthoritativeProductionScenes()
+        {
+            Assert.IsNull(GraphicsSettings.currentRenderPipeline, "Built-in Render Pipeline must be preserved.");
+            Assert.AreEqual(ColorSpace.Gamma, PlayerSettings.colorSpace, "ColorSpace.Gamma must be preserved.");
+
+            var paths = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            foreach (var s in EditorBuildSettings.scenes)
+            {
+                if (s.enabled) paths.Add(s.path);
+            }
+
+            Assert.IsTrue(paths.Contains("Assets/Scenes/MainMenu.unity"));
+            Assert.IsTrue(paths.Contains("Assets/Scenes/CaseSelection.unity"));
+            Assert.IsTrue(paths.Contains("Assets/Scenes/Investigation_01_LockedAnnex.unity"));
+            Assert.IsTrue(paths.Contains("Assets/Scenes/Investigation_02_StJudeWardC.unity"));
+            Assert.IsTrue(paths.Contains("Assets/Scenes/Investigation_03_NorthParishBelfry.unity"));
+        }
+
+        [Test]
+        public void Case03PrefabsAndNineSuspectCharacters_ExistAndLoadCleanly()
+        {
+            string[] prefabGuids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/Case03_NorthParishBelfry" });
+            Assert.AreEqual(14, prefabGuids.Length, "Expected all 14 validated Case 03 North Parish prefabs.");
+
+            string[] suspectGlbs =
+            {
+                "SK_Suspect_MartinHollis", "SK_Suspect_ClaraFinch", "SK_Suspect_EvelynWard",
+                "SK_Suspect_HenrikLindholm", "SK_Suspect_AgnesMorrow", "SK_Suspect_VictorKrell",
+                "SK_Suspect_NathanielCross", "SK_Suspect_BeatriceThorne", "SK_Suspect_SilasVane"
+            };
+            foreach (string name in suspectGlbs)
+            {
+                string path = $"Assets/Art/Characters/Suspects/{name}.glb";
+                Assert.IsTrue(File.Exists(path), $"Missing MPFB2 suspect GLB: {path}");
+                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>(path), $"Failed to import suspect GLB: {path}");
+            }
+
+            string[] portraitKeys =
+            {
+                "Suspects/tex_suspect_hollis", "Suspects/tex_suspect_clara", "Suspects/tex_suspect_ward",
+                "Suspects/tex_suspect_lindholm", "Suspects/tex_suspect_morrow", "Suspects/tex_suspect_krell",
+                "Suspects/tex_suspect_cross", "Suspects/tex_suspect_thorne", "Suspects/tex_suspect_vane"
+            };
+            foreach (string key in portraitKeys)
+            {
+                Assert.IsNotNull(Resources.Load<Texture2D>(key), $"Missing runtime 35mm portrait resource: {key}");
+            }
+        }
+
+        [Test]
+        public void Case02AndCase03Scenes_RespectShadowBudgetAndHaveValidPlayerAndInteractables()
+        {
+            string previousScene = EditorSceneManager.GetActiveScene().path;
+            try
+            {
+                VerifyPlayableCaseScene("Assets/Scenes/Investigation_02_StJudeWardC.unity", CaseCatalog.Case02Id, 8);
+                VerifyPlayableCaseScene("Assets/Scenes/Investigation_03_NorthParishBelfry.unity", CaseCatalog.Case03Id, 8);
+            }
+            finally
+            {
+                if (!string.IsNullOrEmpty(previousScene) && File.Exists(previousScene))
+                {
+                    EditorSceneManager.OpenScene(previousScene, OpenSceneMode.Single);
+                }
+            }
+        }
+
+        private static void VerifyPlayableCaseScene(string scenePath, string expectedCaseId, int expectedClueCount)
+        {
+            EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+
+            int shadowLights = 0;
+            foreach (var l in UnityEngine.Object.FindObjectsOfType<Light>(true))
+            {
+                if (l.enabled && l.gameObject.activeInHierarchy && l.shadows != LightShadows.None)
+                {
+                    shadowLights++;
+                }
+            }
+
+            Assert.LessOrEqual(shadowLights, 2, $"{scenePath} exceeds 2 real-time shadow lights ({shadowLights}).");
+
+            var ctrl = UnityEngine.Object.FindObjectOfType<ThreeCaseInvestigationController>();
+            Assert.IsNotNull(ctrl, $"{scenePath} missing ThreeCaseInvestigationController.");
+            Assert.AreEqual(expectedCaseId, ctrl.CaseId);
+
+            var player = UnityEngine.Object.FindObjectOfType<ExplorationPlayerController>();
+            Assert.IsNotNull(player, $"{scenePath} missing ExplorationPlayerController.");
+
+            var interactables = UnityEngine.Object.FindObjectsOfType<InteractableProp>();
+            Assert.GreaterOrEqual(interactables.Length, expectedClueCount, $"{scenePath} must have >= {expectedClueCount} physical interactable evidence props.");
+        }
+    }
+}

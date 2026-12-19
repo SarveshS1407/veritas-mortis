@@ -176,10 +176,16 @@ namespace VeritasMortis.Tests.EditMode
                 Assert.IsFalse(controller.HasValidSave);
                 Assert.IsEmpty(controller.ContinueCaseId);
 
-                // Corrupt or locked case should not enable Continue.
-                File.WriteAllText(savePath, "{\"schemaVersion\":1,\"caseId\":\"case_02_sealed\"}");
+                // Corrupt or non-playable historical case should not enable Continue.
+                File.WriteAllText(savePath, "{\"schemaVersion\":1,\"caseId\":\"case_04_marsh_ledger_closed\"}");
                 controller.RefreshSaveAvailability();
                 Assert.IsFalse(controller.HasValidSave);
+
+                // Valid Case 02 save enables Continue.
+                File.WriteAllText(savePath, "{\"schemaVersion\":1,\"caseId\":\"case_02_sealed\"}");
+                controller.RefreshSaveAvailability();
+                Assert.IsTrue(controller.HasValidSave);
+                Assert.AreEqual("case_02_sealed", controller.ContinueCaseId);
 
                 // Valid Case 01 save enables Continue.
                 File.WriteAllText(savePath, "{\"schemaVersion\":1,\"caseId\":\"case_01_locked_annex\"}");

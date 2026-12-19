@@ -28,8 +28,17 @@ namespace VeritasMortis.Tests.EditMode
             Assert.AreEqual(CaseCatalog.Case01Id, state.SelectedCaseId);
             Assert.AreEqual(GameScenes.Investigation01LockedAnnex, state.SelectedCase.TargetSceneName);
 
-            Assert.IsFalse(state.TrySelectCase("case_02_sealed", out var lockedReason));
-            StringAssert.Contains("locked", lockedReason.ToLowerInvariant());
+            Assert.IsTrue(state.TrySelectCase(CaseCatalog.Case02Id, out var c02Reason));
+            Assert.IsEmpty(c02Reason);
+            Assert.AreEqual(GameScenes.Investigation02StJudeWardC, state.SelectedCase.TargetSceneName);
+
+            Assert.IsTrue(state.TrySelectCase(CaseCatalog.Case03Id, out var c03Reason));
+            Assert.IsEmpty(c03Reason);
+            Assert.AreEqual(GameScenes.Investigation03NorthParishBelfry, state.SelectedCase.TargetSceneName);
+
+            Assert.IsTrue(state.TrySelectCase(CaseCatalog.Case01Id, out _));
+            Assert.IsFalse(state.TrySelectCase(CaseCatalog.Case04Id, out var archivedReason));
+            Assert.IsNotEmpty(archivedReason);
             Assert.AreEqual(CaseCatalog.Case01Id, state.SelectedCaseId);
 
             Assert.IsFalse(state.TrySelectCase("does_not_exist", out var unknownReason));
