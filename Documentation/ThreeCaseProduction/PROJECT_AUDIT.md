@@ -1,0 +1,41 @@
+# VERITAS MORTIS — Three-Case Production Project Audit
+
+- **Audit Date:** 2026-12-19
+- **Project Root:** `/Users/kingpin/Developer/Veritas Mortis`
+- **Repository:** `https://github.com/SarveshS1407/veritas-mortis.git` (`main`, standalone repo)
+- **Baseline HEAD SHA:** `74345c09c8cdd99a614e97d58773f6548fd22bd9` (`main == origin/main`, **`117`** verified commits prior to Three-Case Production)
+- **Unity Version & Pipeline:** `2022.3.62f2 LTS`, Built-in Render Pipeline (`GraphicsSettings.currentRenderPipeline == null`), `ColorSpace.Gamma`
+- **Hardware:** Apple Silicon MacBook Air M1, 8 GB unified RAM, 256 GB SSD (`81 GiB` free at audit start)
+
+---
+
+## 1. Preserved Pre-Existing Working Tree Files (Untouched)
+- **Protected User Files:** `Documentation/BACKUP_LOG.md`, `Documentation/STORAGE_POLICY.md`, `Documentation/ENVIRONMENT_RECOVERY_REPORT.md`, `Assets/Materials/Mat_DistantWindow.mat`
+- **Other Unrelated Working-Tree Files Preserved:** Unity-reimported `.mat` keyword diffs (`Mat_CA_*`, `Mat_LA_*`), `ProjectSettings/EditorSettings.asset`, `ProjectSettings/Packages/com.unity.probuilder/Settings.json`, and prior untracked local user docs (`Documentation/AI_CONTEXT/`, `VERITAS_MORTIS_ASSET_QUALITY_AUDIT.md`, etc.). None will be staged, overwritten, or cleaned.
+
+---
+
+## 2. Comprehensive 20-Domain Audit Matrix
+
+| # | Project Domain | Status | Evidence & Reusable Assets | Gaps Addressed in Three-Case Mission |
+|---:|---|---|---|---|
+| 1 | **Main Menu (`Assets/Scenes/MainMenu.unity`)** | **Fully Implemented** | Reconstructed 3D Murder Archive, Bloodbound UI, Settings/Controls persistence, 2 shadow lights, 1080p QA verified | Keep intact; verify seamless routing into 3-case archive & Continue Investigation |
+| 2 | **Case Selection / Case Archive (`Assets/Scenes/CaseSelection.unity`)** | **Partially Implemented** | Full 3D Evidence Room (`38,328` tris, 4 drawers, desk dossier, doc/photo zoom, filter/sort, `CaseProgressService`). Currently only Case 01 is unsealed (`Case 02` & `Case 03` locked) | Unseal Case 02 & Case 03 as independently playable (`CaseStatus.Available`), add case photos/docs, seed & Restart/Continue controls |
+| 3 | **Case 01 — Locked Annex (`Assets/Scenes/Investigation_01_LockedAnnex.unity`)** | **Fully Implemented (Exploration/Evidence/Suspects) / Partially Implemented (Interrogation & Procedural Story)** | ALREADY reconstructed as a real playable 3D crime scene (`56,744` tris, `214` meshes, `0` 2D sprites, 10 clues, hinged door, Suspect Dossier `[U]`, `2` shadow lights) | Integrate seeded Procedural Story Engine, interactive `[I]` Interrogation Room, evidence presentation, and `[C]` Multi-Ending Conclusion Board |
+| 4 | **Victorian Detective Study (`Assets/Scenes/Sandbox/Pilot_VictorianDetectiveStudy.unity`)** | **Fully Implemented (Pilot)** | 19-asset modular Victorian study, 2 shadow lights, PBR material library | Preserve intact; reuse architectural/material standards across Case 03 |
+| 5 | **Living Room / Fireplace Room (`Pilot_VictorianDetectiveStudy.unity` & props)** | **Fully Implemented (Refined)** | Fireplace flicker, hearth audio, tightened shadow bias, prop colliders | Preserve intact; regression verified |
+| 6 | **Case 02 — St. Jude Sanatorium Ward C (`NextStage_StJudeWardC_Staging.unity`)** | **Partially Implemented (Environment Ready / Gameplay Missing)** | **19 validated GLBs & `PF_SJ_*.prefab` assets** (`19,092` tris), 12 PBR textures, isolated staging scene (`2` shadow lights) | Promote to production scene `Assets/Scenes/Investigation_02_StJudeWardC.unity`, add 8 interactive clues, Case 02 procedural narrative, 3 MPFB2 suspects, interrogation, deduction & endings |
+| 7 | **Case 03 — Ashdown North Parish Belltower** | **Missing (Lore Seeded Only)** | Canonical hook exists in `CaseDescriptor.cs` & `SO_case_03_sealed.asset` (`North Parish Belltower`, Nov 02, 1998, acoustic recordings & transfer slip) | Full Blender-first environment (`v01` blockout -> `v02` architecture/furniture -> `v03` props/atmosphere), 3 MPFB2 suspects, playable Unity scene `Assets/Scenes/Investigation_03_NorthParishBelfry.unity` |
+| 8 | **Character Assets (Suspects)** | **Partially Implemented (3 of 9 Done)** | 3 MPFB2 Case 01 suspect GLBs + 35mm portraits (`Martin Hollis`, `Clara Finch`, `Dr. Evelyn Ward`) | Generate 6 additional distinct MPFB2 suspects + 35mm archival portraits for Case 02 (3) and Case 03 (3) |
+| 9 | **Arthur Vance (`Benchmark_CharacterProduction.unity`)** | **Fully Implemented** | `v5`/`v6` Humanoid rig (55 mapped bones, 7 blendshapes, 4 clips) + `v7` studio presentation suite | Preserve untouched; reference as quality & lighting benchmark |
+| 10 | **Investigation Controllers** | **Partially Implemented (Case 01 Coupled)** | `LockedAnnexExperienceController` + `ExplorationPlayerController` + `InteractionDetector` work cleanly in 3D | Build reusable data-driven `ThreeCaseInvestigationController` for Cases 02 & 03 and wire shared Interrogation/Conclusion/Procedural engines into Case 01 |
+| 11 | **Interaction Systems** | **Fully Implemented** | `ExplorationPlayerController`, `InteractionDetector`, `IInteractable`, `InteractableProp`, `VeritasInputService` | Reuse uniformly across all 3 cases with consistent `WASD`, Mouse, `E`, `LMB`/`RMB`, `Tab`/`J`, `U`, `I`, `C`, `Esc` bindings |
+| 12 | **Evidence Systems** | **Partially Implemented (Static Catalog)** | `LockedAnnexEvidenceCatalog` & `LockedAnnexJournalState` work for Case 01 | Generalize via `ProceduralMysteryModels` so evidence links dynamically to seeded culprit, contradictions, interrogations, and conclusions |
+| 13 | **Scene-Transition Systems** | **Partially Implemented (3 Build Scenes)** | `SceneTransitionManager`, `SceneTransitionService`, `GameScenes` (only `MainMenu`, `CaseSelection`, `Investigation_01_LockedAnnex`) | Register `Investigation_02_StJudeWardC` & `Investigation_03_NorthParishBelfry` in `GameScenes.cs` and `EditorBuildSettings.asset` |
+| 14 | **Audio Systems** | **Partially Implemented (Procedural Case 01/Menu/Archive)** | Procedural WAV/AudioClip synthesis in `MainMenuAudioController`, `CaseArchiveAudioController`, `LockedAnnexAudioController`, `LivingRoomAudioController` | Add distinct procedural acoustic atmospheres for Case 02 (hospital fluorescent hum, rain skylight, tape hiss) and Case 03 (belltower wind, distant bronze toll, wooden choir creaks) |
+| 15 | **Case-Data & Suspect Architecture** | **Partially Implemented** | `CaseDescriptor`, `CaseArchiveEntry`, `CaseProgressService`, `SuspectInvestigationService`, `SuspectProfileAsset`, `CaseInvestigationGraphAsset` | Extend with `ProceduralCaseTemplate`, `GeneratedCaseInstance`, `InterrogationSessionService`, `ConclusionEvaluationService`, and per-case `CaseSaveService` |
+| 16 | **Existing Blender Files** | **Fully Implemented (Arthur, Case 01 Suspects, St. Jude v01-v03)** | `Tools/AssetPipeline/NextStage/st_jude_ward_c_v01..v03.blend`, `CharacterSources/arthur_vance_*.blend`, `Characters/case01_suspects_v01_roster.blend` | Preserve all originals; create versioned `Tools/AssetPipeline/Case03_NorthParish/north_parish_belfry_v01..v03.blend` and `Characters/case02_case03_suspects_v01.blend` |
+| 17 | **Asset-Generation Pipeline** | **Fully Implemented** | Headless Blender `4.5.17 LTS` + MPFB2 `v2.0.18`, Sculta `0.4.6`, Hullyeah, `gltfpack`, Python `3.13.5` `.venv`, Unity `glTFast 5.0.4` | Reuse seamlessly for Case 03 environment, 6 new MPFB2 suspects, and archival crime-scene photographs |
+| 18 | **Automated Tests** | **Fully Implemented (73 EditMode, 2 PlayMode, 23 Python)** | All currently passing with `0` Console errors | Expand with Procedural Mystery seed/validation tests, Interrogation & Conclusion tests, Case Save/Load tests, Case 03 asset tests, and 3-Case PlayMode end-to-end tests |
+| 19 | **Build Settings (`EditorBuildSettings.asset`)** | **Partially Implemented (3 Scenes)** | `MainMenu`, `CaseSelection`, `Investigation_01_LockedAnnex` | Promote to 5 scenes adding `Investigation_02_StJudeWardC` & `Investigation_03_NorthParishBelfry` |
+| 20 | **Git History & Contribution Ledger** | **Fully Implemented (`117` Commits)** | `117` genuine atomic commits on `origin/main` documented in `GITHUB_CONTRIBUTION_LEDGER.md` | Continue disciplined atomic commit-and-push cadence for every verified Three-Case Production package |
