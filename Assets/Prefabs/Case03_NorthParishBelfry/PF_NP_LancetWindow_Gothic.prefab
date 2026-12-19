@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6002737423800438499, guid: 40bb433bcb13f4162b6bef079ffe7afb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6002737423800438499, guid: 40bb433bcb13f4162b6bef079ffe7afb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6002737423800438499, guid: 40bb433bcb13f4162b6bef079ffe7afb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.28
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6002737423800438499, guid: 40bb433bcb13f4162b6bef079ffe7afb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -93,8 +93,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 7561, y: 16383, z: 1764}
-  m_Center: {x: -3780.5, y: 8191.5, z: 882}
+  m_Size: {x: 2.4, y: 5.2, z: 0.56}
+  m_Center: {x: 0, y: 2.6, z: 0}
 --- !u!1 &4692777310134936385 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5632679170061489266, guid: 40bb433bcb13f4162b6bef079ffe7afb, type: 3}
@@ -119,8 +119,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1862, y: 1891, z: 189}
-  m_Center: {x: -3781, y: 14240.5, z: 882.5}
+  m_Size: {x: 0.5908847, y: 0.6000004, z: 0.060000025}
+  m_Center: {x: 0, y: 4.52, z: 0}
 --- !u!1 &5721652825933498831 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4642145974611525376, guid: 40bb433bcb13f4162b6bef079ffe7afb, type: 3}
@@ -145,8 +145,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6049, y: 9956, z: 504}
-  m_Center: {x: -3780.5, y: 8822, z: 882}
+  m_Size: {x: 1.92, y: 3.16, z: 0.16}
+  m_Center: {x: 0, y: 2.8000002, z: 0}
 --- !u!1 &8302973922286584192 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8949009867920881329, guid: 40bb433bcb13f4162b6bef079ffe7afb, type: 3}
@@ -171,5 +171,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5797, y: 14430, z: 126}
-  m_Center: {x: -3780.5, y: 8097, z: 882}
+  m_Size: {x: 1.84, y: 4.58, z: 0.04}
+  m_Center: {x: 0, y: 2.57, z: 0}

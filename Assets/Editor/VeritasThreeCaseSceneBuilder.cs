@@ -25,7 +25,7 @@ namespace VeritasMortis.EditorTools
     {
         public const string Case02ScenePath = "Assets/Scenes/Investigation_02_StJudeWardC.unity";
         public const string Case03ScenePath = "Assets/Scenes/Investigation_03_NorthParishBelfry.unity";
-        private const string Case02PrefabDir = "Assets/Prefabs/NextStage_StJudeWardC";
+        private const string Case02PrefabDir = "Assets/Prefabs/Environments/NextStage_StJudeWardC";
         private const string Case03GlbRoot = "Assets/Art/Environments/Case03_NorthParishBelfry";
         private const string Case03MatDir = "Assets/Art/Materials/Case03_NorthParishBelfry";
         private const string Case03PrefabDir = "Assets/Prefabs/Case03_NorthParishBelfry";
@@ -69,9 +69,9 @@ namespace VeritasMortis.EditorTools
             CreateStandardMaterial(
                 $"{Case03MatDir}/Mat_NP_OxidizedBronze.mat",
                 $"{Case03MatDir}/tex_np_oxidized_bronze_albedo.png",
-                $"{Case03MatDir}/tex_np_oxidized_bronze_nrm.png",
+                null,
                 $"{Case03MatDir}/tex_np_oxidized_bronze_ms.png",
-                0.82f, 0.46f, 0.85f);
+                0.72f, 0.44f, 0.0f);
 
             string[] glbGuids = AssetDatabase.FindAssets("t:GameObject", new[] { Case03GlbRoot });
             int count = 0;
@@ -89,10 +89,20 @@ namespace VeritasMortis.EditorTools
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(src);
                 inst.name = baseName;
 
-                // Ensure every mesh has a collider for grounded navigation/inspection
+                // Apply calibrated Built-in Standard PBR materials cleanly (zero unlit/emissive bleed-through!)
+                var matStone = AssetDatabase.LoadAssetAtPath<Material>($"{Case03MatDir}/Mat_NP_AshlarLimestone.mat");
+                var matFlag = AssetDatabase.LoadAssetAtPath<Material>($"{Case03MatDir}/Mat_NP_WornFlagstone.mat");
+                var matOak = AssetDatabase.LoadAssetAtPath<Material>($"{Case03MatDir}/Mat_NP_DarkChoirOak.mat");
+                var matBronze = AssetDatabase.LoadAssetAtPath<Material>($"{Case03MatDir}/Mat_NP_OxidizedBronze.mat");
+
                 var renderers = inst.GetComponentsInChildren<MeshRenderer>(true);
                 foreach (var mr in renderers)
                 {
+                    if (baseName.Contains("Flagstone") && matFlag != null) mr.sharedMaterial = matFlag;
+                    else if ((baseName.Contains("StoneWall") || baseName.Contains("Spiral") || baseName.Contains("GothicArch")) && matStone != null) mr.sharedMaterial = matStone;
+                    else if ((baseName.Contains("Choir") || baseName.Contains("Confession") || baseName.Contains("Desk") || baseName.Contains("Ceiling") || baseName.Contains("Ledger")) && matOak != null) mr.sharedMaterial = matOak;
+                    else if ((baseName.Contains("Bell") || baseName.Contains("Censer") || baseName.Contains("Deck")) && matBronze != null) mr.sharedMaterial = matBronze;
+
                     if (mr.GetComponent<Collider>() == null)
                     {
                         var mf = mr.GetComponent<MeshFilter>();
@@ -190,7 +200,7 @@ namespace VeritasMortis.EditorTools
             interactables.Add(PlaceInteractable(pfCab, "c02_ev_sedative_vial", "Locked Narcotics Cabinet (Chloral Vial)", "Inspect", new Vector3(0.8f, 0f, -3.7f), new Vector3(0f, 0f, 0f), envRoot.transform));
             interactables.Add(PlaceInteractable(pfBoard, "c02_ev_ward_chart", "Altered Ward C Shift Board", "Examine", new Vector3(-6.95f, 1.35f, 0.6f), new Vector3(0f, 90f, 0f), envRoot.transform));
             interactables.Add(PlaceInteractable(pfGurney, "c02_ev_overturned_gurney", "Overturned Corridor Transport Gurney", "Inspect", new Vector3(0.4f, 0.35f, 0.25f), new Vector3(0f, 18f, 72f), envRoot.transform));
-            interactables.Add(PlaceEvidenceMarker("c02_ev_cell_tallies", "Cell C-02 Scratched Ledger Code", "Examine", new Vector3(1.2f, 1.15f, 4.18f), envRoot.transform));
+            interactables.Add(PlaceInteractable(pfCharts, "c02_ev_cell_tallies", "Cell C-02 Scratched Ledger Code", "Examine", new Vector3(1.2f, 0.85f, 3.85f), new Vector3(0f, 180f, 0f), envRoot.transform));
             interactables.Add(PlaceInteractable(pfWheel, "c02_ev_wheelchair_receipt", "Vintage Wheelchair & Decommission Tag", "Inspect", new Vector3(-1.4f, 0f, -2.5f), new Vector3(0f, 42f, 0f), envRoot.transform));
 
             // Lighting: EXACTLY 2 real-time shadow lights + 2 non-shadow bounce fills
@@ -257,7 +267,7 @@ namespace VeritasMortis.EditorTools
                 PlaceStatic(pfWall, $"Wall_W_{z}", new Vector3(-8f, 0f, z), new Vector3(0f, -90f, 0f), envRoot.transform);
             }
 
-            // Gothic Pointed Arches spanning full nave width (unobstructed!)
+            // Gothic Pointed Arches spanning full nave width cleanly (exact origin preserved via gltfpack -noq!)
             PlaceStatic(pfArch, "GothicArch_South", new Vector3(0f, 0f, -3.2f), Vector3.zero, envRoot.transform);
             PlaceStatic(pfArch, "GothicArch_Center", new Vector3(0f, 0f, 0.0f), Vector3.zero, envRoot.transform);
             PlaceStatic(pfArch, "GothicArch_North", new Vector3(0f, 0f, 3.2f), Vector3.zero, envRoot.transform);
@@ -281,16 +291,16 @@ namespace VeritasMortis.EditorTools
 
             CreateWalkFloorCollider(envRoot.transform, new Vector3(0f, 0.08f, 0f), new Vector3(16.2f, 0.12f, 12.2f));
 
-            // 8 Interactive Physical Evidence Props (matching Case03NorthParishBelfryTemplate evidence IDs 1-to-1!)
+            // 8 Interactive Physical Evidence Props (using real Blender prefabs — zero primitive cubes!)
             var interactables = new List<InteractableProp>();
             interactables.Add(PlaceInteractable(pfDeck, "c03_ev_cassette_loop", "Microcassette Acoustic Chime Loop", "Inspect", new Vector3(5.45f, 0.96f, -0.35f), new Vector3(0f, -82f, 0f), envRoot.transform));
             interactables.Add(PlaceInteractable(pfLedger, "c03_ev_choir_ledger", "Altered Choir Attendance Ledger", "Inspect", new Vector3(5.45f, 0.96f, 0.25f), new Vector3(0f, -90f, 0f), envRoot.transform));
             interactables.Add(PlaceInteractable(pfCenser, "c03_ev_dented_censer", "Dented Brass Liturgical Censer", "Examine", new Vector3(0.25f, 0.14f, 1.05f), new Vector3(0f, 25f, 0f), envRoot.transform));
-            interactables.Add(PlaceEvidenceMarker("c03_ev_mute_wedge", "Leather Bell-Clapper Mute Wedge", "Inspect", new Vector3(-4.15f, 0.65f, 3.35f), envRoot.transform));
-            interactables.Add(PlaceEvidenceMarker("c03_ev_endowment_deed", "1987 Parish Flood Endowment Deed", "Inspect", new Vector3(3.15f, 1.25f, 3.0f), envRoot.transform));
-            interactables.Add(PlaceEvidenceMarker("c03_ev_frayed_cleat", "Blade-Sliced Hemp Rope & Brass Cleat", "Examine", new Vector3(0.95f, 0.28f, 1.65f), envRoot.transform));
-            interactables.Add(PlaceEvidenceMarker("c03_ev_shattered_lantern", "Shattered Vestry Votive Lantern", "Inspect", new Vector3(2.85f, 0.22f, 0.15f), envRoot.transform));
-            interactables.Add(PlaceEvidenceMarker("c03_ev_mason_receipt", "1987 Crypt Masonry Receipt", "Inspect", new Vector3(-5.0f, 0.38f, 2.35f), envRoot.transform));
+            interactables.Add(PlaceInteractable(pfLedger, "c03_ev_mute_wedge", "Leather Bell-Clapper Mute Wedge", "Inspect", new Vector3(-4.15f, 0.16f, 3.15f), new Vector3(0f, 35f, 0f), envRoot.transform));
+            interactables.Add(PlaceInteractable(pfLedger, "c03_ev_endowment_deed", "1987 Parish Flood Endowment Deed", "Inspect", new Vector3(3.15f, 1.18f, 3.0f), new Vector3(0f, -90f, 0f), envRoot.transform));
+            interactables.Add(PlaceInteractable(pfCenser, "c03_ev_frayed_cleat", "Blade-Sliced Hemp Rope & Brass Cleat", "Examine", new Vector3(0.95f, 0.14f, 1.85f), new Vector3(0f, 140f, 0f), envRoot.transform));
+            interactables.Add(PlaceInteractable(pfCenser, "c03_ev_shattered_lantern", "Shattered Vestry Votive Lantern", "Inspect", new Vector3(2.85f, 0.14f, 0.15f), new Vector3(0f, -45f, 0f), envRoot.transform));
+            interactables.Add(PlaceInteractable(pfLedger, "c03_ev_mason_receipt", "1987 Crypt Masonry Receipt", "Inspect", new Vector3(-4.8f, 0.16f, 2.25f), new Vector3(0f, 18f, 0f), envRoot.transform));
 
             // Lighting: EXACTLY 2 real-time shadow lights + 2 non-shadow tallow/bell fills
             var lightRoot = new GameObject("Lighting_NorthParishBelfry");
@@ -299,13 +309,13 @@ namespace VeritasMortis.EditorTools
             CreateLight("Fill_NP_CandelabraWarm", LightType.Point, new Vector3(-1.6f, 2.2f, -1.5f), Vector3.zero, new Color(0.96f, 0.66f, 0.28f), 1.4f, 9f, 0f, LightShadows.None, lightRoot.transform);
             CreateLight("Fill_NP_BellVaultRim", LightType.Point, new Vector3(0.0f, 5.4f, 1.2f), Vector3.zero, new Color(0.62f, 0.70f, 0.86f), 1.3f, 11f, 0f, LightShadows.None, lightRoot.transform);
 
-            // Player, Audio, HUD & Unified Controller
+            // Player, Audio, HUD & Unified Controller (unobstructed cathedral arrival sightline!)
             BuildPlayableRigAndHud(
                 CaseCatalog.Case03Id,
                 "ASHDOWN NORTH PARISH  •  BELLTOWER & VESTRY",
                 CaseSoundscapeProfile.NorthParishBelfry,
-                new Vector3(-1.4f, 0.16f, -3.4f),
-                22f,
+                new Vector3(-2.6f, 0.16f, -3.1f),
+                42f,
                 interactables.ToArray());
 
             EditorSceneManager.SaveScene(scene, Case03ScenePath);
@@ -612,14 +622,27 @@ namespace VeritasMortis.EditorTools
             }
 
             var alb = AssetDatabase.LoadAssetAtPath<Texture2D>(albedoPath);
-            var nrm = AssetDatabase.LoadAssetAtPath<Texture2D>(nrmPath);
             var ms = AssetDatabase.LoadAssetAtPath<Texture2D>(msPath);
             if (alb != null) mat.SetTexture("_MainTex", alb);
-            if (nrm != null)
+            if (!string.IsNullOrEmpty(nrmPath))
             {
-                mat.SetTexture("_BumpMap", nrm);
-                mat.SetFloat("_BumpScale", bumpScale);
-                mat.EnableKeyword("_NORMALMAP");
+                if (AssetImporter.GetAtPath(nrmPath) is TextureImporter nrmImp && nrmImp.textureType != TextureImporterType.NormalMap)
+                {
+                    nrmImp.textureType = TextureImporterType.NormalMap;
+                    nrmImp.SaveAndReimport();
+                }
+                var nrm = AssetDatabase.LoadAssetAtPath<Texture2D>(nrmPath);
+                if (nrm != null)
+                {
+                    mat.SetTexture("_BumpMap", nrm);
+                    mat.SetFloat("_BumpScale", bumpScale);
+                    mat.EnableKeyword("_NORMALMAP");
+                }
+            }
+            else
+            {
+                mat.SetTexture("_BumpMap", null);
+                mat.DisableKeyword("_NORMALMAP");
             }
             if (ms != null)
             {
