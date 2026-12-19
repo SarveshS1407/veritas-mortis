@@ -63,6 +63,7 @@ Documentation/PreCaseProduction/QA/
 Documentation/ProductionMilestone/QA/
 Documentation/OvernightMission/VisualEvidence/
 Documentation/ThreeCaseProduction/VisualEvidence/
+Documentation/ThreeCaseProduction/BlenderEvidence/
 Tools/AssetPipeline/NextStage/*.blend1
 Tools/AssetPipeline/Case03_NorthParish/*.blend1
 Tools/AssetPipeline/Characters/*.blend
