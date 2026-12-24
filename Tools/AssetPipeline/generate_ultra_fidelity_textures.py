@@ -127,7 +127,7 @@ def make_rain_streak_sprite():
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     u = (x / (w - 1)) * 2.0 - 1.0
     v = y / (h - 1)
-    core = np.exp(-u * u * 18.0) * np.sin(v * math.pi) ** 0.7
+    core = np.exp(-u * u * 18.0) * (np.maximum(0.0, np.sin(v * math.pi)) ** 0.7)
     rgba = np.zeros((h, w, 4), dtype=np.uint8)
     rgba[..., 0] = 185
     rgba[..., 1] = 212
