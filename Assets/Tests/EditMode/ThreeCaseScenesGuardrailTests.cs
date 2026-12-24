@@ -42,7 +42,7 @@ namespace VeritasMortis.Tests.EditMode
         public void Case03PrefabsAndNineSuspectCharacters_ExistAndLoadCleanly()
         {
             string[] prefabGuids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/Case03_NorthParishBelfry" });
-            Assert.GreaterOrEqual(prefabGuids.Length, 25, "Expected all 25 validated Case 03 North Parish prefabs (14 base + 7 v05 + 4 v06).");
+            Assert.GreaterOrEqual(prefabGuids.Length, 29, "Expected all 29 validated Case 03 North Parish prefabs (14 base + 7 v05 + 4 v06 + 4 v07).");
 
             string[] case02RefinementPrefabs =
             {
@@ -50,23 +50,26 @@ namespace VeritasMortis.Tests.EditMode
                 "PF_SJ_InstitutionalWallClock", "PF_SJ_ClinicalIVStand", "PF_SJ_BedsideNightstand",
                 "PF_SJ_NurseSwivelChair", "PF_SJ_PrivacyCurtainTrack",
                 "PF_SJ_HydrotherapyTub_Hero", "PF_SJ_EnamelWashBasin_Hero",
-                "PF_SJ_NurseDeskStorytelling", "PF_SJ_ExteriorCourtyardWing"
+                "PF_SJ_NurseDeskStorytelling", "PF_SJ_ExteriorCourtyardWing",
+                "PF_SJ_BedBedding_Sculpted", "PF_SJ_CastIronRadiator_Fixture", "PF_SJ_DistantAsylumFacade"
             };
             foreach (string pf in case02RefinementPrefabs)
             {
                 string pfPath = $"Assets/Prefabs/Environments/NextStage_StJudeWardC/{pf}.prefab";
-                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>(pfPath), $"Missing Case 02 v04/v05 refinement prefab: {pfPath}");
+                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>(pfPath), $"Missing Case 02 v04/v05/v06 refinement prefab: {pfPath}");
             }
 
-            string[] case03V06Prefabs =
+            string[] case03HeroPrefabs =
             {
                 "PF_NP_GothicCandelabra_Hero", "PF_NP_VestryStorytellingProps",
-                "PF_NP_GothicStonePlinth", "PF_NP_ExteriorChurchyard"
+                "PF_NP_GothicStonePlinth", "PF_NP_ExteriorChurchyard",
+                "PF_NP_ConfessionalHeroUpgrade", "PF_NP_SpiralStairHandrail",
+                "PF_NP_SanctuaryHangingLamp", "PF_NP_ChoirHassocksAndHymnals"
             };
-            foreach (string pf in case03V06Prefabs)
+            foreach (string pf in case03HeroPrefabs)
             {
                 string pfPath = $"Assets/Prefabs/Case03_NorthParishBelfry/{pf}.prefab";
-                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>(pfPath), $"Missing Case 03 v06 hero prefab: {pfPath}");
+                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>(pfPath), $"Missing Case 03 v06/v07 hero prefab: {pfPath}");
             }
 
             string[] suspectGlbs =
