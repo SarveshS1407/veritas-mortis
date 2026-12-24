@@ -42,18 +42,31 @@ namespace VeritasMortis.Tests.EditMode
         public void Case03PrefabsAndNineSuspectCharacters_ExistAndLoadCleanly()
         {
             string[] prefabGuids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/Case03_NorthParishBelfry" });
-            Assert.GreaterOrEqual(prefabGuids.Length, 21, "Expected all 21 validated Case 03 North Parish prefabs (14 base + 7 Refinement_v05).");
+            Assert.GreaterOrEqual(prefabGuids.Length, 25, "Expected all 25 validated Case 03 North Parish prefabs (14 base + 7 v05 + 4 v06).");
 
-            string[] case02V04Prefabs =
+            string[] case02RefinementPrefabs =
             {
                 "PF_SJ_PartitionWall_Observation", "PF_SJ_SteelCellDoor_Hatch", "PF_SJ_CeilingPipeConduit",
                 "PF_SJ_InstitutionalWallClock", "PF_SJ_ClinicalIVStand", "PF_SJ_BedsideNightstand",
-                "PF_SJ_NurseSwivelChair", "PF_SJ_PrivacyCurtainTrack"
+                "PF_SJ_NurseSwivelChair", "PF_SJ_PrivacyCurtainTrack",
+                "PF_SJ_HydrotherapyTub_Hero", "PF_SJ_EnamelWashBasin_Hero",
+                "PF_SJ_NurseDeskStorytelling", "PF_SJ_ExteriorCourtyardWing"
             };
-            foreach (string pf in case02V04Prefabs)
+            foreach (string pf in case02RefinementPrefabs)
             {
                 string pfPath = $"Assets/Prefabs/Environments/NextStage_StJudeWardC/{pf}.prefab";
-                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>(pfPath), $"Missing Case 02 v04 refinement prefab: {pfPath}");
+                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>(pfPath), $"Missing Case 02 v04/v05 refinement prefab: {pfPath}");
+            }
+
+            string[] case03V06Prefabs =
+            {
+                "PF_NP_GothicCandelabra_Hero", "PF_NP_VestryStorytellingProps",
+                "PF_NP_GothicStonePlinth", "PF_NP_ExteriorChurchyard"
+            };
+            foreach (string pf in case03V06Prefabs)
+            {
+                string pfPath = $"Assets/Prefabs/Case03_NorthParishBelfry/{pf}.prefab";
+                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>(pfPath), $"Missing Case 03 v06 hero prefab: {pfPath}");
             }
 
             string[] suspectGlbs =
@@ -126,6 +139,9 @@ namespace VeritasMortis.Tests.EditMode
 
             var animator = UnityEngine.Object.FindObjectOfType<CaseAmbientAtmosphereAnimator>();
             Assert.IsNotNull(animator, $"{scenePath} missing CaseAmbientAtmosphereAnimator for ambient light atmosphere.");
+
+            var probes = UnityEngine.Object.FindObjectsOfType<ReflectionProbe>(true);
+            Assert.GreaterOrEqual(probes.Length, 1, $"{scenePath} must contain at least one calibrated interior ReflectionProbe.");
         }
     }
 }
