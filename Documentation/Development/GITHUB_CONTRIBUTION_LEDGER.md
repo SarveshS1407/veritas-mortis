@@ -170,4 +170,5 @@
 | 138 | 2026-12-19 | `art(case03)` | `e6156ba` | Yes | Live Blender 4.5.17 GUI `v05` refinement: 7 North Parish gothic sanctuary GLBs (`gltfpack -noq -kv`) & prefabs |
 | 139 | 2026-12-19 | `art(materials)` | `320c603` | Yes | Rebuilt Case 03 oak/limestone PBR, antique damask crimson carpet, feathered organic floor decals, moonlit exteriors & volumetric beams |
 | 140 | 2026-12-19 | `feat(scenes)` | `b156b5c` | Yes | Integrated Case 02 `v04` & Case 03 `v05` environments, `CaseAmbientAtmosphereAnimator`, dust motes, moonlight shafts & updated tests (`79/79` EditMode, `5/5` PlayMode, `23/23` Python) |
-| 141 | 2026-12-19 | `docs(env-refinement)` | *(This commit)* | Pending immediate push | Final `ENVIRONMENTAL_REFINEMENT_REPORT.md` & updated GitHub Contribution Ledger (`141` verified commits on `origin/main`) |
+| 141 | 2026-12-19 | `docs(env-refinement)` | `bdf5b66` | Yes | Final `ENVIRONMENTAL_REFINEMENT_REPORT.md` & updated GitHub Contribution Ledger (`141` verified commits on `origin/main`) |
+| 142 | 2026-12-24 | `docs(resumption)` | *(Pending immediate push)* | Pending | Package P1: `PROJECT_RESUMPTION_AUDIT.md`, `VISUAL_ENHANCEMENT_ROADMAP.md`, and narrow `.gitignore` rule for `Documentation/Development/VisualQA/*.png` |

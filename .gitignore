@@ -65,6 +65,7 @@ Documentation/OvernightMission/VisualEvidence/
 Documentation/ThreeCaseProduction/VisualEvidence/
 Documentation/ThreeCaseProduction/BlenderEvidence/
 Documentation/ThreeCaseProduction/EnvironmentalRefinement/*.png
+Documentation/Development/VisualQA/*.png
 Tools/AssetPipeline/NextStage/*.blend1
 Tools/AssetPipeline/Case03_NorthParish/*.blend1
 Tools/AssetPipeline/Characters/*.blend
