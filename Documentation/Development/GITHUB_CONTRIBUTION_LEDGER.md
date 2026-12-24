@@ -171,4 +171,5 @@
 | 139 | 2026-12-19 | `art(materials)` | `320c603` | Yes | Rebuilt Case 03 oak/limestone PBR, antique damask crimson carpet, feathered organic floor decals, moonlit exteriors & volumetric beams |
 | 140 | 2026-12-19 | `feat(scenes)` | `b156b5c` | Yes | Integrated Case 02 `v04` & Case 03 `v05` environments, `CaseAmbientAtmosphereAnimator`, dust motes, moonlight shafts & updated tests (`79/79` EditMode, `5/5` PlayMode, `23/23` Python) |
 | 141 | 2026-12-19 | `docs(env-refinement)` | `bdf5b66` | Yes | Final `ENVIRONMENTAL_REFINEMENT_REPORT.md` & updated GitHub Contribution Ledger (`141` verified commits on `origin/main`) |
-| 142 | 2026-12-24 | `docs(resumption)` | *(Pending immediate push)* | Pending | Package P1: `PROJECT_RESUMPTION_AUDIT.md`, `VISUAL_ENHANCEMENT_ROADMAP.md`, and narrow `.gitignore` rule for `Documentation/Development/VisualQA/*.png` |
+| 142 | 2026-12-24 | `docs(resumption)` | `12ce24d` | Yes | Package P1: `PROJECT_RESUMPTION_AUDIT.md`, `VISUAL_ENHANCEMENT_ROADMAP.md`, and narrow `.gitignore` rule for `Documentation/Development/VisualQA/*.png` |
+| 143 | 2026-12-24 | `art(case-02)` | *(Pending immediate push)* | Pending | Package P2: Re-authored Case 02 aged glazed ceramic subway tile & damp mineral terrazzo PBR maps (`refine_st_jude_materials_v05.py`; `3/3` `test_next_stage_assets` PASS) |
