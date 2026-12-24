@@ -28,6 +28,7 @@ namespace VeritasMortis.EditorTools
         public const string Case03ScenePath = "Assets/Scenes/Investigation_03_NorthParishBelfry.unity";
         private const string Case02PrefabDir = "Assets/Prefabs/Environments/NextStage_StJudeWardC";
         private const string Case02RefinementGlbDir = "Assets/Art/Environments/NextStage_StJudeWardC/Refinement_v04";
+        private const string Case02HeroV05GlbDir = "Assets/Art/Environments/NextStage_StJudeWardC/Refinement_v05";
         private const string Case03GlbRoot = "Assets/Art/Environments/Case03_NorthParishBelfry";
         private const string Case03MatDir = "Assets/Art/Materials/Case03_NorthParishBelfry";
         private const string Case03PrefabDir = "Assets/Prefabs/Case03_NorthParishBelfry";
@@ -42,6 +43,7 @@ namespace VeritasMortis.EditorTools
             BuildCase03MaterialsAndPrefabs();
             BuildCase02StJudePlayableScene();
             BuildCase03NorthParishPlayableScene();
+            EnhanceCase01AndCaseSelectionReflections();
             RegisterAllFiveBuildSettingsScenes();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -120,9 +122,12 @@ namespace VeritasMortis.EditorTools
         public static void BuildCase02RefinementPrefabs()
         {
             Directory.CreateDirectory(Case02PrefabDir);
-            if (!Directory.Exists(Case02RefinementGlbDir)) return;
+            var dirs = new List<string>();
+            if (Directory.Exists(Case02RefinementGlbDir)) dirs.Add(Case02RefinementGlbDir);
+            if (Directory.Exists(Case02HeroV05GlbDir)) dirs.Add(Case02HeroV05GlbDir);
+            if (dirs.Count == 0) return;
 
-            string[] glbGuids = AssetDatabase.FindAssets("t:GameObject", new[] { Case02RefinementGlbDir });
+            string[] glbGuids = AssetDatabase.FindAssets("t:GameObject", dirs.ToArray());
             int count = 0;
             foreach (string guid in glbGuids)
             {
@@ -137,7 +142,7 @@ namespace VeritasMortis.EditorTools
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(src);
                 inst.name = baseName;
 
-                bool skipCollider = baseName.Contains("PipeConduit") || baseName.Contains("Curtain") || baseName.Contains("WallClock");
+                bool skipCollider = baseName.Contains("PipeConduit") || baseName.Contains("Curtain") || baseName.Contains("WallClock") || baseName.Contains("Exterior") || baseName.Contains("Storytelling");
                 var matSjTile = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Materials/NextStage_StJudeWardC/Mat_SJ_SubwayTile.mat");
                 var matSjPlaster = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Materials/NextStage_StJudeWardC/Mat_SJ_PeelingSeafoam.mat");
 
@@ -173,7 +178,7 @@ namespace VeritasMortis.EditorTools
                 count++;
             }
             AssetDatabase.SaveAssets();
-            Debug.Log($"[VeritasThreeCaseSceneBuilder] Generated {count} Case 02 Refinement_v04 prefabs.");
+            Debug.Log($"[VeritasThreeCaseSceneBuilder] Generated {count} Case 02 Refinement_v04/v05 prefabs.");
         }
 
         public static void BuildCase03MaterialsAndPrefabs()
@@ -220,24 +225,24 @@ namespace VeritasMortis.EditorTools
 
                 string baseName = Path.GetFileNameWithoutExtension(glbPath).Replace("SM_NP_", "PF_NP_");
                 string prefabPath = $"{Case03PrefabDir}/{baseName}.prefab";
-                bool isRefinementV05 = glbPath.Contains("Refinement_v05");
+                bool isRefinement = glbPath.Contains("Refinement_v05") || glbPath.Contains("Refinement_v06");
 
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(src);
                 inst.name = baseName;
 
                 // Apply calibrated Built-in Standard PBR materials to base architectural meshes;
-                // Preserve rich multi-material PBR slots on Refinement_v05 bespoke Blender hero assets!
+                // Preserve rich multi-material PBR slots on Refinement_v05/v06 bespoke Blender hero assets!
                 var matStone = AssetDatabase.LoadAssetAtPath<Material>($"{Case03MatDir}/Mat_NP_AshlarLimestone.mat");
                 var matFlag = AssetDatabase.LoadAssetAtPath<Material>($"{Case03MatDir}/Mat_NP_WornFlagstone.mat");
                 var matOak = AssetDatabase.LoadAssetAtPath<Material>($"{Case03MatDir}/Mat_NP_DarkChoirOak.mat");
                 var matBronze = AssetDatabase.LoadAssetAtPath<Material>($"{Case03MatDir}/Mat_NP_OxidizedBronze.mat");
                 var matCarpet = AssetDatabase.LoadAssetAtPath<Material>($"{RefinementMatDir}/Mat_NP_CrimsonNaveCarpet.mat");
 
-                bool skipCollider = baseName.Contains("Carpet") || baseName.Contains("Banner") || baseName.Contains("WallSconce");
+                bool skipCollider = baseName.Contains("Carpet") || baseName.Contains("Banner") || baseName.Contains("WallSconce") || baseName.Contains("Exterior") || baseName.Contains("Plinth") || baseName.Contains("Storytelling");
                 var renderers = inst.GetComponentsInChildren<MeshRenderer>(true);
                 foreach (var mr in renderers)
                 {
-                    if (!isRefinementV05)
+                    if (!isRefinement)
                     {
                         if (baseName.Contains("Flagstone") && matFlag != null) mr.sharedMaterial = matFlag;
                         else if ((baseName.Contains("StoneWall") || baseName.Contains("Spiral") || baseName.Contains("GothicArch")) && matStone != null) mr.sharedMaterial = matStone;
@@ -246,7 +251,7 @@ namespace VeritasMortis.EditorTools
                     }
                     else
                     {
-                        // Harmonize v05 stone, carpet & velvet slots with North Parish PBR library
+                        // Harmonize v05/v06 stone, carpet & velvet slots with North Parish PBR library
                         var mats = mr.sharedMaterials;
                         bool changed = false;
                         for (int i = 0; i < mats.Length; i++)
@@ -300,15 +305,17 @@ namespace VeritasMortis.EditorTools
             GameObject pfCab = LoadPrefab($"{Case02PrefabDir}/PF_SJ_MedicalCabinet_Glass.prefab");
             GameObject pfBench = LoadPrefab($"{Case02PrefabDir}/PF_SJ_WaitingBench.prefab");
             GameObject pfTape = LoadPrefab($"{Case02PrefabDir}/PF_SJ_ReelToReelTapeDeck.prefab");
-            GameObject pfTub = LoadPrefab($"{Case02PrefabDir}/PF_SJ_HydrotherapyTub.prefab");
+            GameObject pfTub = LoadPrefab($"{Case02PrefabDir}/PF_SJ_HydrotherapyTub_Hero.prefab") ?? LoadPrefab($"{Case02PrefabDir}/PF_SJ_HydrotherapyTub.prefab");
             GameObject pfGurney = LoadPrefab($"{Case02PrefabDir}/PF_SJ_GurneyCart.prefab");
             GameObject pfCharts = LoadPrefab($"{Case02PrefabDir}/PF_SJ_PatientChartClipboards.prefab");
             GameObject pfWheel = LoadPrefab($"{Case02PrefabDir}/PF_SJ_VintageWheelchair.prefab");
             GameObject pfExamLamp = LoadPrefab($"{Case02PrefabDir}/PF_SJ_ClinicalExamLamp.prefab");
             GameObject pfCageLamp = LoadPrefab($"{Case02PrefabDir}/PF_SJ_HangingCageLamp.prefab");
             GameObject pfBoard = LoadPrefab($"{Case02PrefabDir}/PF_SJ_WardChartBoard.prefab");
-            GameObject pfBasin = LoadPrefab($"{Case02PrefabDir}/PF_SJ_EnamelWashBasin.prefab");
+            GameObject pfBasin = LoadPrefab($"{Case02PrefabDir}/PF_SJ_EnamelWashBasin_Hero.prefab") ?? LoadPrefab($"{Case02PrefabDir}/PF_SJ_EnamelWashBasin.prefab");
             GameObject pfCrate = LoadPrefab($"{Case02PrefabDir}/PF_SJ_ArchiveRecordCrate.prefab");
+            GameObject pfDeskStory = LoadPrefab($"{Case02PrefabDir}/PF_SJ_NurseDeskStorytelling.prefab");
+            GameObject pfExtCourtyard = LoadPrefab($"{Case02PrefabDir}/PF_SJ_ExteriorCourtyardWing.prefab");
 
             // New Blender v04 architectural & storytelling refinement prefabs
             GameObject pfPartition = LoadPrefab($"{Case02PrefabDir}/PF_SJ_PartitionWall_Observation.prefab");
@@ -330,14 +337,22 @@ namespace VeritasMortis.EditorTools
                     PlaceStatic(pfFloor, $"Floor_{x}_{z}", new Vector3(x, 0f, z), Vector3.zero, envRoot.transform);
                     PlaceStatic(pfCeil, $"Ceil_{x}_{z}", new Vector3(x, 3.72f, z), Vector3.zero, envRoot.transform);
                 }
-                PlaceStatic(pfWall, $"Wall_N_{x}", new Vector3(x, 0f, 4.5f), new Vector3(0f, 0f, 0f), envRoot.transform);
+                if (Mathf.Abs(x) > 0.5f)
+                    PlaceStatic(pfWall, $"Wall_N_{x}", new Vector3(x, 0f, 4.5f), new Vector3(0f, 0f, 0f), envRoot.transform);
                 PlaceStatic(pfWall, $"Wall_S_{x}", new Vector3(x, 0f, -4.5f), new Vector3(0f, 180f, 0f), envRoot.transform);
             }
             foreach (float z in zs)
             {
                 PlaceStatic(pfWall, $"Wall_W_{z}", new Vector3(-7.5f, 0f, z), new Vector3(0f, -90f, 0f), envRoot.transform);
-                PlaceStatic(pfWall, $"Wall_E_{z}", new Vector3(7.5f, 0f, z), new Vector3(0f, 90f, 0f), envRoot.transform);
+                if (Mathf.Abs(z) > 0.5f)
+                    PlaceStatic(pfWall, $"Wall_E_{z}", new Vector3(7.5f, 0f, z), new Vector3(0f, 90f, 0f), envRoot.transform);
             }
+
+            // Pierced Window Aperture Surrounds for East (X=7.5, Z=0) & North (X=0, Z=4.5) so player genuinely sees OUTSIDE into 3D Exterior Courtyard!
+            var matSjTileWall = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Materials/NextStage_StJudeWardC/Mat_SJ_SubwayTile.mat");
+            var matSjPlasterWall = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Materials/NextStage_StJudeWardC/Mat_SJ_PeelingSeafoam.mat");
+            CreateWindowSurroundWall(envRoot.transform, "WallSurround_EastWindow", new Vector3(7.42f, 0f, 0f), 90f, 3.0f, 3.72f, 1.92f, 1.48f, 2.94f, matSjTileWall, matSjPlasterWall);
+            CreateWindowSurroundWall(envRoot.transform, "WallSurround_NorthWindow", new Vector3(0f, 0f, 4.42f), 0f, 3.0f, 3.72f, 1.92f, 1.48f, 2.94f, matSjTileWall, matSjPlasterWall);
 
             // Corridor Archways + Flanking Wired-Glass Observation Wing Partitions (eliminating floating arches!)
             PlaceStatic(pfArch, "Arch_Corridor1", new Vector3(-2.5f, 0f, 0f), new Vector3(0f, 90f, 0f), envRoot.transform);
@@ -357,19 +372,23 @@ namespace VeritasMortis.EditorTools
             // Stopped 23:18 Institutional Corridor Wall Clock visible from arrival & nurse station
             PlaceStatic(pfClock, "InstitutionalWallClock_2318", new Vector3(-2.65f, 2.68f, 1.85f), new Vector3(0f, -90f, 0f), envRoot.transform);
 
-            // Barred Windows + Glowing Moonlit Rainy-Courtyard Exterior Backdrops & Volumetric Shafts
-            PlaceStatic(pfWin, "BarredWindow_East", new Vector3(7.25f, 1.45f, 0f), new Vector3(0f, 90f, 0f), envRoot.transform);
-            PlaceStatic(pfWin, "BarredWindow_North", new Vector3(0f, 1.45f, 4.28f), new Vector3(0f, 0f, 0f), envRoot.transform);
+            // Barred Windows + Genuine 3D Exterior Asylum Courtyards + Distant Glowing Moonlit Night Sky & Volumetric Shafts
+            PlaceStatic(pfWin, "BarredWindow_East", new Vector3(7.28f, 1.45f, 0f), new Vector3(0f, 90f, 0f), envRoot.transform);
+            PlaceStatic(pfWin, "BarredWindow_North", new Vector3(0f, 1.45f, 4.30f), new Vector3(0f, 0f, 0f), envRoot.transform);
+
+            PlaceStatic(pfExtCourtyard, "ExteriorCourtyard_East", new Vector3(9.6f, 0.45f, 0f), new Vector3(0f, -90f, 0f), envRoot.transform);
+            PlaceStatic(pfExtCourtyard, "ExteriorCourtyard_North", new Vector3(0f, 0.45f, 6.6f), new Vector3(0f, 180f, 0f), envRoot.transform);
 
             var matExtSj = AssetDatabase.LoadAssetAtPath<Material>($"{RefinementMatDir}/Mat_Ext_MoonCourtyard_SJ.mat");
             var matBeamSj = AssetDatabase.LoadAssetAtPath<Material>($"{RefinementMatDir}/Mat_VolumetricBeam_SJ.mat");
-            CreateExteriorWindowGlow(envRoot.transform, "ExteriorMoon_EastWindow", new Vector3(7.32f, 2.15f, 0.0f), new Vector3(0f, 90f, 0f), new Vector3(2.05f, 1.68f, 1f), matExtSj);
-            CreateExteriorWindowGlow(envRoot.transform, "ExteriorMoon_NorthWindow", new Vector3(0.0f, 2.15f, 4.34f), new Vector3(0f, 0f, 0f), new Vector3(2.05f, 1.68f, 1f), matExtSj);
+            CreateExteriorWindowGlow(envRoot.transform, "ExteriorMoon_EastSky", new Vector3(13.2f, 2.75f, 0.0f), new Vector3(0f, 90f, 0f), new Vector3(11.0f, 6.8f, 1f), matExtSj);
+            CreateExteriorWindowGlow(envRoot.transform, "ExteriorMoon_NorthSky", new Vector3(0.0f, 2.75f, 10.2f), new Vector3(0f, 0f, 0f), new Vector3(11.0f, 6.8f, 1f), matExtSj);
             CreateVolumetricShaft(envRoot.transform, "MoonShaft_EastWindow", new Vector3(5.35f, 1.75f, 0.0f), new Vector3(0f, 90f, -34f), new Vector3(2.0f, 4.2f, 1f), matBeamSj);
             CreateVolumetricShaft(envRoot.transform, "MoonShaft_NorthWindow", new Vector3(0.0f, 1.75f, 2.65f), new Vector3(32f, 0f, 0f), new Vector3(1.9f, 3.8f, 1f), matBeamSj);
 
             // Furniture, Clinical Bay Details & Ceiling Fixtures
             PlaceStatic(pfDesk, "NurseStationDesk", new Vector3(-4.2f, 0f, 1.4f), new Vector3(0f, 90f, 0f), envRoot.transform);
+            PlaceStatic(pfDeskStory, "NurseDeskStorytelling", new Vector3(-4.48f, 1.02f, 1.45f), new Vector3(0f, -90f, 0f), envRoot.transform);
             PlaceStatic(pfSwivelChair, "NurseSwivelChair", new Vector3(-5.15f, 0f, 1.45f), new Vector3(0f, -72f, 0f), envRoot.transform);
             PlaceStatic(pfBench, "WaitingBench", new Vector3(-5.8f, 0f, -2.8f), new Vector3(0f, 0f, 0f), envRoot.transform);
             PlaceStatic(pfBench, "WaitingBench_SouthCorridor", new Vector3(-0.3f, 0f, -3.7f), new Vector3(0f, 180f, 0f), envRoot.transform);
@@ -382,7 +401,7 @@ namespace VeritasMortis.EditorTools
             PlaceStatic(pfCurtain, "PrivacyCurtain_CellC02", new Vector3(1.1f, 0f, 1.80f), new Vector3(0f, 0f, 0f), envRoot.transform);
             PlaceStatic(pfCurtain, "PrivacyCurtain_Hydro", new Vector3(4.55f, 0f, -1.65f), new Vector3(0f, 0f, 0f), envRoot.transform);
             PlaceStatic(pfExamLamp, "ClinicalExamLamp", new Vector3(3.8f, 0f, -2.5f), new Vector3(0f, -35f, 0f), envRoot.transform);
-            PlaceStatic(pfBasin, "EnamelWashBasin", new Vector3(6.8f, 0f, -1.6f), new Vector3(0f, -90f, 0f), envRoot.transform);
+            PlaceStatic(pfBasin, "EnamelWashBasin", new Vector3(7.36f, 0f, -2.35f), new Vector3(0f, -90f, 0f), envRoot.transform);
             PlaceStatic(pfCrate, "ArchiveRecordCrate", new Vector3(-6.2f, 0f, 2.8f), new Vector3(0f, 15f, 0f), envRoot.transform);
             PlaceStatic(pfCrate, "ArchiveRecordCrate_2", new Vector3(-6.2f, 0f, 3.55f), new Vector3(0f, -12f, 0f), envRoot.transform);
             PlaceStatic(pfCageLamp, "HangingCageLamp_1", new Vector3(-3.8f, 2.82f, 0.2f), Vector3.zero, envRoot.transform);
@@ -432,6 +451,10 @@ namespace VeritasMortis.EditorTools
             var flicker = lightRoot.AddComponent<CaseAmbientAtmosphereAnimator>();
             flicker.Configure(new[] { lCageMid, lHydro }, 0.07f, 4.2f, true);
 
+            // Calibrated Interior Reflection Probes (eliminates default daytime skybox bleed on wet terrazzo, chrome & murky water!)
+            CreateInteriorReflectionProbe(lightRoot.transform, "ReflProbe_SJ_WestCorridor", new Vector3(-3.0f, 1.85f, 0.0f), new Vector3(9.5f, 4.0f, 9.5f), 0.72f);
+            CreateInteriorReflectionProbe(lightRoot.transform, "ReflProbe_SJ_EastHydro", new Vector3(3.8f, 1.85f, 0.0f), new Vector3(8.5f, 4.0f, 9.5f), 0.75f);
+
             // Player, Audio, HUD & Unified Controller
             BuildPlayableRigAndHud(
                 CaseCatalog.Case02Id,
@@ -464,13 +487,13 @@ namespace VeritasMortis.EditorTools
             GameObject pfChoir = LoadPrefab($"{Case03PrefabDir}/PF_NP_OakChoirStall.prefab");
             GameObject pfConfess = LoadPrefab($"{Case03PrefabDir}/PF_NP_ConfessionLattice.prefab");
             GameObject pfDesk = LoadPrefab($"{Case03PrefabDir}/PF_NP_VestrySacristyDesk.prefab");
-            GameObject pfCand = LoadPrefab($"{Case03PrefabDir}/PF_NP_IronCandelabra.prefab");
+            GameObject pfCand = LoadPrefab($"{Case03PrefabDir}/PF_NP_GothicCandelabra_Hero.prefab") ?? LoadPrefab($"{Case03PrefabDir}/PF_NP_IronCandelabra.prefab");
             GameObject pfBell = LoadPrefab($"{Case03PrefabDir}/PF_NP_BronzeTenorBell.prefab");
             GameObject pfDeck = LoadPrefab($"{Case03PrefabDir}/PF_NP_MicrocassetteDeck.prefab");
             GameObject pfCenser = LoadPrefab($"{Case03PrefabDir}/PF_NP_BrassCenserLantern.prefab");
             GameObject pfLedger = LoadPrefab($"{Case03PrefabDir}/PF_NP_VestryLedgerAndDeed.prefab");
 
-            // New Blender v05 Gothic Fidelity Refinement prefabs
+            // New Blender v05 + v06 Gothic Fidelity Refinement prefabs
             GameObject pfRopePedestal = LoadPrefab($"{Case03PrefabDir}/PF_NP_BelfryRopePedestal.prefab");
             GameObject pfSconce = LoadPrefab($"{Case03PrefabDir}/PF_NP_GothicWallSconce.prefab");
             GameObject pfBanner = LoadPrefab($"{Case03PrefabDir}/PF_NP_ParishVelvetBanner.prefab");
@@ -478,6 +501,9 @@ namespace VeritasMortis.EditorTools
             GameObject pfMusicStand = LoadPrefab($"{Case03PrefabDir}/PF_NP_BrassMusicStand.prefab");
             GameObject pfLectern = LoadPrefab($"{Case03PrefabDir}/PF_NP_GothicAltarLectern.prefab");
             GameObject pfCarpet = LoadPrefab($"{Case03PrefabDir}/PF_NP_NaveCarpetRunner.prefab");
+            GameObject pfVestryProps = LoadPrefab($"{Case03PrefabDir}/PF_NP_VestryStorytellingProps.prefab");
+            GameObject pfStonePlinth = LoadPrefab($"{Case03PrefabDir}/PF_NP_GothicStonePlinth.prefab");
+            GameObject pfExtChurchyard = LoadPrefab($"{Case03PrefabDir}/PF_NP_ExteriorChurchyard.prefab");
 
             // 16m x 12m x 7.2m Towering Gothic Belltower Nave
             float[] xs = { -6f, -2f, 2f, 6f };
@@ -491,23 +517,36 @@ namespace VeritasMortis.EditorTools
                 }
                 PlaceStatic(pfWall, $"Wall_N_{x}", new Vector3(x, 0f, 6f), new Vector3(0f, 0f, 0f), envRoot.transform);
                 PlaceStatic(pfWall, $"Wall_S_{x}", new Vector3(x, 0f, -6f), new Vector3(0f, 180f, 0f), envRoot.transform);
+                // Carved Gothic Stone Base Plinths grounding North & South walls to the flagstones!
+                PlaceStatic(pfStonePlinth, $"StonePlinth_N_{x}", new Vector3(x, 0.14f, 5.82f), new Vector3(0f, 0f, 0f), envRoot.transform);
+                PlaceStatic(pfStonePlinth, $"StonePlinth_S_{x}", new Vector3(x, 0.14f, -5.82f), new Vector3(0f, 180f, 0f), envRoot.transform);
             }
             foreach (float z in zs)
             {
                 PlaceStatic(pfWall, $"Wall_E_{z}", new Vector3(8f, 0f, z), new Vector3(0f, 90f, 0f), envRoot.transform);
-                PlaceStatic(pfWall, $"Wall_W_{z}", new Vector3(-8f, 0f, z), new Vector3(0f, -90f, 0f), envRoot.transform);
+                PlaceStatic(pfStonePlinth, $"StonePlinth_E_{z}", new Vector3(7.82f, 0.14f, z), new Vector3(0f, 90f, 0f), envRoot.transform);
+                if (Mathf.Abs(z) > 0.5f)
+                {
+                    PlaceStatic(pfWall, $"Wall_W_{z}", new Vector3(-8f, 0f, z), new Vector3(0f, -90f, 0f), envRoot.transform);
+                    PlaceStatic(pfStonePlinth, $"StonePlinth_W_{z}", new Vector3(-7.82f, 0.14f, z), new Vector3(0f, -90f, 0f), envRoot.transform);
+                }
             }
+
+            // Pierced Gothic West Lancet Window Wall Surround so player genuinely sees OUTSIDE into 3D Exterior Churchyard!
+            var matNpStoneWall = AssetDatabase.LoadAssetAtPath<Material>($"{Case03MatDir}/Mat_NP_AshlarLimestone.mat");
+            CreateWindowSurroundWall(envRoot.transform, "WallSurround_WestLancet", new Vector3(-7.88f, 0f, 0f), -90f, 4.0f, 7.0f, 2.05f, 1.35f, 5.55f, matNpStoneWall, matNpStoneWall);
 
             // Gothic Pointed Arches spanning full nave width cleanly (exact origin preserved via gltfpack -noq!)
             PlaceStatic(pfArch, "GothicArch_South", new Vector3(0f, 0f, -3.2f), Vector3.zero, envRoot.transform);
             PlaceStatic(pfArch, "GothicArch_Center", new Vector3(0f, 0f, 0.0f), Vector3.zero, envRoot.transform);
             PlaceStatic(pfArch, "GothicArch_North", new Vector3(0f, 0f, 3.2f), Vector3.zero, envRoot.transform);
 
-            // Tall Gothic Lancet Stained-Glass Window + Glowing Moonlit Churchyard Exterior + Diagonal Shafts
+            // Tall Gothic Lancet Stained-Glass Window + Genuine 3D Exterior Churchyard + Distant Indigo Moonlit Sky & Shafts
             PlaceStatic(pfWin, "LancetWindow_West", new Vector3(-7.68f, 1.15f, 0.0f), new Vector3(0f, 90f, 0f), envRoot.transform);
+            PlaceStatic(pfExtChurchyard, "ExteriorChurchyard_West", new Vector3(-9.8f, 0.35f, 0.0f), new Vector3(0f, 90f, 0f), envRoot.transform);
             var matExtNp = AssetDatabase.LoadAssetAtPath<Material>($"{RefinementMatDir}/Mat_Ext_MoonChurchyard_NP.mat");
             var matBeamNp = AssetDatabase.LoadAssetAtPath<Material>($"{RefinementMatDir}/Mat_VolumetricBeam_NP.mat");
-            CreateExteriorWindowGlow(envRoot.transform, "ExteriorMoon_WestLancet", new Vector3(-7.82f, 3.45f, 0.0f), new Vector3(0f, -90f, 0f), new Vector3(2.35f, 4.55f, 1f), matExtNp);
+            CreateExteriorWindowGlow(envRoot.transform, "ExteriorMoon_WestSky", new Vector3(-14.6f, 3.65f, 0.0f), new Vector3(0f, -90f, 0f), new Vector3(11.5f, 9.5f, 1f), matExtNp);
             CreateVolumetricShaft(envRoot.transform, "LancetMoonShaft_Main", new Vector3(-4.5f, 2.75f, 0.0f), new Vector3(0f, -90f, 38f), new Vector3(2.4f, 6.8f, 1f), matBeamNp);
             CreateVolumetricShaft(envRoot.transform, "LancetMoonShaft_High", new Vector3(-3.8f, 3.55f, 0.55f), new Vector3(12f, -90f, 44f), new Vector3(1.8f, 6.2f, 1f), matBeamNp);
 
@@ -543,6 +582,7 @@ namespace VeritasMortis.EditorTools
             PlaceStatic(pfMusicStand, "BrassMusicStand_Choir2", new Vector3(-1.95f, 0.14f, 1.75f), new Vector3(0f, 104f, 0f), envRoot.transform);
             PlaceStatic(pfConfess, "ConfessionLattice_East", new Vector3(3.6f, 0.14f, 3.0f), new Vector3(0f, -90f, 0f), envRoot.transform);
             PlaceStatic(pfDesk, "VestrySacristyDesk", new Vector3(5.6f, 0.14f, 0.0f), new Vector3(0f, -90f, 0f), envRoot.transform);
+            PlaceStatic(pfVestryProps, "VestryStorytellingProps", new Vector3(5.58f, 0.96f, 0.05f), new Vector3(0f, -90f, 0f), envRoot.transform);
             PlaceStatic(pfChair, "VestryCarverChair", new Vector3(4.55f, 0.14f, -0.25f), new Vector3(0f, 108f, 0f), envRoot.transform);
             PlaceStatic(pfCand, "Candelabra_ChoirL", new Vector3(-2.45f, 0.14f, -2.15f), Vector3.zero, envRoot.transform);
             PlaceStatic(pfCand, "Candelabra_ChoirR", new Vector3(2.8f, 0.14f, -1.8f), new Vector3(0f, 20f, 0f), envRoot.transform);
@@ -584,6 +624,10 @@ namespace VeritasMortis.EditorTools
 
             var candleFlicker = lightRoot.AddComponent<CaseAmbientAtmosphereAnimator>();
             candleFlicker.Configure(new[] { lCandW, lAltar, lSconceE }, 0.09f, 3.1f, false);
+
+            // Calibrated Interior Reflection Probes (gives authentic moody candlelight & moonlight reflections on bronze, brass & damp flagstones!)
+            CreateInteriorReflectionProbe(lightRoot.transform, "ReflProbe_NP_MainNave", new Vector3(-0.8f, 2.6f, 0.2f), new Vector3(12.0f, 7.2f, 12.2f), 0.78f);
+            CreateInteriorReflectionProbe(lightRoot.transform, "ReflProbe_NP_VestryWing", new Vector3(4.8f, 2.2f, 0.2f), new Vector3(7.0f, 6.2f, 10.0f), 0.72f);
 
             // Player, Audio, HUD & Unified Controller (unobstructed cathedral arrival sightline!)
             BuildPlayableRigAndHud(
@@ -877,6 +921,106 @@ namespace VeritasMortis.EditorTools
                 l.shadowNormalBias = 0.30f;
             }
             return l;
+        }
+
+        private static void CreateInteriorReflectionProbe(Transform parent, string name, Vector3 pos, Vector3 boxSize, float intensity)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+            var probe = go.AddComponent<ReflectionProbe>();
+            probe.mode = UnityEngine.Rendering.ReflectionProbeMode.Realtime;
+            probe.refreshMode = UnityEngine.Rendering.ReflectionProbeRefreshMode.OnAwake;
+            probe.timeSlicingMode = UnityEngine.Rendering.ReflectionProbeTimeSlicingMode.NoTimeSlicing;
+            probe.resolution = 128;
+            probe.boxProjection = true;
+            probe.size = boxSize;
+            probe.intensity = intensity;
+            probe.hdr = true;
+            probe.clearFlags = UnityEngine.Rendering.ReflectionProbeClearFlags.SolidColor;
+            probe.backgroundColor = new Color(0.03f, 0.035f, 0.045f, 1f);
+            probe.farClipPlane = 28f;
+        }
+
+        private static void CreateWindowSurroundWall(Transform parent, string name, Vector3 pos, float yaw, float totalWidth, float totalHeight, float openWidth, float openBottom, float openTop, Material lowerMat, Material upperMat)
+        {
+            var root = new GameObject(name);
+            root.transform.SetParent(parent, false);
+            root.transform.position = pos;
+            root.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            root.isStatic = true;
+
+            float thick = 0.24f;
+            float sideW = Mathf.Max(0.2f, (totalWidth - openWidth) * 0.5f);
+
+            Action<string, Vector3, Vector3, Material> addPart = (pName, lPos, lScale, mat) =>
+            {
+                var c = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                c.name = pName;
+                c.transform.SetParent(root.transform, false);
+                c.transform.localPosition = lPos;
+                c.transform.localScale = lScale;
+                c.isStatic = true;
+                var mr = c.GetComponent<MeshRenderer>();
+                if (mr != null && mat != null) mr.sharedMaterial = mat;
+            };
+
+            // Lower spandrel below window sill
+            if (openBottom > 0.05f)
+                addPart("SillWall", new Vector3(0f, openBottom * 0.5f, 0f), new Vector3(totalWidth, openBottom, thick), lowerMat);
+            // Upper header above window top
+            float topH = totalHeight - openTop;
+            if (topH > 0.05f)
+                addPart("HeaderWall", new Vector3(0f, openTop + topH * 0.5f, 0f), new Vector3(totalWidth, topH, thick), upperMat);
+            // Left and right flanking piers around window aperture
+            float midH = openTop - openBottom;
+            float midY = openBottom + midH * 0.5f;
+            float sideX = (openWidth + sideW) * 0.5f;
+            addPart("LeftPier", new Vector3(-sideX, midY, 0f), new Vector3(sideW, midH, thick), upperMat);
+            addPart("RightPier", new Vector3(sideX, midY, 0f), new Vector3(sideW, midH, thick), upperMat);
+            // Invisible window glass safety collider keeping player grounded indoors
+            var blocker = new GameObject("WindowApertureBlocker");
+            blocker.transform.SetParent(root.transform, false);
+            blocker.transform.localPosition = new Vector3(0f, midY, 0f);
+            var bc = blocker.AddComponent<BoxCollider>();
+            bc.size = new Vector3(openWidth, midH, 0.14f);
+        }
+
+        public static void EnhanceCase01AndCaseSelectionReflections()
+        {
+            // Non-destructive lighting & atmospheric parity polish on Case 01 (benchmark) and CaseSelection
+            string[] targets =
+            {
+                "Assets/Scenes/Investigation_01_LockedAnnex.unity",
+                "Assets/Scenes/CaseSelection.unity"
+            };
+            foreach (string path in targets)
+            {
+                if (!File.Exists(path)) continue;
+                var sc = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                bool modified = false;
+                if (UnityEngine.Object.FindObjectOfType<ReflectionProbe>(true) == null)
+                {
+                    var probeRoot = new GameObject("NoirReflectionParity_Root");
+                    bool isCase01 = path.Contains("LockedAnnex");
+                    CreateInteriorReflectionProbe(
+                        probeRoot.transform,
+                        isCase01 ? "ReflProbe_LA_Interior" : "ReflProbe_CA_ArchiveRoom",
+                        isCase01 ? new Vector3(1.2f, 1.85f, 0.0f) : new Vector3(0.0f, 1.85f, 0.0f),
+                        isCase01 ? new Vector3(16.0f, 4.2f, 10.0f) : new Vector3(10.0f, 4.2f, 10.0f),
+                        0.72f);
+                    if (isCase01 && UnityEngine.Object.FindObjectOfType<ParticleSystem>(true) == null)
+                    {
+                        CreateDustMotes(probeRoot.transform, "DustMotes_LockedAnnex", new Vector3(1.5f, 1.8f, 0.0f), new Vector3(12f, 2.6f, 7f), new Color(0.82f, 0.80f, 0.72f, 0.30f), 75);
+                    }
+                    modified = true;
+                }
+                if (modified)
+                {
+                    EditorSceneManager.SaveScene(sc, path);
+                    Debug.Log($"[VeritasThreeCaseSceneBuilder] Added calibrated interior ReflectionProbe parity to {path}.");
+                }
+            }
         }
 
         private static void CreateFloorDecal(Transform parent, string name, Vector3 pos, Vector3 scale, float yaw, Material mat)
